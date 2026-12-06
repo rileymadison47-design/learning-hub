@@ -1,6 +1,6 @@
 'use strict';
 
-const lesson = [...weatherLessons, ...stormLessons, ...forecastLessons]
+const lesson = [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons]
   .find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || weatherLessons[0];
 
 {
@@ -14,7 +14,8 @@ const lesson = [...weatherLessons, ...stormLessons, ...forecastLessons]
   const units = [
     { id: 'surface-weather', title: '대기와 일기도', lessons: firstUnit, entry: firstUnit[2] },
     { id: 'convection', title: '가열과 대류', lessons: lessonLinks(stormLessons) },
-    { id: 'forecast', title: '날씨 관측과 예보', lessons: lessonLinks(forecastLessons) }
+    { id: 'forecast', title: '날씨 관측과 예보', lessons: lessonLinks(forecastLessons) },
+    { id: 'synthesis', title: '큰 규모의 바람과 종합 일기도', lessons: lessonLinks(synthesisLessons) }
   ];
   const unitIndex = units.findIndex(unit => unit.lessons.some(item => item.id === lesson.id));
   const unit = units[unitIndex];
@@ -122,6 +123,104 @@ const lesson = [...weatherLessons, ...stormLessons, ...forecastLessons]
   }
 
   const draw = {
+    circulation([cell]) {
+      const x = [42, 156, 270, 384];
+      const names = ['해들리', '페렐', '극'];
+      text('북반구 평균 순환', 24, 35);
+      line([[42, 214], [385, 214]], '#42677e');
+      for (let index = 0; index < 3; index++) {
+        const left = x[index] + 10;
+        const right = x[index + 1] - 10;
+        const color = index === cell ? '#186b80' : '#7595a4';
+        const rise = index === 1 ? right : left;
+        const sink = index === 1 ? left : right;
+        arrow([rise, 166], [rise, 107], color);
+        arrow([rise, 91], [sink, 91], color);
+        arrow([sink, 108], [sink, 167], color);
+        arrow([sink, 181], [rise, 181], color);
+        text(names[index], left, 65, color, 15);
+      }
+      for (let index = 0; index < x.length; index++) text(index * 30 + '°', x[index] - 6, 244);
+    },
+    jet([shape]) {
+      const center = shape === 1 ? 201 : shape === 2 ? 71 : 134;
+      text('북 ↑', 25, 34);
+      text('서', 31, 247);
+      text('동', 374, 247);
+      ctx.strokeStyle = '#aad1e8';
+      ctx.lineWidth = 2;
+      for (const y of [75, 133, 191]) line([[36, y], [391, y]], '#aac9dc', 1);
+      ctx.beginPath();
+      ctx.moveTo(38, 134);
+      ctx.bezierCurveTo(110, 134, 110, center, 216, center);
+      ctx.bezierCurveTo(316, center, 321, 134, 365, 134);
+      ctx.strokeStyle = '#286287';
+      ctx.lineWidth = 9;
+      ctx.stroke();
+      arrow([351, 134], [391, 134], '#286287');
+      text(shape === 1 ? '기압골 쪽 굴곡' : shape === 2 ? '기압능 쪽 굴곡' : '서쪽에서 동쪽으로', 118, 255);
+    },
+    cyclone([stage]) {
+      text('북 ↑', 27, 37);
+      text('L', 209, 91, '#9e352c', 34);
+      if (stage === 0) {
+        line([[30, 179], [105, 165], [178, 105], [239, 101], [310, 147], [400, 161]], '#65788b', 5);
+        text('기단 경계의 굴곡', 139, 218);
+        return;
+      }
+      const junction = stage === 2 ? [272, 126] : [225, 103];
+      line([[69, 220], [125, 184], [180, 152], junction], '#19629b', 5);
+      line([junction, [337, 146], [405, 154]], '#ab3736', 5);
+      for (const [x, y] of [[104, 197], [156, 168], [199, 145]]) {
+        filled([[x - 6, y + 4], [x + 15, y + 8], [x + 7, y - 4]], '#19629b');
+      }
+      for (const [x, y] of [[317, 140], [361, 148], [391, 152]]) {
+        ctx.fillStyle = '#ab3736';
+        ctx.beginPath();
+        ctx.arc(x, y, 9, Math.PI, 2 * Math.PI);
+        ctx.fill();
+      }
+      if (stage === 2) {
+        line([[226, 97], [248, 105], junction], '#704187', 5);
+        filled([[231, 99], [242, 91], [245, 106]], '#704187');
+        ctx.fillStyle = '#704187';
+        ctx.beginPath();
+        ctx.arc(256, 113, 8, Math.PI, 2 * Math.PI);
+        ctx.fill();
+        text('폐색전선', 278, 79, '#704187');
+      }
+      text('따뜻한 공기', 251, 222, '#963b2c');
+    },
+    case([stage]) {
+      text('서', 25, 36);
+      text('동 →', 357, 36);
+      const station = 325;
+      dot(station, 135, 13, '#fff');
+      text('A', station - 6, 141);
+      if (stage === 0) {
+        line([[164, 75], [125, 214]], '#185e9e', 5);
+        for (const [x, y] of [[158, 99], [144, 147], [133, 185]]) {
+          filled([[x, y - 8], [x + 19, y + 3], [x - 4, y + 10]], '#185e9e');
+        }
+        text('한랭전선', 49, 246, '#185e9e');
+        return;
+      }
+      if (stage === 1) {
+        for (const [center, color] of [[108, '#c6dbad'], [199, '#79b777']]) {
+          ctx.beginPath();
+          ctx.fillStyle = color;
+          ctx.ellipse(center, 125, 44, 31, -.22, 0, 2 * Math.PI);
+          ctx.fill();
+        }
+        arrow([111, 187], [231, 187], '#306247');
+        text('14:00 → 14:20', 94, 224);
+        text('A  0.0 mm', 277, 224);
+        return;
+      }
+      text('A · 15–18시', 28, 124, '#185675', 24);
+      text('60%', 28, 203, '#185675', 46);
+      text('기준 이상 강수 확률', 136, 201);
+    },
     radar([stage]) {
       text('북 ↑    동 →', 25, 36);
       text(stage === 0 ? '14:00' : '14:20', 325, 36);
