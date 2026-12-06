@@ -1,0 +1,7 @@
+.weather-hero{background:linear-gradient(135deg,#101f40,#215381 64%,#5f9f9e)}
+.weather-orbits{position:absolute;z-index:-1;pointer-events:none;inset:0;background:repeating-radial-gradient(ellipse at 100% 82%,#94e6dc38 0 1px,transparent 2px 36px)}
+#unit-links{gap:.6rem;margin:1rem 0}
+#unit-links [aria-current=page]{background:#124975;color:#fff}
+.weather-lab{align-items:center}
+#weather-visual{height:290px;background:#dcecf8}
+#unit-preview{border-left:4px solid #d49838;background:#fff5df;padding:.8rem;margin:.8rem 0}
