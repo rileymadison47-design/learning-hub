@@ -1,7 +1,7 @@
 'use strict';
 
 const volleyballPage = location.pathname.endsWith('/volleyball.html');
-const pageLessons = volleyballPage ? volleyballLessons : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons];
+const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons];
 const lesson = pageLessons.find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || pageLessons[0];
 
 {
@@ -13,7 +13,8 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   ];
   const lessonLinks = (lessons, page = 'weather.html') => lessons.map(item => ({ ...item, url: page + '?lesson=' + item.theme }));
   const units = volleyballPage ? [
-    { id: 'volleyball-foundations', title: '코트에서 랠리까지', lessons: lessonLinks(volleyballLessons, 'volleyball.html') }
+    { id: 'volleyball-foundations', title: '코트에서 랠리까지', lessons: lessonLinks(volleyballLessons, 'volleyball.html') },
+    { id: 'volleyball-tactics', title: '팀 전술과 경기 분석', lessons: lessonLinks(volleyballTactics, 'volleyball.html') }
   ] : [
     { id: 'surface-weather', title: '대기와 일기도', lessons: firstUnit, entry: firstUnit[2] },
     { id: 'convection', title: '가열과 대류', lessons: lessonLinks(stormLessons) },
@@ -145,6 +146,73 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   }
 
   const draw = {
+    setter([stage]) {
+      teamCourt(48, 229);
+      text('네트', 191, 34);
+      player('H', 104, 93);
+      player('H', 205, 93);
+      if (stage) player('H', 311, 93);
+      if (stage === 0) player('S', 310, 122, '#963e24');
+      else if (stage === 1) player('S', 311, 190, '#963e24');
+      else {
+        player('S', 291, 141, '#963e24');
+        arrow([323, 195], [302, 159], '#963e24');
+      }
+      text(stage === 0 ? '전위 후보 2명' : '전위 후보 3명', 48, 260);
+      if (stage === 2) text('S는 후위 유지', 233, 260, '#963e24');
+    },
+    defense([stage]) {
+      teamCourt(51, 229);
+      text('상대 공격', 50, 32);
+      const blockX = stage === 0 ? 91 : 160;
+      const deepX = stage === 0 ? 297 : 106;
+      player('B', blockX, 78, '#8b3c46');
+      arrow([blockX, 97], [blockX + 5, 137], '#963e45');
+      player('D', deepX, 190, '#1d666d');
+      if (stage === 2) {
+        player('D', 226, 123, '#1d666d');
+        arrow([249, 169], [237, 140], '#1d666d');
+      }
+      text(stage === 0 ? '라인 블록 · 대각선 수비' : stage === 1 ? '대각선 블록 · 라인 수비' : '짧은 공과 깊은 공 분담', 45, 260);
+    },
+    transition([stage]) {
+      teamCourt(49, 237);
+      player('H', 92, 103);
+      if (stage === 0) {
+        player('H', 177, 89);
+        player('S', 267, 115, '#903e24');
+        player('D', 316, 193, '#1a6066');
+        arrow([300, 181], [279, 131], '#903e24');
+        arrow([250, 113], [193, 92], '#1a6066');
+        arrow([245, 125], [115, 111], '#1a6066');
+      } else if (stage === 1) {
+        player('S', 308, 192, '#903e24');
+        player('D', 219, 152, '#1a6066');
+        arrow([238, 163], [289, 185], '#903e24');
+        arrow([286, 183], [108, 111], '#1a6066');
+      } else {
+        player('S', 316, 186, '#903e24');
+        player('T', 234, 108, '#277366');
+        arrow([298, 176], [247, 125], '#903e24');
+        arrow([213, 111], [113, 104], '#1a6066');
+      }
+      text(['여러 공격 후보','높은 바깥쪽 토스','T가 두 번째 공을 연결'][stage], 47, 266);
+    },
+    efficiency([kills, errors, continued, result]) {
+      text('공격 기록 · 전체 10시도', 25, 39);
+      const values = [['K 득점', kills, '#26786d'], ['E 실책', errors, '#9c3e2a'], ['C 계속', continued, '#275c86']];
+      values.forEach(([label, number, color], index) => {
+        const y = 88 + index * 44;
+        text(label, 25, y, color);
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(115, y - 17, 215, 21);
+        ctx.fillStyle = color;
+        ctx.fillRect(115, y - 17, number * 21.5, 21);
+        text(String(number), 352, y, color);
+      });
+      text('효율 = (' + kills + ' − ' + errors + ') ÷ 10', 25, 233);
+      text(result, 315, 234, '#194e69', 23);
+    },
     rotation([stage]) {
       teamCourt(56, 244);
       text('네트', 190, 37);
@@ -576,7 +644,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
         const url = URL.createObjectURL(new Blob([JSON.stringify(archive, null, 2)], { type: 'application/json' }));
         const anchor = document.createElement('a');
         anchor.href = url;
-        anchor.download = volleyballPage ? 'learning-hub-volleyball-foundations.json' :
+        anchor.download = volleyballPage ? 'learning-hub-' + unitId + '.json' :
           'learning-hub-met-101-' + (unitId === 'surface-weather' ? 'unit' : unitId) + '.json';
         anchor.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
