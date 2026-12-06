@@ -213,6 +213,32 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     arrow([x(distances[0]), 236], [x(distances[1]), 236], '#187476');
   }
 
+  function eventForecastMap(rows) {
+    if (rows[0][0] !== '지상 일기도') return forecastRows(rows);
+    text('15시 지상 전선과 레이더', 24, 36);
+    text('N ↑', 367, 36, '#183954', 14);
+    ctx.fillStyle = '#d0e9dc';
+    ctx.beginPath();
+    ctx.ellipse(266, 95, 124, 27, -0.28, 0, Math.PI * 2);
+    ctx.fill();
+    text('레이더 비 띠', 245, 96, '#245b4b', 15);
+    line([[105, 71], [130, 119], [154, 170], [181, 223]], '#216685', 3);
+    for (const [x, y] of [[126, 112], [146, 154], [169, 199]]) {
+      ctx.fillStyle = '#216685';
+      ctx.beginPath();
+      ctx.moveTo(x - 5, y - 7);
+      ctx.lineTo(x + 17, y);
+      ctx.lineTo(x + 3, y + 8);
+      ctx.closePath();
+      ctx.fill();
+    }
+    text('한랭전선', 33, 213, '#216685', 15);
+    arrow([283, 70], [348, 52], '#336a56');
+    dot(307, 186, 7, '#8a4727');
+    text('행사장', 262, 213, '#783e25', 16);
+    text('가상 지도 · 거리와 형상은 축척에 맞지 않아요.', 24, 261, '#183954', 12);
+  }
+
   function forecastProbability(rows) {
     forecastRows(rows);
     const probability = Number(rows[0][1]);
@@ -250,7 +276,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     'forecast-clock': forecastClock,
     'rain-arrival': movingRain,
     'point-area': forecastRows,
-    'forecast-brief': forecastRows,
+    'forecast-brief': eventForecastMap,
     'forecast-errors': forecastRows,
     'rain-table': forecastRows,
     'probability-score': forecastProbability,
