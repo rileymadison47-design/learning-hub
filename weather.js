@@ -1,7 +1,7 @@
 'use strict';
 
 const volleyballPage = location.pathname.endsWith('/volleyball.html');
-const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons];
+const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons];
 const lesson = pageLessons.find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || pageLessons[0];
 
 {
@@ -19,7 +19,8 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     { id: 'surface-weather', title: '대기와 일기도', lessons: firstUnit, entry: firstUnit[2] },
     { id: 'convection', title: '가열과 대류', lessons: lessonLinks(stormLessons) },
     { id: 'forecast', title: '날씨 관측과 예보', lessons: lessonLinks(forecastLessons) },
-    { id: 'synthesis', title: '큰 규모의 바람과 종합 일기도', lessons: lessonLinks(synthesisLessons) }
+    { id: 'synthesis', title: '큰 규모의 바람과 종합 일기도', lessons: lessonLinks(synthesisLessons) },
+    { id: 'hazards', title: '생활 속 위험 기상', lessons: lessonLinks(hazardLessons) }
   ];
   const unitIndex = units.findIndex(unit => unit.lessons.some(item => item.id === lesson.id));
   const unit = units[unitIndex];
@@ -145,7 +146,64 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     ctx.restore();
   }
 
+  function compareBars(items, min, max, unit) {
+    const left = 111;
+    const width = 271;
+    const x = value => left + (value - min) / (max - min) * width;
+    for (let i = 0; i <= 5; i++) {
+      const value = min + (max - min) * i / 5;
+      const point = x(value);
+      line([[point, 69], [point, 200]], '#afc4cc', 1);
+      text(String(Math.round(value * 10) / 10), point - 8, 218, '#183954', 12);
+    }
+    text(unit, 340, 245, '#183954', 13);
+    items.forEach(([label, value], index) => {
+      const y = 100 + index * 64;
+      text(label, 20, y + 5, '#183954', 15);
+      line([[x(min), y], [x(value), y]], index ? '#8a4727' : '#216685', 16);
+      dot(x(value), y, 6, '#183954');
+      text(String(value), Math.min(x(value) + 8, 389), y - 13, '#183954', 15);
+    });
+  }
+
   const draw = {
+    'winter-precip'(temperatures) {
+      const x = temperature => 257 + temperature * 13;
+      const y = index => 220 - index * 56;
+      ctx.fillStyle = '#e5f2fa';
+      ctx.fillRect(98, 46, 159, 174);
+      ctx.fillStyle = '#f9e8d8';
+      ctx.fillRect(257, 46, 117, 174);
+      line([[x(0), 46], [x(0), 220]], '#496677', 2);
+      line([[98, 220], [374, 220]], '#496677', 2);
+      text('높이 ↑', 20, 39, '#183954', 14);
+      text('지표', 38, 224, '#183954', 14);
+      text('구름', 38, 57, '#183954', 14);
+      for (const value of [-10, -5, 0, 5]) text(String(value), x(value) - 8, 240, '#183954', 13);
+      text('온도 (°C)', 317, 264, '#183954', 13);
+      const points = temperatures.map((temperature, index) => [x(temperature), y(index)]);
+      line(points, '#205779', 4);
+      points.forEach(([pointX, pointY]) => dot(pointX, pointY, 5, '#205779'));
+    },
+    fog([temperature, dew, visibility]) {
+      text('포화까지의 간격', 20, 40);
+      compareBars([['기온', temperature], ['이슬점', dew]], 0, 15, '온도 (°C)');
+      text('관측 시정 ' + visibility + ' km', 20, 262, '#183954', 17);
+    },
+    gusts([average, gust]) {
+      text('같은 관측 구간의 두 값', 20, 40);
+      compareBars([['평균풍', average], ['최대 돌풍', gust]], 0, 75, '풍속 (km/h)');
+    },
+    'hazard-briefing'([hour, visibility, gust, precipitation]) {
+      text(hour + '시 · 가상 관측', 24, 43);
+      for (const [index, [label, value]] of [['시정', visibility + ' km'], ['강수', precipitation], ['최대 돌풍', gust + ' km/h']].entries()) {
+        const y = 68 + index * 60;
+        ctx.fillStyle = index % 2 ? '#f9e8d8' : '#e4f2f8';
+        ctx.fillRect(24, y, 382, 47);
+        text(label, 38, y + 30);
+        text(value, 192, y + 30);
+      }
+    },
     setter([stage]) {
       teamCourt(48, 229);
       text('네트', 191, 34);
