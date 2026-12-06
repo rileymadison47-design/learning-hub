@@ -1,7 +1,7 @@
 'use strict';
 
 const volleyballPage = location.pathname.endsWith('/volleyball.html');
-const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons, ...regionalLessons, ...tropicalLessons, ...observingLessons, ...airQualityLessons, ...cloudParticleLessons, ...cityWeatherLessons, ...watershedLessons, ...severeStormLessons, ...marineLessons, ...finalForecastLessons];
+const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics, ...servePlanLessons, ...rotationAttackLessons] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons, ...regionalLessons, ...tropicalLessons, ...observingLessons, ...airQualityLessons, ...cloudParticleLessons, ...cityWeatherLessons, ...watershedLessons, ...severeStormLessons, ...marineLessons, ...finalForecastLessons];
 const lesson = pageLessons.find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || pageLessons[0];
 
 {
@@ -14,7 +14,9 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const lessonLinks = (lessons, page = 'weather.html') => lessons.map(item => ({ ...item, url: page + '?lesson=' + item.theme }));
   const units = volleyballPage ? [
     { id: 'volleyball-foundations', title: '코트에서 랠리까지', lessons: lessonLinks(volleyballLessons, 'volleyball.html') },
-    { id: 'volleyball-tactics', title: '팀 전술과 경기 분석', lessons: lessonLinks(volleyballTactics, 'volleyball.html') }
+    { id: 'volleyball-tactics', title: '팀 전술과 경기 분석', lessons: lessonLinks(volleyballTactics, 'volleyball.html') },
+    { id: 'volleyball-serve-plan', title: '서브 목표와 리시브 배치', lessons: lessonLinks(servePlanLessons, 'volleyball.html') },
+    { id: 'volleyball-rotation-attack', title: '로테이션별 공격과 블록 대응', lessons: lessonLinks(rotationAttackLessons, 'volleyball.html') }
   ] : [
     { id: 'surface-weather', title: '대기와 일기도', lessons: firstUnit, entry: firstUnit[2] },
     { id: 'convection', title: '가열과 대류', lessons: lessonLinks(stormLessons) },
@@ -756,7 +758,101 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     return { x, y };
   }
 
+  function serveTarget([stage]) {
+    teamCourt(61, 228);
+    const receivers = [[108, 163], [215, 159], [320, 167]];
+    receivers.forEach(([x, y], index) => player('R' + (index + 1), x, y));
+    const targets = [[161, 161], [217, 102], [321, 210]];
+    const target = targets[stage];
+    player('S', 215, 32, '#526e77');
+    arrow([215, 51], target, '#984c28');
+    dot(...target, 6, '#984c28');
+    text(['중앙 심', '짧은 앞 공간', '깊은 오른쪽'][stage], 54, 255, '#183954', 15);
+  }
+
+  function receiveShift([stage]) {
+    teamCourt(54, 234);
+    const rows = [
+      [[106, 162], [213, 160], [320, 162]],
+      [[106, 163], [208, 148], [320, 205]],
+      [[105, 182], [210, 113], [320, 183]]
+    ];
+    rows[stage].forEach(([x, y], index) => player('R' + (index + 1), x, y));
+    if (stage !== 0) {
+      const index = stage === 1 ? 2 : 1;
+      arrow(rows[0][index], rows[stage][index], '#a35631');
+    }
+    arrow([359, 218], [276, 78], '#367e70');
+    text('세터 이동', 293, 262, '#285f55', 14);
+    text(['균형', '깊은 공 보완', '짧은 공 보완'][stage], 49, 262, '#183954', 15);
+  }
+
+  function serveResults([stage, inside, pressure, errors]) {
+    text(['중앙 심 A', '깊은 오른쪽 B', '상대 조정 후 B'][stage], 25, 34);
+    const values = [pressure, inside - pressure, errors];
+    const colors = ['#246782', '#86aa8c', '#ab6440'];
+    let left = 31;
+    values.forEach((value, i) => {
+      const width = value * 36.8;
+      ctx.fillStyle = colors[i];
+      ctx.fillRect(left, 87, width, 62);
+      if (value) text(String(value), left + width / 2 - 5, 123, '#fff', 17);
+      left += width;
+      dot(42, 180 + i * 24, 5, colors[i]);
+      text(['압박을 만든 인코트', '그 밖의 인코트', '서브 실책'][i], 57, 185 + i * 24, '#183954', 13);
+    });
+    text('총 10회', 334, 240, '#183954', 14);
+  }
+
+  function rotationOptions([stage]) {
+    teamCourt(58, 232);
+    const positions = stage === 1 ? [[103, 91, 'H'], [215, 91, 'M'], [316, 91, 'S']] :
+      [[103, 90, 'H'], [215, 90, 'M'], [318, 90, 'O'], [324, 191, 'S']];
+    positions.forEach(([x, y, name]) => player(name, x, y, name === 'S' ? '#387a63' : '#194e69'));
+    const setAt = stage === 2 ? [253, 158] : [268, 119];
+    if (stage !== 1) arrow([322, 171], setAt, '#387a63');
+    dot(...setAt, 5, '#9b522e');
+    const options = stage === 2 ? [[103, 111]] : stage === 1 ? [[103, 111], [215, 112], [281, 190]] :
+      [[103, 112], [215, 111], [318, 110]];
+    options.forEach(target => arrow(setAt, target, '#9b522e'));
+    text(['전위 후보 셋', '전위 후보 둘 · 후위도 검토', '높은 바깥 공'][stage], 49, 261, '#183954', 15);
+  }
+
+  function blockRead([stage]) {
+    teamCourt(104, 231);
+    teamCourt(104, 51);
+    for (const [x, name] of [[104, 'H'], [213, 'M'], [318, 'O']]) player(name, x, 72, '#476f62');
+    player('B', 107, 128);
+    player('B', 217, 128);
+    const targets = [[211, 105], [150, 128], [222, 90]];
+    const endpoint = targets[stage];
+    arrow([219, 144], endpoint, '#9b522e');
+    dot(stage === 1 ? 110 : stage === 2 ? 320 : 214, 94, 5, '#9b522e');
+    text(['중앙 위협 읽기', '블록을 핀 쪽으로 닫기', '중앙 커밋 뒤 핀의 공간'][stage], 49, 258, '#183954', 15);
+  }
+
+  function rotationPlans([stage]) {
+    teamCourt(54, 232);
+    player('H', 110, 88);
+    player('M', 215, 88);
+    player('S', 315, stage === 2 ? 190 : 132, '#387a63');
+    if (stage === 2) player('T', 236, 137, '#387a63');
+    const route = stage === 0 ? [[315, 132], [215, 108]] : stage === 1 ? [[312, 151], [110, 109]] : [[315, 190], [236, 137], [110, 108]];
+    route.slice(1).forEach((target, index) => arrow(route[index], target, '#9b522e'));
+    if (stage !== 0) {
+      player('C', 161, 151, '#526b7c');
+      player('C', 122, 203, '#526b7c');
+    }
+    text(['목표 패스와 중앙 후보', '높은 바깥 공 · C는 커버', 'S 첫 터치 → T가 연결'][stage], 49, 262, '#183954', 15);
+  }
+
   const draw = {
+    'serve-target': serveTarget,
+    'receive-adjust': receiveShift,
+    'serve-receive-match': serveResults,
+    'rotation-options': rotationOptions,
+    'block-reading': blockRead,
+    'rotation-match-plan': rotationPlans,
     'wind-wave-swell': seaWaves,
     'buoy-wave-report': buoyHeights,
     'marine-report': marineHistory,
