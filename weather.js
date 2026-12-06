@@ -1,7 +1,7 @@
 'use strict';
 
 const volleyballPage = location.pathname.endsWith('/volleyball.html');
-const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons, ...regionalLessons, ...tropicalLessons, ...observingLessons, ...airQualityLessons, ...cloudParticleLessons, ...cityWeatherLessons, ...watershedLessons, ...severeStormLessons];
+const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons, ...regionalLessons, ...tropicalLessons, ...observingLessons, ...airQualityLessons, ...cloudParticleLessons, ...cityWeatherLessons, ...watershedLessons, ...severeStormLessons, ...marineLessons, ...finalForecastLessons];
 const lesson = pageLessons.find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || pageLessons[0];
 
 {
@@ -31,7 +31,9 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     { id: 'cloud-particles', title: '구름 속에서 자라는 비와 눈', lessons: lessonLinks(cloudParticleLessons) },
     { id: 'urban-weather', title: '도시의 낮과 밤', lessons: lessonLinks(cityWeatherLessons) },
     { id: 'watershed', title: '눈과 비가 하천에 닿기까지', lessons: lessonLinks(watershedLessons) },
-    { id: 'severe-storms', title: '뇌우의 번개·돌풍·회전', lessons: lessonLinks(severeStormLessons) }
+    { id: 'severe-storms', title: '뇌우의 번개·돌풍·회전', lessons: lessonLinks(severeStormLessons) },
+    { id: 'marine-weather', title: '해상 기상과 파도', lessons: lessonLinks(marineLessons) },
+    { id: 'meteorology-final', title: '기상학 종합 실습', lessons: lessonLinks(finalForecastLessons) }
   ];
   const unitIndex = units.findIndex(unit => unit.lessons.some(item => item.id === lesson.id));
   const unit = units[unitIndex];
@@ -212,7 +214,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       label.endsWith('거리') ? Number.parseFloat(value) : NaN);
     if (!distances.every(Number.isFinite)) return;
     const city = 390;
-    const x = km => city - km * 6.2;
+    const x = km => city - km * 5.3;
     line([[68, 251], [city, 251]], '#819bad', 2);
     distances.forEach((km, index) => dot(x(km), 251, 6, index ? '#187476' : '#7a9cad'));
     dot(city, 251, 7, '#8a4727');
@@ -619,6 +621,122 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     });
   }
 
+  function seaWaves(rows) {
+    const drawWave = (periods, center, color) => {
+      const points = Array.from({ length: 181 }, (_, index) => {
+        const time = index * 24 / 180;
+        const height = periods.reduce((sum, period) => sum + Math.sin(time * 2 * Math.PI / period), 0);
+        return [41 + time * 14, center - height * 24];
+      });
+      line(points, color, 3);
+    };
+    const periods = rows[0][0] === '현지 바람파' ? [5, 12] : [Number.parseInt(rows[1][1], 10)];
+    text('부이에서 본 수면 높이의 변화', 24, 37);
+    line([[41, 145], [377, 145]], '#8da6b6', 1.5);
+    drawWave(periods, 145, '#24718e');
+    for (const time of [0, 6, 12, 18, 24]) {
+      const x = 41 + time * 14;
+      line([[x, 203], [x, 211]], '#8da6b6', 2);
+      text(time + '초', x - 8, 231, '#183954', 12);
+    }
+    text(periods.length === 2 ? '5초와 12초 성분이 겹친 경우' : periods[0] + '초 주기 성분',
+      24, 263, '#183954', 15);
+  }
+
+  function buoyHeights(rows) {
+    const samples = [0.6, 1.2, 0.8, 1.8, 0.7, 2.0, 1.1, 1.5, 2.4, 1.3, 3.0, 1.2];
+    const { x, y } = climateAxes([0, 1, 2, 3], '개별 파고 (m)', samples.map((_, i) => i + 1));
+    const selected = rows[0][0] !== '표본 크기';
+    samples.forEach((height, i) => {
+      ctx.fillStyle = selected && height >= 1.8 ? '#216685' : '#aec5d3';
+      ctx.fillRect(x(i) - 8, y(height), 16, y(0) - y(height));
+    });
+    if (rows[0][0] === '유의파고') {
+      line([[60, y(2.3)], [401, y(2.3)]], '#a25734', 2.5);
+      text('2.3 m', 340, y(2.3) - 7, '#873f22', 14);
+    }
+    text(selected ? '가장 높은 4개를 파란색으로 표시' : '가상 표본 12개', 26, 260, '#183954', 14);
+  }
+
+  function marineHistory(rows) {
+    const choice = ['28 km/h', '12 km/h', '8 km/h'].indexOf(rows[0][1]);
+    const variables = [
+      ['풍속 (km/h)', [28, 12, 8], 30, '#216685'],
+      ['유의파고 (m)', [1.8, 2.4, 1.7], 3, '#536b91'],
+      ['주기 (초)', [5, 12, 12], 15, '#8e512f']
+    ];
+    for (const [index, [label, values, max, color]] of variables.entries()) {
+      const left = 18 + index * 137;
+      const y = value => 200 - value / max * 120;
+      text(label, left + 4, 42, color, 13);
+      text(String(max), left, 75, '#183954', 12);
+      line([[left, 80], [left, 200], [left + 122, 200]], '#91a9b4', 1.5);
+      values.forEach((value, i) => {
+        const x = left + 20 + i * 34;
+        ctx.fillStyle = i === choice ? color : '#b8cad5';
+        ctx.fillRect(x, y(value), 25, 200 - y(value));
+        text(String(value), x + 1, y(value) - 7, '#183954', 12);
+        text([8, 14, 20][i] + '시', x - 2, 224, '#183954', 11);
+      });
+    }
+  }
+
+  function solpoStart(rows) {
+    if (rows[0][0] !== '자료') return forecastRows(rows);
+    text('09시 솔포 일기도 · 가상 사례', 24, 40);
+    ctx.fillStyle = '#e8efe3';
+    ctx.fillRect(238, 60, 164, 159);
+    ctx.fillStyle = '#deeff6';
+    ctx.fillRect(26, 60, 212, 159);
+    line([[115, 75], [142, 138], [180, 207]], '#216685', 4);
+    for (const [x, y] of [[135, 122], [154, 155], [174, 192]]) {
+      ctx.fillStyle = '#216685';
+      ctx.beginPath();
+      ctx.moveTo(x - 6, y - 7);
+      ctx.lineTo(x + 16, y);
+      ctx.lineTo(x + 1, y + 11);
+      ctx.fill();
+    }
+    dot(295, 147, 7, '#8a4727');
+    text('솔포', 310, 153, '#783e25', 17);
+    text('한랭전선', 44, 93, '#216685', 15);
+    text('서쪽', 36, 246, '#183954', 14);
+    text('동쪽', 364, 246, '#183954', 14);
+  }
+
+  function solpoRevision(rows) {
+    if (rows[0][0] === '이전 위치') return movingRain(rows.map(([label, value], index) =>
+      [index < 2 ? label + ' 거리' : label, value]));
+    text('14:15 · 주 비 띠의 북쪽 선회', 24, 36);
+    ctx.fillStyle = '#d5eae4';
+    ctx.beginPath();
+    ctx.ellipse(238, 108, 123, 34, -0.41, 0, Math.PI * 2);
+    ctx.fill();
+    arrow([204, 111], [321, 67], '#287565');
+    text('레이더 강수 띠', 99, 118, '#245b4b', 15);
+    dot(318, 190, 7, '#8a4727');
+    text('솔포 · 아직 0 mm', 213, 222, '#783e25', 16);
+    text('도식의 거리와 크기는 실제 축척과 달라요.', 24, 260, '#183954', 13);
+  }
+
+  function solpoVerify(rows) {
+    if (rows[0][0] !== '행사') return forecastRows(rows);
+    const left = 52;
+    const width = 339;
+    const x = minutes => left + minutes * width / 180;
+    text('행사와 예보가 적용되는 시간', 24, 40);
+    line([[x(0), 90], [x(120), 90]], '#287565', 14);
+    text('행사', 26, 73, '#205e52', 15);
+    line([[x(0), 151], [x(180), 151]], '#377396', 14);
+    text('예보', 26, 133, '#216685', 15);
+    line([[x(125), 73], [x(125), 162]], '#8a4727', 2);
+    dot(x(125), 151, 7, '#8a4727');
+    text('17:05 첫 강수', x(125) - 63, 188, '#783e25', 15);
+    for (const minutes of [0, 60, 120, 180]) {
+      text(15 + minutes / 60 + '시', x(minutes) - 13, 238, '#183954', 13);
+    }
+  }
+
   function climateAxes(ticks, unit, xLabels) {
     const left = 62;
     const top = 52;
@@ -639,6 +757,12 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   }
 
   const draw = {
+    'wind-wave-swell': seaWaves,
+    'buoy-wave-report': buoyHeights,
+    'marine-report': marineHistory,
+    'final-first-brief': solpoStart,
+    'final-revise': solpoRevision,
+    'final-verify': solpoVerify,
     'snow-water': snowWater,
     'runoff-paths': runoffBalance,
     'stream-rise': streamChart,
