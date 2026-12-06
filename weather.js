@@ -1,7 +1,7 @@
 'use strict';
 
 const volleyballPage = location.pathname.endsWith('/volleyball.html');
-const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons, ...regionalLessons, ...tropicalLessons];
+const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons, ...regionalLessons, ...tropicalLessons, ...observingLessons, ...airQualityLessons];
 const lesson = pageLessons.find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || pageLessons[0];
 
 {
@@ -25,7 +25,9 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     { id: 'forecast-practice', title: '예보 읽기 종합 실습', lessons: lessonLinks(forecastPracticeLessons) },
     { id: 'forecast-review', title: '예보를 검증하는 법', lessons: lessonLinks(forecastReviewLessons) },
     { id: 'regional-weather', title: '해안과 산의 국지 날씨', lessons: lessonLinks(regionalLessons) },
-    { id: 'tropical-weather', title: '열대저기압과 지역별 위험', lessons: lessonLinks(tropicalLessons) }
+    { id: 'tropical-weather', title: '열대저기압과 지역별 위험', lessons: lessonLinks(tropicalLessons) },
+    { id: 'field-observations', title: '기상 관측 자료 읽기', lessons: lessonLinks(observingLessons) },
+    { id: 'air-quality', title: '날씨와 대기질', lessons: lessonLinks(airQualityLessons) }
   ];
   const unitIndex = units.findIndex(unit => unit.lessons.some(item => item.id === lesson.id));
   const unit = units[unitIndex];
@@ -353,6 +355,96 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     text('공통 기준면', 233, 242, '#183954', 13);
   }
 
+  function stationExposure(rows) {
+    const setting = rows[0][1];
+    ctx.fillStyle = '#dae9d5';
+    ctx.fillRect(24, 188, 382, 33);
+    if (setting === '햇빛 받는 벽') {
+      ctx.fillStyle = '#c59171';
+      ctx.fillRect(235, 60, 116, 128);
+      for (const y of [87, 114, 141, 168]) line([[235, y], [351, y]], '#ab785d', 2);
+      dot(80, 79, 16, '#f5b94e');
+      line([[98, 88], [179, 127]], '#d29535', 2);
+    } else if (setting === '나무 그늘') {
+      ctx.fillStyle = '#7e6749';
+      ctx.fillRect(263, 98, 15, 90);
+      dot(265, 82, 50, '#7aab77');
+      ctx.fillStyle = '#a4bda786';
+      ctx.fillRect(173, 188, 144, 24);
+    } else {
+      ctx.fillStyle = '#f9fcff';
+      ctx.fillRect(139, 115, 72, 30);
+      for (const y of [121, 127, 133, 139]) line([[142, y], [208, y]], '#7394a8', 2);
+    }
+    line([[175, 137], [175, 188]], '#405c6b', 3);
+    dot(175, 134, 5, '#9a4a22');
+    text(setting, 24, 37);
+    text('센서 ' + rows[1][1], 25, 250, '#153d52', 16);
+  }
+
+  function soundingProfile(rows) {
+    const parse = value => value.replaceAll('−', '-').split(',').map(Number);
+    const x = value => 82 + (value + 5) * 13;
+    const y = index => 213 - index * 47;
+    for (const value of [-5, 0, 5, 10, 15, 20]) {
+      line([[x(value), 65], [x(value), 213]], '#c2d2dc', 1);
+      text(String(value), x(value) - 7, 234, '#183954', 12);
+    }
+    for (let index = 0; index < 4; index++) {
+      line([[x(-5), y(index)], [x(20), y(index)]], '#c2d2dc', 1);
+      text(String(index / 2), 31, y(index) + 4, '#183954', 13);
+    }
+    rows.slice(0, 2).forEach(([label, value], i) => {
+      const color = i ? '#1b6b84' : '#a65432';
+      const points = parse(value).map((temperature, index) => [x(temperature), y(index)]);
+      line(points, color, 4);
+      points.forEach(([pointX, pointY]) => dot(pointX, pointY, 5, color));
+      text(label, 240 + i * 66, 37, color, 16);
+    });
+    text('높이 (km)', 25, 36, '#183954', 14);
+    text('온도 (°C)', 325, 260, '#183954', 14);
+  }
+
+  function mixingLayer(rows) {
+    if (rows[0][0] !== '혼합 높이') return forecastRows(rows);
+    const height = Number.parseInt(rows[0][1], 10) * 0.23;
+    const bottom = 214;
+    ctx.fillStyle = '#d8eaf4';
+    ctx.fillRect(73, bottom - height, 281, height);
+    line([[73, bottom - height], [354, bottom - height]], '#216685', 3);
+    line([[73, bottom], [354, bottom]], '#546c64', 3);
+    for (let i = 0; i < 16; i++) {
+      dot(88 + (i * 61) % 254, bottom - 6 - (i * 13) % (height - 12), 3.1, '#8a4727');
+    }
+    text('같은 양을 서로 다른 높이에 섞기', 24, 34, '#183954', 17);
+    text(rows[0][1] + ' · 상대 농도 ' + rows[1][1], 31, 256, '#183954', 17);
+  }
+
+  function dailyAirChart(rows) {
+    const times = ['08시', '15시', '19시'];
+    const selection = ['08:00', '15:00', '19:00'].indexOf(rows[0][1]);
+    const series = [
+      ['PM₂.₅ (µg/m³)', [28, 12, 15], 30, '#216685'],
+      ['지표 오존 (ppb)', [20, 65, 38], 70, '#9a502b']
+    ];
+    for (const [panel, [label, values, maximum, color]] of series.entries()) {
+      const left = 29 + panel * 199;
+      const bottom = 203;
+      text(label, left, 46, color, 14);
+      line([[left, 74], [left, bottom], [left + 167, bottom]], '#8ca5b3', 2);
+      text(String(maximum), left + 2, 69, '#183954', 12);
+      text('0', left + 2, 219, '#183954', 12);
+      values.forEach((value, index) => {
+        const x = left + 20 + index * 50;
+        const height = value / maximum * 115;
+        ctx.fillStyle = index === selection ? color : '#b8cad5';
+        ctx.fillRect(x, bottom - height, 32, height);
+        text(String(value), x + 4, bottom - height - 5, '#183954', 12);
+        text(times[index], x - 1, 238, '#183954', 12);
+      });
+    }
+  }
+
   function climateAxes(ticks, unit, xLabels) {
     const left = 62;
     const top = 52;
@@ -373,6 +465,12 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   }
 
   const draw = {
+    'station-exposure': stationExposure,
+    sounding: soundingProfile,
+    'observation-qc': forecastRows,
+    'mixing-layer': mixingLayer,
+    'particle-transport': forecastRows,
+    'ozone-daily': dailyAirChart,
     'sea-breeze': coastalFlow,
     'rain-shadow': terrainFlow,
     'local-forecast': forecastRows,
