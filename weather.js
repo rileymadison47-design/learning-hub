@@ -1,7 +1,7 @@
 'use strict';
 
 const volleyballPage = location.pathname.endsWith('/volleyball.html');
-const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons];
+const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons];
 const lesson = pageLessons.find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || pageLessons[0];
 
 {
@@ -21,7 +21,9 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     { id: 'forecast', title: '날씨 관측과 예보', lessons: lessonLinks(forecastLessons) },
     { id: 'synthesis', title: '큰 규모의 바람과 종합 일기도', lessons: lessonLinks(synthesisLessons) },
     { id: 'hazards', title: '생활 속 위험 기상', lessons: lessonLinks(hazardLessons) },
-    { id: 'climate', title: '날씨에서 기후로', lessons: lessonLinks(climateLessons) }
+    { id: 'climate', title: '날씨에서 기후로', lessons: lessonLinks(climateLessons) },
+    { id: 'forecast-practice', title: '예보 읽기 종합 실습', lessons: lessonLinks(forecastPracticeLessons) },
+    { id: 'forecast-review', title: '예보를 검증하는 법', lessons: lessonLinks(forecastReviewLessons) }
   ];
   const unitIndex = units.findIndex(unit => unit.lessons.some(item => item.id === lesson.id));
   const unit = units[unitIndex];
@@ -167,6 +169,64 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     });
   }
 
+  function forecastRows(rows) {
+    text('선택한 상황의 가상 자료', 24, 37, '#183954', 17);
+    for (const [index, [label, value]] of rows.entries()) {
+      const y = 57 + 63 * index;
+      ctx.fillStyle = index === 2 ? '#d8ecec' : '#eaf2f9';
+      ctx.fillRect(24, y, 382, 48);
+      line([[24, y], [24, y + 48]], index === 2 ? '#187476' : '#2d6790', 3);
+      text(label, 37, y + 30, '#183954', 15);
+      text(value, 199, y + 30, '#123c55', 18);
+    }
+  }
+
+  function forecastClock(rows) {
+    text('하루 안에서 시각 맞추기', 24, 34);
+    const x = hour => 42 + hour * 14.4;
+    line([[x(0), 157], [x(24), 157]], '#607787', 2);
+    for (const hour of [0, 6, 12, 18, 24]) {
+      line([[x(hour), 152], [x(hour), 164]], '#607787', 2);
+      text(String(hour), x(hour) - 7, 184, '#183954', 13);
+    }
+    rows.forEach(([label, value], index) => {
+      const hour = Number.parseInt(value, 10);
+      const y = index === 0 ? 83 : index === 1 ? 119 : 225;
+      line([[x(hour), 157], [x(hour), index === 2 ? 204 : y + 8]], '#216685', 2);
+      dot(x(hour), 157, 5, index === 2 ? '#8a4727' : '#216685');
+      text(label + ' ' + value, Math.min(x(hour) - 18, 295), y, '#183954', 15);
+    });
+  }
+
+  function movingRain(rows) {
+    forecastRows(rows);
+    const distances = rows.slice(0, 2).map(([label, value]) =>
+      label.endsWith('거리') ? Number.parseFloat(value) : NaN);
+    if (!distances.every(Number.isFinite)) return;
+    const city = 390;
+    const x = km => city - km * 6.2;
+    line([[68, 251], [city, 251]], '#819bad', 2);
+    distances.forEach((km, index) => dot(x(km), 251, 6, index ? '#187476' : '#7a9cad'));
+    dot(city, 251, 7, '#8a4727');
+    text('서쪽', 24, 255, '#183954', 13);
+    text('도시', 374, 274, '#183954', 13);
+    arrow([x(distances[0]), 236], [x(distances[1]), 236], '#187476');
+  }
+
+  function forecastProbability(rows) {
+    forecastRows(rows);
+    const probability = Number(rows[0][1]);
+    const outcome = Number(rows[1][1]);
+    if (!Number.isFinite(probability) || rows[0][0] !== '예보 확률') return;
+    const x = value => 40 + value * 350;
+    line([[x(0), 246], [x(1), 246]], '#819bad', 2);
+    line([[x(probability), 246], [x(outcome), 246]], '#9bc8d2', 7);
+    dot(x(probability), 246, 6, '#216685');
+    dot(x(outcome), 246, 6, '#8a4727');
+    text('0', x(0) - 4, 269, '#183954', 13);
+    text('1', x(1) - 4, 269, '#183954', 13);
+  }
+
   function climateAxes(ticks, unit, xLabels) {
     const left = 62;
     const top = 52;
@@ -187,6 +247,14 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   }
 
   const draw = {
+    'forecast-clock': forecastClock,
+    'rain-arrival': movingRain,
+    'point-area': forecastRows,
+    'forecast-brief': forecastRows,
+    'forecast-errors': forecastRows,
+    'rain-table': forecastRows,
+    'probability-score': forecastProbability,
+    'forecast-audit': forecastRows,
     normals([normal, observed]) {
       compareBars([['평년', normal], ['관측', observed]], 0, 25, '기온 (°C)');
       const difference = observed - normal;
