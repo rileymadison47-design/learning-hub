@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>홈 | Personal Learning Hub</title>
 <link rel="stylesheet" href="style.css?v=2">
-<link rel="stylesheet" href="home.css?v=2">
+<link rel="stylesheet" href="home.css?v=3">
 <script>
   function openPreviousLessonAddress() {
     if (['#top', '#lesson', '#worksheet', '#records'].includes(location.hash)) {
@@ -17,18 +17,25 @@
 </script>
 </head>
 <body>
-<header class="mast"><a href="index.html" aria-current="page">Personal Learning Hub</a><nav aria-label="홈 메뉴"><a href="#courses">과목</a><a href="weather.html#unit">진도와 단원 백업</a></nav></header>
+<header class="mast"><a href="index.html" aria-current="page">Personal Learning Hub</a><nav aria-label="홈 메뉴"><a href="#courses">과목</a></nav></header>
 <main>
-<section class="hero home-hero" aria-labelledby="title">
-<div class="hero-copy">
+<section id="courses" class="home-picker" aria-labelledby="title">
 <h1 id="title">나의 학습 허브</h1>
-<p>일기도와 예보를 읽고, 배구 코트에서 랠리를 분석해 보세요.</p>
-<a class="button primary" href="weather.html#unit">기상학 단원 열기</a>
+<div class="home-subjects">
+<a class="home-subject-card" href="#meteorology">
+<span class="home-subject-title">기상학 <span aria-hidden="true">→</span></span>
+<span>대기와 일기도부터 예보와 기후까지</span>
+<span class="home-subject-count">6단원 · 26과</span>
+</a>
+<a class="home-subject-card" href="#volleyball">
+<span class="home-subject-title">배구 전술과 분석 <span aria-hidden="true">→</span></span>
+<span>로테이션과 리시브부터 팀 전술과 경기 기록까지</span>
+<span class="home-subject-count">2단원 · 8과</span>
+</a>
 </div>
-<div class="horizon" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
 </section>
-<section id="courses" aria-labelledby="courses-title">
-<h2 id="courses-title">과목</h2>
+<section id="meteorology" class="home-subject" aria-labelledby="meteorology-title">
+<h2 id="meteorology-title">기상학 단원</h2>
 <article class="home-course">
 <div class="course-copy"><p class="eyebrow">MET 101</p><h3>기상학</h3>
 <p>〈대기와 일기도〉 · 레슨 6개</p>
@@ -97,6 +104,9 @@
 <a href="weather.html?lesson=enso">엘니뇨와 계절전망 <span aria-hidden="true">→</span></a>
 </nav>
 </article>
+</section>
+<section id="volleyball" class="home-subject" aria-labelledby="volleyball-title">
+<h2 id="volleyball-title">배구 전술과 분석 단원</h2>
 <article class="home-course">
 <div class="course-copy"><p class="eyebrow">VBA 101</p><h3>배구 전술과 분석</h3>
 <p>〈코트에서 랠리까지〉 · 레슨 4개</p>
