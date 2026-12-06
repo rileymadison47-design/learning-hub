@@ -4,7 +4,8 @@ const byId = id => document.getElementById(id);
 const pointsAvailable = lesson.questions.reduce((sum, question) => sum + question.points, 0);
 const isFirstLesson = lesson.id === 'met-101-atmosphere';
 const key = isFirstLesson ? 'personal-learning-hub:v1' : `personal-learning-hub:v1:${lesson.id}`;
-const lessonRecords = RecordData.forLesson(lesson.id, lesson.questions.map(question => question.points));
+const lessonRecords = RecordData.forLesson(lesson.id, lesson.questions.map(question => question.points),
+  lesson.quiz?.map(question => question.options.length));
 let record = lessonRecords.blank();
 let storageReadable = true;
 try {
@@ -55,7 +56,11 @@ function renderRecord() {
   byId('notes').value = record.notes;
   byId('bookmark').checked = record.bookmarked;
   byId('progress').textContent = record.completed ? '1 / 1 레슨 완료' : '0 / 1 레슨 완료';
-  byId('result').textContent = record.completed ? `${record.scores.reduce((sum, value) => sum + value, 0)} / ${pointsAvailable}점` : '채점 전';
+  const legacyScore = record.scores.every(score => score !== null);
+  const quizScore = record.quiz?.submitted ? record.quiz.choices.filter((choice, index) => choice === lesson.quiz[index].correct).length : null;
+  byId('result').textContent = quizScore !== null ? `${quizScore} / ${lesson.quiz.length}점` :
+    legacyScore ? `${record.scores.reduce((sum, value) => sum + value, 0)} / ${pointsAvailable}점${lesson.quiz ? ' · 이전 자기 채점' : ''}` : '채점 전';
+  document.dispatchEvent(new Event('hub:record'));
 }
 
 function save({ restore = false } = {}) {
@@ -121,8 +126,9 @@ byId('import').addEventListener('change', async event => {
     if (request !== importRequest) return;
     pending = candidate;
     const date = pending.updatedAt ? new Date(pending.updatedAt).toLocaleString('ko-KR') : '날짜 없음';
-    const answered = pending.answers.filter(answer => answer.trim()).length;
-    byId('restore-preview').textContent = `백업 미리보기 · ${date} · 답안 ${answered}/3개 · ${pending.completed ? '완료' : '진행 중'}. 교체하면 이 브라우저의 현재 기록을 덮어씁니다.`;
+    const answered = pending.quiz ? pending.quiz.choices.filter(choice => choice !== null).length : pending.answers.filter(answer => answer.trim()).length;
+    const total = pending.quiz ? pending.quiz.choices.length : pending.answers.length;
+    byId('restore-preview').textContent = `백업 미리보기 · ${date} · 답안 ${answered}/${total}개 · ${pending.completed ? '완료' : '진행 중'}. 교체하면 이 브라우저의 현재 기록을 덮어씁니다.`;
     byId('restore-panel').hidden = false;
     byId('restore').focus();
   } catch (error) {

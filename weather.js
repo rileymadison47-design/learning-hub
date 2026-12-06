@@ -610,7 +610,8 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     let pending;
     let selection = 0;
     const unitStatus = element('unit-status');
-    const formats = new Map(course.map(item => [item.id, RecordData.forLesson(item.id, item.questions?.map(question => question.points) || [2, 3, 3])]));
+    const formats = new Map(course.map(item => [item.id, RecordData.forLesson(item.id,
+      item.questions?.map(question => question.points) || [2, 3, 3], typeof studyQuiz === 'function' ? studyQuiz(item.id)?.map(question => question[1].length) : undefined)]));
 
     function readSaved() {
       return course.flatMap(item => {
@@ -632,9 +633,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       element('unit-import').value = '';
     }
     progress();
-    document.addEventListener('click', event => {
-      if (event.target.id === 'grade') progress();
-    });
+    document.addEventListener('hub:record', progress);
     window.addEventListener('storage', progress);
     element('unit-export').onclick = () => {
       try {
