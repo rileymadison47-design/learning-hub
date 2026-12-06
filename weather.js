@@ -1,7 +1,7 @@
 'use strict';
 
 const volleyballPage = location.pathname.endsWith('/volleyball.html');
-const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons];
+const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons];
 const lesson = pageLessons.find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || pageLessons[0];
 
 {
@@ -20,7 +20,8 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     { id: 'convection', title: '가열과 대류', lessons: lessonLinks(stormLessons) },
     { id: 'forecast', title: '날씨 관측과 예보', lessons: lessonLinks(forecastLessons) },
     { id: 'synthesis', title: '큰 규모의 바람과 종합 일기도', lessons: lessonLinks(synthesisLessons) },
-    { id: 'hazards', title: '생활 속 위험 기상', lessons: lessonLinks(hazardLessons) }
+    { id: 'hazards', title: '생활 속 위험 기상', lessons: lessonLinks(hazardLessons) },
+    { id: 'climate', title: '날씨에서 기후로', lessons: lessonLinks(climateLessons) }
   ];
   const unitIndex = units.findIndex(unit => unit.lessons.some(item => item.id === lesson.id));
   const unit = units[unitIndex];
@@ -166,7 +167,66 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     });
   }
 
+  function climateAxes(ticks, unit, xLabels) {
+    const left = 62;
+    const top = 52;
+    const width = 342;
+    const height = 161;
+    const min = ticks[0];
+    const max = ticks.at(-1);
+    const x = index => left + (index + 0.5) * width / xLabels.length;
+    const y = value => top + (max - value) * height / (max - min);
+    for (const value of ticks) {
+      const baseline = value === 0 ? '#607787' : '#b5c9d3';
+      line([[left, y(value)], [left + width, y(value)]], baseline, value === 0 ? 2 : 1);
+      text(String(value), 27, y(value) + 4, '#183954', 12);
+    }
+    xLabels.forEach((label, index) => text(String(label), x(index) - 6, 234, '#183954', 12));
+    text(unit, 25, 28, '#183954', 15);
+    return { x, y };
+  }
+
   const draw = {
+    normals([normal, observed]) {
+      compareBars([['평년', normal], ['관측', observed]], 0, 25, '기온 (°C)');
+      const difference = observed - normal;
+      text('관측 − 평년 = ' + (difference >= 0 ? '+' : '−') + Math.abs(difference) + '°C', 20, 263);
+    },
+    'climate-graph'(values) {
+      const months = values.map((_, index) => index + 1);
+      const { x, y } = climateAxes([0, 25, 50, 75, 100], '월 강수 (mm)', months);
+      ctx.fillStyle = '#216685';
+      values.forEach((value, index) => ctx.fillRect(x(index) - 9, y(value), 18, y(0) - y(value)));
+      text('월', 394, 255, '#183954', 13);
+    },
+    'climate-trend'([start, end]) {
+      const values = [-0.3, 0.1, -0.4, 0.2, -0.3, 0.1, -0.2, 0.4, 0.4, 0.8, 0.5, 0.2];
+      const years = values.map((_, index) => index + 1);
+      const { x, y } = climateAxes([-0.5, 0, 0.5, 1], '연평균 편차 (°C)', years);
+      const points = values.map((value, index) => [x(index), y(value)]);
+      line(points, '#a3b7c2', 2);
+      line(points.slice(start, end + 1), '#125b78', 3);
+      points.forEach(([pointX, pointY], index) =>
+        dot(pointX, pointY, 4, index >= start && index <= end ? '#125b78' : '#a3b7c2'));
+      text('관측 연차', 331, 255, '#183954', 13);
+    },
+    enso(values) {
+      const colors = ['#216685', '#5e737d', '#8a4727'];
+      const labels = ['낮음', '비슷함', '높음'];
+      let left = 28;
+      values.forEach((value, index) => {
+        const width = value * 3.74;
+        ctx.fillStyle = colors[index];
+        ctx.fillRect(left, 105, width, 70);
+        ctx.save();
+        ctx.textAlign = 'center';
+        text(labels[index], left + width / 2, 133, '#fff', 15);
+        text(value + '%', left + width / 2, 158, '#fff', 18);
+        ctx.restore();
+        left += width;
+      });
+      text('한 계절 평균 기온의 범주 확률', 28, 73);
+    },
     'winter-precip'(temperatures) {
       const x = temperature => 257 + temperature * 13;
       const y = index => 220 - index * 56;
