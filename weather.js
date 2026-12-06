@@ -1,19 +1,26 @@
 'use strict';
 
-const lesson = [...weatherLessons, ...stormLessons]
+const lesson = [...weatherLessons, ...stormLessons, ...forecastLessons]
   .find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || weatherLessons[0];
 
 {
   const element = id => document.getElementById(id);
-  const secondUnit = stormLessons.includes(lesson);
   const firstUnit = [
     { id: 'met-101-atmosphere', title: '하늘의 구조', url: 'atmosphere.html' },
     { id: 'met-101-wind', title: '기압과 바람', url: 'wind.html' },
     ...weatherLessons.map(item => ({ ...item, url: 'weather.html?lesson=' + item.theme }))
   ];
-  const stormUnit = stormLessons.map(item => ({ ...item, url: 'weather.html?lesson=' + item.theme }));
-  const course = secondUnit ? stormUnit : firstUnit;
-  const unitId = secondUnit ? 'convection' : 'surface-weather';
+  const lessonLinks = lessons => lessons.map(item => ({ ...item, url: 'weather.html?lesson=' + item.theme }));
+  const units = [
+    { id: 'surface-weather', title: '대기와 일기도', lessons: firstUnit, entry: firstUnit[2] },
+    { id: 'convection', title: '가열과 대류', lessons: lessonLinks(stormLessons) },
+    { id: 'forecast', title: '날씨 관측과 예보', lessons: lessonLinks(forecastLessons) }
+  ];
+  const unitIndex = units.findIndex(unit => unit.lessons.some(item => item.id === lesson.id));
+  const unit = units[unitIndex];
+  const course = unit.lessons;
+  const unitId = unit.id;
+  const previousLessons = units.slice(0, unitIndex).reduce((total, entry) => total + entry.lessons.length, 0);
   const position = course.findIndex(item => item.id === lesson.id);
   const storageKey = item => item.id === 'met-101-atmosphere' ? 'personal-learning-hub:v1' : 'personal-learning-hub:v1:' + item.id;
 
@@ -28,19 +35,23 @@ const lesson = [...weatherLessons, ...stormLessons]
 
   document.title = lesson.title + ' | Personal Learning Hub';
   const labels = {
-    title: lesson.title, eyebrow: 'MET 101 · 레슨 ' + (position + (secondUnit ? firstUnit.length : 0) + 1), intro: lesson.intro,
-    'unit-title': secondUnit ? '가열과 대류' : '대기와 일기도',
+    title: lesson.title, eyebrow: 'MET 101 · 레슨 ' + (position + previousLessons + 1), intro: lesson.intro,
+    'unit-title': unit.title,
     'lesson-title': lesson.heading, opening: lesson.opening, 'lab-title': lesson.labTitle,
     instructions: lesson.instructions, caption: lesson.caption,
     'takeaway-title': lesson.takeaway[0], takeaway: lesson.takeaway[1]
   };
   for (const [id, value] of Object.entries(labels)) element(id).textContent = value;
   course.forEach((item, index) => element('unit-links').append(link(item, (index + 1) + '. ' + item.title)));
-  const otherUnit = link(secondUnit ? firstUnit[2] : stormUnit[0], secondUnit ? '← 1단원 · 대기와 일기도' : '2단원 · 가열과 대류 →');
-  otherUnit.href += '#unit';
-  element('unit-links').append(otherUnit);
+  units.forEach((entry, index) => {
+    if (entry === unit) return;
+    const anchor = link(entry.entry || entry.lessons[0], (index + 1) + '단원 · ' + entry.title);
+    anchor.href += '#unit';
+    element('unit-links').append(anchor);
+  });
+  const next = units[unitIndex + 1];
   if (course[position + 1]) element('next-link').append(link(course[position + 1], '다음 레슨 · ' + course[position + 1].title + ' →'));
-  else if (!secondUnit) element('next-link').append(link(stormUnit[0], '다음 단원 · 가열과 대류 →'));
+  else if (next) element('next-link').append(link(next.lessons[0], '다음 단원 · ' + next.title + ' →'));
   else {
     const end = document.createElement('a');
     end.className = 'button';
@@ -111,6 +122,62 @@ const lesson = [...weatherLessons, ...stormLessons]
   }
 
   const draw = {
+    radar([stage]) {
+      text('북 ↑    동 →', 25, 36);
+      text(stage === 0 ? '14:00' : '14:20', 325, 36);
+      const center = stage === 0 ? 147 : 288;
+      for (const [radius, color] of [[74, '#a9d39e'], [53, '#74ae69'], [29, '#eda75d']]) {
+        ctx.beginPath();
+        ctx.fillStyle = color;
+        ctx.ellipse(center, 137, radius, radius * .66, -.3, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+      for (const [name, x] of [['A', 131], ['B', 316]]) {
+        dot(x, 160, 12, '#fff');
+        text(name, x - 6, 167);
+      }
+      if (stage === 2) {
+        line([[316, 176], [316, 200]], '#355d76', 2);
+        text('B 지상 우량계  0.0 mm', 200, 224);
+      }
+      text('연두 · 낮음   주황 · 높음', 25, 257, '#31536b', 15);
+    },
+    satellite([stage]) {
+      ctx.fillStyle = stage ? '#283c59' : '#487c92';
+      ctx.fillRect(0, 0, 430, 280);
+      filled([[194, 219], [276, 124], [321, 165], [350, 128], [419, 219]], '#364e5e');
+      filled([[247, 158], [276, 124], [303, 148], [284, 147], [266, 161]], stage ? '#e7b665' : '#fff');
+      for (const [x, y, radius] of [[99, 127, 42], [150, 95, 41], [182, 126, 38], [66, 144, 29]]) {
+        dot(x, y, radius, stage ? '#a2d9fb' : '#fff');
+      }
+      text(stage === 0 ? '낮 · 가시' : stage === 1 ? '낮 · 적외선' : '밤 · 적외선', 24, 34, '#fff');
+      text(stage ? '구름 −45°C' : '구름', 77, 203, '#fff');
+      text(stage ? '산 표면 −5°C' : '눈 덮인 산', 276, 254, '#fff');
+    },
+    models([values]) {
+      text('내일 낮 기온 (°C)', 24, 37);
+      const x = value => 43 + (value - 8) * 24;
+      line([[43, 154], [380, 154]], '#52778d');
+      for (const tick of [8, 10, 12, 14, 16, 18, 20, 22]) {
+        line([[x(tick), 147], [x(tick), 162]], '#52778d', 2);
+        text(String(tick), x(tick) - 9, 183, '#34556d', 13);
+      }
+      const first = Math.min(...values);
+      const last = Math.max(...values);
+      if (values.length > 1) line([[x(first), 102], [x(last), 102]], '#57858c', 3);
+      for (const value of values) dot(x(value), 102, 8, '#1a626d');
+      text('대표값 15°C', 28, 232);
+      if (values.length > 1) text('최저–최고 차 ' + (last - first) + '°C', 197, 232);
+    },
+    probability([placeTime, probability, threshold]) {
+      text(placeTime, 28, 50);
+      text(probability + '%', 28, 112, '#185675', 44);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(29, 143, 364, 35);
+      ctx.fillStyle = '#287783';
+      ctx.fillRect(29, 143, 364 * probability / 100, 35);
+      text(threshold + ' · 0.01인치 이상', 28, 234);
+    },
     heating([incoming, outgoing]) {
       text('같은 시간 동안 전달된 에너지', 25, 44);
       const bar = (label, amount, y, color) => {
@@ -326,7 +393,7 @@ const lesson = [...weatherLessons, ...stormLessons]
         const url = URL.createObjectURL(new Blob([JSON.stringify(archive, null, 2)], { type: 'application/json' }));
         const anchor = document.createElement('a');
         anchor.href = url;
-        anchor.download = secondUnit ? 'learning-hub-met-101-convection.json' : 'learning-hub-met-101-unit.json';
+        anchor.download = 'learning-hub-met-101-' + (unitId === 'surface-weather' ? 'unit' : unitId) + '.json';
         anchor.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       } catch (error) { unitStatus.textContent = error.message; }
