@@ -1,7 +1,7 @@
 'use strict';
 
 const volleyballPage = location.pathname.endsWith('/volleyball.html');
-const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics, ...servePlanLessons, ...rotationAttackLessons] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons, ...regionalLessons, ...tropicalLessons, ...observingLessons, ...airQualityLessons, ...cloudParticleLessons, ...cityWeatherLessons, ...watershedLessons, ...severeStormLessons, ...marineLessons, ...finalForecastLessons];
+const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics, ...servePlanLessons, ...rotationAttackLessons, ...volleyballMetricsLessons, ...volleyballScoutingLessons] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons, ...regionalLessons, ...tropicalLessons, ...observingLessons, ...airQualityLessons, ...cloudParticleLessons, ...cityWeatherLessons, ...watershedLessons, ...severeStormLessons, ...marineLessons, ...finalForecastLessons];
 const lesson = pageLessons.find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || pageLessons[0];
 
 {
@@ -16,7 +16,9 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     { id: 'volleyball-foundations', title: '코트에서 랠리까지', lessons: lessonLinks(volleyballLessons, 'volleyball.html') },
     { id: 'volleyball-tactics', title: '팀 전술과 경기 분석', lessons: lessonLinks(volleyballTactics, 'volleyball.html') },
     { id: 'volleyball-serve-plan', title: '서브 목표와 리시브 배치', lessons: lessonLinks(servePlanLessons, 'volleyball.html') },
-    { id: 'volleyball-rotation-attack', title: '로테이션별 공격과 블록 대응', lessons: lessonLinks(rotationAttackLessons, 'volleyball.html') }
+    { id: 'volleyball-rotation-attack', title: '로테이션별 공격과 블록 대응', lessons: lessonLinks(rotationAttackLessons, 'volleyball.html') },
+    { id: 'volleyball-metrics', title: '경기 영상 코딩과 지표 비교', lessons: lessonLinks(volleyballMetricsLessons, 'volleyball.html') },
+    { id: 'volleyball-scouting', title: '상대 분석과 경기 중 조정', lessons: lessonLinks(volleyballScoutingLessons, 'volleyball.html') }
   ] : [
     { id: 'surface-weather', title: '대기와 일기도', lessons: firstUnit, entry: firstUnit[2] },
     { id: 'convection', title: '가열과 대류', lessons: lessonLinks(stormLessons) },
@@ -846,7 +848,109 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     text(['목표 패스와 중앙 후보', '높은 바깥 공 · C는 커버', 'S 첫 터치 → T가 연결'][stage], 49, 262, '#183954', 15);
   }
 
+  function rallyFrames([stage]) {
+    teamCourt(116, 235);
+    teamCourt(116, 45);
+    player('R', 192, 193, '#216685');
+    player('S', 249, 143, '#216685');
+    player('H', 111, 145, '#216685');
+    player('D', 147, 79, '#8c5638');
+    const routes = [
+      [[192, 176], [249, 154]],
+      [[238, 143], [109, 144], [148, 94]],
+      [[162, 88], [217, 173], [337, 78]]
+    ];
+    routes[stage].slice(1).forEach((target, i) => arrow(routes[stage][i], target, '#11706b'));
+    if (stage === 2) dot(337, 78, 6, '#9b522e');
+    text(['첫 패스 · 목표 도착', '첫 공격 · 랠리 계속', '최종 득점 · 사이드아웃 성공'][stage], 49, 262, '#183954', 15);
+  }
+
+  function metricBars(values, labels, colors, total, title) {
+    const left = 103;
+    const width = 287;
+    text(title, 24, 39);
+    values.forEach((value, index) => {
+      const y = 78 + index * 57;
+      text(labels[index], 25, y + 19, '#183954', 14);
+      ctx.fillStyle = '#deebf1';
+      ctx.fillRect(left, y, width, 24);
+      ctx.fillStyle = colors[index];
+      ctx.fillRect(left, y, value / total * width, 24);
+      text(value + ' / ' + total, left, y + 43, '#183954', 14);
+    });
+  }
+
+  function sideoutCompare([stage, won, total]) {
+    metricBars([won, total - won], ['승리', '패배'], ['#216685', '#a7613f'], total,
+      ['세트 1', '세트 2', '두 세트 합산'][stage]);
+    text('사이드아웃률 ' + Math.round(won / total * 100) + '%', 24, 255, '#183954', 17);
+  }
+
+  function contextualAttack([stage, kills, errors, continues]) {
+    const attempts = kills + errors + continues;
+    metricBars([kills, errors, continues], ['킬', '실책', '계속'], ['#216685', '#a7613f', '#538169'], attempts,
+      ['목표 패스', '네트에서 먼 패스', '두 조건 합산'][stage]);
+    text('효율 ' + ((kills - errors) / attempts).toFixed(3), 253, 264, '#183954', 16);
+  }
+
+  function scoutRoutes([stage, left, middle, right]) {
+    teamCourt(56, 230);
+    player('S', 214, 157, '#39765f');
+    const labels = [[105, '왼쪽', left], [213, '중앙', middle], [321, '오른쪽', right]];
+    labels.forEach(([x, label, count]) => {
+      line([[214, 139], [x, 96]], '#226884', 2 + count * 0.52);
+      dot(x, 95, 5, '#226884');
+      text(label + ' ' + count, x - 24, 81, '#183954', 13);
+    });
+    text(['어려운 패스', '목표 패스', '두 조건 합산'][stage] + ' · ' + (left + middle + right) + '회',
+      50, 258, '#183954', 15);
+  }
+
+  function timeoutCourt([stage]) {
+    teamCourt(115, 235);
+    teamCourt(115, 45);
+    player('H', 108, 83, '#8c5638');
+    player('M', 213, 82, '#8c5638');
+    player('B', 110, 139, '#216685');
+    player('B', stage === 1 ? 153 : 220, 139, '#216685');
+    if (stage < 2) {
+      arrow([217, 173], [stage ? 155 : 190, 151], '#26766b');
+      line([[127, 122], [stage ? 136 : 202, 122]], '#a45d3d', stage ? 2 : 4);
+    } else {
+      arrow([222, 169], [213, 153], '#26766b');
+      arrow([223, 171], [315, 146], '#26766b');
+    }
+    text(['늦은 합류', '핀과 미들이 닫는 위치', '목표 패스라면 중앙과 반대쪽 읽기'][stage],
+      49, 262, '#183954', 15);
+  }
+
+  function matchBeforeAfter([stage, closed, won, total]) {
+    const left = 133;
+    const width = 265;
+    text(['조정 전', '조정 후', '전후 비교'][stage], 24, 42);
+    for (const [index, [label, value, color]] of [['블록 닫힘', closed, '#216685'], ['랠리 승리', won, '#45806b']].entries()) {
+      const y = 87 + index * 75;
+      text(label, 24, y + 20, '#183954', 15);
+      ctx.fillStyle = '#deebf1';
+      ctx.fillRect(left, y, width, 29);
+      ctx.fillStyle = color;
+      ctx.fillRect(left, y, value / total * width, 29);
+      if (stage === 2) {
+        const old = left + 2 / total * width;
+        line([[old, y - 7], [old, y + 35]], '#a05b39', 2.5);
+      }
+      text(value + ' / ' + total, left, y + 53, '#183954', 14);
+    }
+    if (stage === 2) text('갈색 선 · 조정 전 결과', 24, 251, '#783e25', 14);
+  }
+
   const draw = {
+    'rally-coding': rallyFrames,
+    'metric-denominators': sideoutCompare,
+    'attack-context': contextualAttack,
+    'scout-pattern': scoutRoutes,
+    'timeout-adjust': timeoutCourt,
+    'match-review': matchBeforeAfter,
     'serve-target': serveTarget,
     'receive-adjust': receiveShift,
     'serve-receive-match': serveResults,
