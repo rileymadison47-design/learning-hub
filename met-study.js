@@ -299,3 +299,18 @@ Object.assign(metStudy, {
     ]
   }
 });
+
+// Each authored question gives the key first, then three common misreadings.
+function addStudy(id, goals, chapters, guided, questions) {
+  const positions = [1, 3, 0, 2, 1, 0, 3, 2];
+  const offset = Array.from(id).reduce((sum, char) => sum + char.charCodeAt(0), 0) % positions.length;
+  metStudy[id] = {
+    goals, chapters, guided: guided.length === 2 ? ['상황에 적용하기', ...guided] : guided, sources: [],
+    quiz: questions.map(([prompt, correct, distractors, feedback], index) => {
+      const options = [...distractors];
+      const position = positions[(index + offset) % positions.length];
+      options.splice(position, 0, correct);
+      return [prompt, options, position, feedback];
+    })
+  };
+}

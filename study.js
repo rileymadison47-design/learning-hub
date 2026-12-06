@@ -38,14 +38,16 @@
       exercise.append(create('h3', title), create('p', task), solution);
       lab.after(exercise);
 
-      const source = create('p', '심화 노트 출처 · ', 'source');
-      study.sources.forEach(([label, url], index) => {
-        if (index) source.append(' · ');
-        const anchor = create('a', label);
-        anchor.href = url;
-        source.append(anchor);
-      });
-      main.append(source);
+      if (study.sources.length) {
+        const source = create('p', '심화 노트 출처 · ', 'source');
+        study.sources.forEach(([label, url], index) => {
+          if (index) source.append(' · ');
+          const anchor = create('a', label);
+          anchor.href = url;
+          source.append(anchor);
+        });
+        main.append(source);
+      }
       if (lesson.id === 'met-101-atmosphere') {
         const recordsHelp = document.querySelector('#records .source');
         if (recordsHelp) recordsHelp.textContent = '새 객관식 답안은 브라우저와 개별·단원 JSON 백업에 저장됩니다. 현재 배포된 Google Sheets 보관함은 이전 서술형 형식만 지원하므로 객관식 기록은 JSON 파일로 보관하세요.';
