@@ -5,7 +5,7 @@ const lesson = weatherLessons.find(item => item.theme === new URLSearchParams(lo
 {
   const element = id => document.getElementById(id);
   const course = [
-    { id: 'met-101-atmosphere', title: '하늘의 구조', url: 'index.html' },
+    { id: 'met-101-atmosphere', title: '하늘의 구조', url: 'atmosphere.html' },
     { id: 'met-101-wind', title: '기압과 바람', url: 'wind.html' },
     ...weatherLessons.map(item => ({ ...item, url: 'weather.html?lesson=' + item.theme }))
   ];
