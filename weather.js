@@ -1,16 +1,21 @@
 'use strict';
 
-const lesson = weatherLessons.find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || weatherLessons[0];
+const lesson = [...weatherLessons, ...stormLessons]
+  .find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || weatherLessons[0];
 
 {
   const element = id => document.getElementById(id);
-  const course = [
+  const secondUnit = stormLessons.includes(lesson);
+  const firstUnit = [
     { id: 'met-101-atmosphere', title: '하늘의 구조', url: 'atmosphere.html' },
     { id: 'met-101-wind', title: '기압과 바람', url: 'wind.html' },
     ...weatherLessons.map(item => ({ ...item, url: 'weather.html?lesson=' + item.theme }))
   ];
+  const stormUnit = stormLessons.map(item => ({ ...item, url: 'weather.html?lesson=' + item.theme }));
+  const course = secondUnit ? stormUnit : firstUnit;
+  const unitId = secondUnit ? 'convection' : 'surface-weather';
   const position = course.findIndex(item => item.id === lesson.id);
-  const storageKey = item => item === course[0] ? 'personal-learning-hub:v1' : 'personal-learning-hub:v1:' + item.id;
+  const storageKey = item => item.id === 'met-101-atmosphere' ? 'personal-learning-hub:v1' : 'personal-learning-hub:v1:' + item.id;
 
   function link(item, text) {
     const anchor = document.createElement('a');
@@ -23,14 +28,19 @@ const lesson = weatherLessons.find(item => item.theme === new URLSearchParams(lo
 
   document.title = lesson.title + ' | Personal Learning Hub';
   const labels = {
-    title: lesson.title, eyebrow: 'MET 101 · 레슨 ' + (position + 1), intro: lesson.intro,
+    title: lesson.title, eyebrow: 'MET 101 · 레슨 ' + (position + (secondUnit ? firstUnit.length : 0) + 1), intro: lesson.intro,
+    'unit-title': secondUnit ? '가열과 대류' : '대기와 일기도',
     'lesson-title': lesson.heading, opening: lesson.opening, 'lab-title': lesson.labTitle,
     instructions: lesson.instructions, caption: lesson.caption,
     'takeaway-title': lesson.takeaway[0], takeaway: lesson.takeaway[1]
   };
   for (const [id, value] of Object.entries(labels)) element(id).textContent = value;
   course.forEach((item, index) => element('unit-links').append(link(item, (index + 1) + '. ' + item.title)));
+  const otherUnit = link(secondUnit ? firstUnit[2] : stormUnit[0], secondUnit ? '← 1단원 · 대기와 일기도' : '2단원 · 가열과 대류 →');
+  otherUnit.href += '#unit';
+  element('unit-links').append(otherUnit);
   if (course[position + 1]) element('next-link').append(link(course[position + 1], '다음 레슨 · ' + course[position + 1].title + ' →'));
+  else if (!secondUnit) element('next-link').append(link(stormUnit[0], '다음 단원 · 가열과 대류 →'));
   else {
     const end = document.createElement('a');
     end.className = 'button';
@@ -101,6 +111,70 @@ const lesson = weatherLessons.find(item => item.theme === new URLSearchParams(lo
   }
 
   const draw = {
+    heating([incoming, outgoing]) {
+      text('같은 시간 동안 전달된 에너지', 25, 44);
+      const bar = (label, amount, y, color) => {
+        text(label, 25, y, color);
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(116, y - 19, 240, 24);
+        ctx.fillStyle = color;
+        ctx.fillRect(116, y - 19, amount * 30, 24);
+        text(String(amount), 368, y, color);
+      };
+      bar('들어옴', incoming, 107, '#963b20');
+      bar('나감', outgoing, 160, '#1d6089');
+      const net = incoming - outgoing;
+      text('순유입 ' + (net > 0 ? '+' : '') + net, 25, 216);
+      text(net > 0 ? '지표 가열' : '지표 냉각', 233, 216);
+    },
+    stability([parcel, ambient, motion]) {
+      text('같은 높이 · 같은 기압', 25, 39);
+      line([[27, 135], [401, 135]], '#66869c', 2);
+      dot(129, 130, 44, '#f7e2c8');
+      dot(308, 130, 44, '#c4e1f2');
+      text(parcel + '°C', 108, 137, '#883a23');
+      text(ambient + '°C', 286, 137, '#164c70');
+      text('공기 덩어리', 78, 214);
+      text('주변 공기', 270, 214);
+      if (motion === '↑') arrow([72, 166], [72, 83], '#9c3d22');
+      else if (motion === '↓') arrow([72, 83], [72, 166], '#205d89');
+      else text('부력 0', 169, 74);
+    },
+    lift([setting]) {
+      filled([[0, 224], [430, 224], [430, 280], [0, 280]], '#b4d9c1');
+      text('지표', 25, 256);
+      if (setting === 0) {
+        dot(339, 61, 31, '#f6bf64');
+        arrow([208, 215], [208, 82], '#aa4123');
+        text('따뜻해진 공기', 231, 141, '#8a3219');
+      } else if (setting === 1) {
+        filled([[71, 224], [243, 88], [358, 224]], '#82a890');
+        arrow([106, 190], [220, 96], '#aa4123');
+        text('바람받이 쪽', 29, 143);
+      } else {
+        filled([[30, 218], [30, 148], [262, 218]], '#91c0e3');
+        text('찬 공기', 41, 207, '#19577e');
+        arrow([292, 190], [191, 115], '#aa4123');
+        text('따뜻한 공기', 276, 109, '#8a3219');
+      }
+    },
+    thunderstorms([stage]) {
+      const base = 151;
+      for (const [x, y, r] of [[144, base, 33], [202, 107, stage === 1 ? 61 : 46], [266, 124, 41], [310, 146, 32]]) {
+        dot(x, y, r, stage === 2 ? '#c0d1df' : '#fcfdff');
+      }
+      line([[28, 232], [401, 232]], '#467455', 4);
+      if (stage < 2) {
+        arrow([143, 210], [143, 98], '#aa4123');
+        text('상승', 83, 199, '#8d311a');
+      }
+      if (stage > 0) {
+        arrow([268, 109], [268, 216], '#205d89');
+        text('하강', 291, 199, '#205d89');
+        for (const x of [306, 335, 364]) line([[x, 168], [x - 11, 208]], '#558ab1', 3);
+      }
+      text('지표', 25, 258);
+    },
     humidity([temperature, dew, humidity]) {
       text('기온과 이슬점 · °C', 29, 39);
       const x = value => 43 + value / 30 * 350;
@@ -248,10 +322,11 @@ const lesson = weatherLessons.find(item => item.theme === new URLSearchParams(lo
       try {
         const records = readSaved();
         if (!records.length) throw new Error('이 브라우저에 저장된 단원 기록이 아직 없어요.');
-        const url = URL.createObjectURL(new Blob([JSON.stringify({ format: 'learning-hub-unit', version: 1, records }, null, 2)], { type: 'application/json' }));
+        const archive = { format: 'learning-hub-unit', version: 1, unit: unitId, records };
+        const url = URL.createObjectURL(new Blob([JSON.stringify(archive, null, 2)], { type: 'application/json' }));
         const anchor = document.createElement('a');
         anchor.href = url;
-        anchor.download = 'learning-hub-met-101-unit.json';
+        anchor.download = secondUnit ? 'learning-hub-met-101-convection.json' : 'learning-hub-met-101-unit.json';
         anchor.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       } catch (error) { unitStatus.textContent = error.message; }
@@ -265,7 +340,7 @@ const lesson = weatherLessons.find(item => item.theme === new URLSearchParams(lo
       try {
         if (file.size > 950000) throw new Error();
         const backup = JSON.parse(await file.text());
-        if (backup?.format !== 'learning-hub-unit' || backup.version !== 1 || !Array.isArray(backup.records) ||
+        if (backup?.format !== 'learning-hub-unit' || backup.version !== 1 || (backup.unit ?? 'surface-weather') !== unitId || !Array.isArray(backup.records) ||
             !backup.records.length || backup.records.length > course.length ||
             new Set(backup.records.map(item => item?.lessonId)).size !== backup.records.length) throw new Error();
         const incoming = backup.records.map(item => formats.get(item.lessonId).validate(item));

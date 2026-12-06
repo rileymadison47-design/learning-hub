@@ -6,3 +6,5 @@
 .home-lessons a{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:46px;padding:.55rem .7rem;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:700}
 .home-lessons a:hover{background:#e9f4ff}
 @media(max-width:650px){.home-course,.home-lessons{grid-template-columns:1fr}.home-hero{min-height:285px}}
+
+.home-course + .home-course{margin-top:1rem}
