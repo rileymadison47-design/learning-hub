@@ -1,14 +1,13 @@
 'use strict';
 
-const RecordData = (() => {
-  const limits = [2, 3, 3];
+function recordFormat(expectedLessonId, limits) {
   function blank() {
-    return { version: 1, lessonId: 'met-101-atmosphere', answers: ['', '', ''],
-      scores: [null, null, null], completed: false, notes: '', bookmarked: false, updatedAt: null };
+    return { version: 1, lessonId: expectedLessonId, answers: limits.map(() => ''),
+      scores: limits.map(() => null), completed: false, notes: '', bookmarked: false, updatedAt: null };
   }
   function validate(data) {
     const validText = value => typeof value === 'string' && value.length <= 1500;
-    if (!data || data.version !== 1 || data.lessonId !== blank().lessonId ||
+    if (!data || data.version !== 1 || data.lessonId !== expectedLessonId ||
         !Array.isArray(data.answers) || data.answers.length !== limits.length || !data.answers.every(validText) ||
         !Array.isArray(data.scores) || data.scores.length !== limits.length ||
         !data.scores.every((score, index) => score === null || Number.isInteger(score) && score >= 0 && score <= limits[index]) ||
@@ -30,4 +29,6 @@ const RecordData = (() => {
     return validate(data);
   }
   return { blank, parse, validate };
-})();
+}
+
+const RecordData = { ...recordFormat('met-101-atmosphere', [2, 3, 3]), forLesson: recordFormat };

@@ -1,99 +1,15 @@
 'use strict';
 
 const byId = id => document.getElementById(id);
-const altitude = byId('altitude');
-const canvas = byId('profile');
-const palette = ['#b6e5f2', '#add0f5', '#789fd1', '#456c9f', '#203759'];
-const layerButtons = lesson.layers.map((layer, index) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.textContent = layer.name;
-  button.addEventListener('click', () => {
-    altitude.value = layer.typical;
-    updateProfile();
-  });
-  byId('layer-buttons').append(button);
-  const row = byId('layer-table').insertRow();
-  const range = index === 4 ? '약 600 km 이상' : `약 ${layer.min}–${layer.max} km`;
-  for (const content of [`${layer.name} (${layer.english})`, range, layer.trend]) {
-    row.insertCell().textContent = content;
-  }
-  return button;
-});
-
-function updateProfile() {
-  const km = Number(altitude.value);
-  const selected = lesson.layers.findLastIndex(layer => km >= layer.min);
-  const layer = lesson.layers[selected];
-  byId('height').textContent = `${km} km`;
-  altitude.setAttribute('aria-valuetext', `${km} 킬로미터, ${layer.name}`);
-  layerButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === selected)));
-  const heading = document.createElement('h4');
-  heading.textContent = `${layer.name} · ${layer.english}`;
-  const fact = document.createElement('p');
-  fact.textContent = `${layer.trend}. ${layer.detail}`;
-  byId('layer-fact').replaceChildren(heading, fact);
-
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-  const scale = window.devicePixelRatio || 1;
-  canvas.width = width * scale;
-  canvas.height = height * scale;
-  const ctx = canvas.getContext('2d');
-  ctx.scale(scale, scale);
-  const bottom = height - 28;
-  const band = (bottom - 10) / 5;
-  const y = index => bottom - band * index;
-  const x = fraction => 53 + fraction * (width - 73);
-  const profile = [.56, .18, .49, .1, .86];
-  ctx.font = '12px system-ui';
-  lesson.layers.forEach((item, index) => {
-    ctx.fillStyle = palette[index];
-    ctx.fillRect(0, y(index + 1), width, band);
-    ctx.fillStyle = index >= 3 ? '#fff' : '#102941';
-    ctx.fillText(`${item.min} km`, 6, y(index) - 6);
-  });
-  ctx.fillStyle = '#203759';
-  ctx.fillText('차가움', 10, height - 7);
-  ctx.textAlign = 'right';
-  ctx.fillText('따뜻함 →', width - 8, height - 7);
-  ctx.strokeStyle = '#101f31';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  profile.forEach((temperature, index) => {
-    if (index === 0) ctx.moveTo(x(temperature), y(index) - 1);
-    else ctx.lineTo(x(temperature), y(index));
-  });
-  ctx.stroke();
-
-  const fraction = (km - layer.min) / (layer.max - layer.min);
-  const balloonY = Math.max(12, Math.min(bottom - 12, y(selected + fraction)));
-  const balloonX = selected === 4 ? x(.65) :
-    x(profile[selected] + fraction * (profile[selected + 1] - profile[selected]));
-  ctx.beginPath();
-  ctx.strokeStyle = '#fff';
-  ctx.moveTo(0, balloonY);
-  ctx.lineTo(width, balloonY);
-  ctx.setLineDash([3, 5]);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.beginPath();
-  ctx.arc(balloonX, balloonY, 8, 0, Math.PI * 2);
-  ctx.fillStyle = '#ffd578';
-  ctx.fill();
-  ctx.strokeStyle = '#4b321a';
-  ctx.stroke();
-}
-altitude.addEventListener('input', updateProfile);
-new ResizeObserver(updateProfile).observe(canvas);
-updateProfile();
-
-const key = 'personal-learning-hub:v1';
-let record = RecordData.blank();
+const pointsAvailable = lesson.questions.reduce((sum, question) => sum + question.points, 0);
+const isFirstLesson = lesson.id === 'met-101-atmosphere';
+const key = isFirstLesson ? 'personal-learning-hub:v1' : `personal-learning-hub:v1:${lesson.id}`;
+const lessonRecords = RecordData.forLesson(lesson.id, lesson.questions.map(question => question.points));
+let record = lessonRecords.blank();
 let storageReadable = true;
 try {
   const saved = localStorage.getItem(key);
-  if (saved !== null) record = RecordData.parse(saved);
+  if (saved !== null) record = lessonRecords.parse(saved);
 } catch {
   storageReadable = false;
   byId('storage-status').textContent = '기존 기록을 읽지 못했습니다. 이 세션에 작성한 내용은 JSON으로 보관할 수 있습니다. 올바른 백업을 가져오면 저장을 다시 시도합니다.';
@@ -139,7 +55,7 @@ function renderRecord() {
   byId('notes').value = record.notes;
   byId('bookmark').checked = record.bookmarked;
   byId('progress').textContent = record.completed ? '1 / 1 레슨 완료' : '0 / 1 레슨 완료';
-  byId('result').textContent = record.completed ? `${record.scores.reduce((sum, value) => sum + value, 0)} / 8점` : '채점 전';
+  byId('result').textContent = record.completed ? `${record.scores.reduce((sum, value) => sum + value, 0)} / ${pointsAvailable}점` : '채점 전';
 }
 
 function save({ restore = false } = {}) {
@@ -182,7 +98,7 @@ byId('export').addEventListener('click', () => {
   const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = `learning-hub-${new Date().toISOString().slice(0, 10)}.json`;
+  link.download = `learning-hub-${isFirstLesson ? '' : lesson.id + '-'}${new Date().toISOString().slice(0, 10)}.json`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
@@ -201,7 +117,7 @@ byId('import').addEventListener('change', async event => {
   if (!file) return;
   try {
     if (file.size > 150000) throw new Error('백업 파일이 너무 큽니다.');
-    const candidate = RecordData.parse(await file.text());
+    const candidate = lessonRecords.parse(await file.text());
     if (request !== importRequest) return;
     pending = candidate;
     const date = pending.updatedAt ? new Date(pending.updatedAt).toLocaleString('ko-KR') : '날짜 없음';
@@ -238,7 +154,7 @@ byId('restore').addEventListener('click', () => {
 window.addEventListener('storage', event => {
   if (event.key !== key && event.key !== null) return;
   try {
-    record = event.newValue === null ? RecordData.blank() : RecordData.parse(event.newValue);
+    record = event.newValue === null ? lessonRecords.blank() : lessonRecords.parse(event.newValue);
     storageReadable = true;
     renderRecord();
     byId('storage-status').textContent = '다른 탭에서 바뀐 기록을 불러왔습니다.';
