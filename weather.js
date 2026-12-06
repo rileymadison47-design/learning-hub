@@ -1,18 +1,21 @@
 'use strict';
 
 const volleyballPage = location.pathname.endsWith('/volleyball.html');
-const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics, ...servePlanLessons, ...rotationAttackLessons, ...volleyballMetricsLessons, ...volleyballScoutingLessons] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons, ...regionalLessons, ...tropicalLessons, ...observingLessons, ...airQualityLessons, ...cloudParticleLessons, ...cityWeatherLessons, ...watershedLessons, ...severeStormLessons, ...marineLessons, ...finalForecastLessons];
+const anatomyPage = location.pathname.endsWith('/anatomy.html');
+const pageLessons = anatomyPage ? anatomyUnits.flatMap(unit => unit.lessons) : volleyballPage ? [...volleyballLessons, ...volleyballTactics, ...servePlanLessons, ...rotationAttackLessons, ...volleyballMetricsLessons, ...volleyballScoutingLessons] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons, ...regionalLessons, ...tropicalLessons, ...observingLessons, ...airQualityLessons, ...cloudParticleLessons, ...cityWeatherLessons, ...watershedLessons, ...severeStormLessons, ...marineLessons, ...finalForecastLessons];
 const lesson = pageLessons.find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || pageLessons[0];
 
 {
   const element = id => document.getElementById(id);
-  const firstUnit = [
+  const firstUnit = anatomyPage ? [] : [
     { id: 'met-101-atmosphere', title: '하늘의 구조', url: 'atmosphere.html' },
     { id: 'met-101-wind', title: '기압과 바람', url: 'wind.html' },
     ...weatherLessons.map(item => ({ ...item, url: 'weather.html?lesson=' + item.theme }))
   ];
   const lessonLinks = (lessons, page = 'weather.html') => lessons.map(item => ({ ...item, url: page + '?lesson=' + item.theme }));
-  const units = volleyballPage ? [
+  const units = anatomyPage
+    ? anatomyUnits.map(unit => ({ ...unit, lessons: lessonLinks(unit.lessons, 'anatomy.html') }))
+    : volleyballPage ? [
     { id: 'volleyball-foundations', title: '코트에서 랠리까지', lessons: lessonLinks(volleyballLessons, 'volleyball.html') },
     { id: 'volleyball-tactics', title: '팀 전술과 경기 분석', lessons: lessonLinks(volleyballTactics, 'volleyball.html') },
     { id: 'volleyball-serve-plan', title: '서브 목표와 리시브 배치', lessons: lessonLinks(servePlanLessons, 'volleyball.html') },
@@ -43,7 +46,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const unit = units[unitIndex];
   const course = unit.lessons;
   const unitId = unit.id;
-  const courseCode = volleyballPage ? 'VBA 101' : 'MET 101';
+  const courseCode = anatomyPage ? 'BIO 120' : volleyballPage ? 'VBA 101' : 'MET 101';
   const previousLessons = units.slice(0, unitIndex).reduce((total, entry) => total + entry.lessons.length, 0);
   const position = course.findIndex(item => item.id === lesson.id);
   const storageKey = item => item.id === 'met-101-atmosphere' ? 'personal-learning-hub:v1' : 'personal-learning-hub:v1:' + item.id;
@@ -944,6 +947,30 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     if (stage === 2) text('갈색 선 · 조정 전 결과', 24, 251, '#783e25', 14);
   }
 
+  function drawAnatomyComparison(values) {
+    const left = 139;
+    const width = 248;
+    const palette = ['#176578', '#753f86'];
+    ctx.fillStyle = '#eff8f7';
+    ctx.fillRect(0, 0, 430, 280);
+    text(lesson.axis, 24, 31, '#193c48', 18);
+    for (let tick = 0; tick <= 4; tick++) {
+      const x = left + tick * width / 4;
+      line([[x, 62], [x, 211]], '#bddbd8', 1);
+      text(String(lesson.max * tick / 4), x - 6, 236, '#315760', 14);
+    }
+    values.forEach(([label, value], index) => {
+      const y = 85 + index * 74;
+      const length = width * value / lesson.max;
+      text(label, 20, y + 21, '#193c48', 16);
+      ctx.fillStyle = palette[index];
+      ctx.beginPath();
+      ctx.roundRect(left, y, length, 35, 8);
+      ctx.fill();
+      text(String(value), left + length + 7, y + 23, '#193c48', 16);
+    });
+  }
+
   const draw = {
     'rally-coding': rallyFrames,
     'metric-denominators': sideoutCompare,
@@ -1527,7 +1554,8 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     canvas.width = canvas.clientWidth * scale;
     canvas.height = canvas.clientHeight * scale;
     ctx.scale(canvas.width / 430, canvas.height / 280);
-    draw[lesson.theme](state.values);
+    if (anatomyPage) drawAnatomyComparison(state.values);
+    else draw[lesson.theme](state.values);
   }
   new ResizeObserver(renderScenario).observe(canvas);
   renderScenario();
@@ -1569,7 +1597,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
         const url = URL.createObjectURL(new Blob([JSON.stringify(archive, null, 2)], { type: 'application/json' }));
         const anchor = document.createElement('a');
         anchor.href = url;
-        anchor.download = volleyballPage ? 'learning-hub-' + unitId + '.json' :
+        anchor.download = anatomyPage || volleyballPage ? 'learning-hub-' + unitId + '.json' :
           'learning-hub-met-101-' + (unitId === 'surface-weather' ? 'unit' : unitId) + '.json';
         anchor.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);

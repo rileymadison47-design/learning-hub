@@ -2,7 +2,7 @@
 .home-picker h2{margin-bottom:.85rem}
 .home-subject-icon{display:grid;place-items:center;width:3rem;height:3rem;border-radius:14px;background:#e8f3ff;font-size:1.65rem;line-height:1}
 .home-subject-card:nth-child(2) .home-subject-icon{background:#e6f3e9}
-.home-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,2vw,1.2rem)}
+.home-subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,2vw,1.2rem)}
 .home-subject-card{display:grid;align-content:start;gap:.5rem;min-width:0;padding:clamp(.8rem,3vw,1.65rem);background:var(--white);border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
 .home-subject-card:hover{background:#f8fbff}
 .home-subject-card:hover,.home-subject-card:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -20,3 +20,6 @@
 @media(max-width:650px){.home-course,.home-lessons{grid-template-columns:1fr}.home-hero{min-height:285px}.home-subject-icon{width:2.5rem;height:2.5rem;font-size:1.45rem}}
 
 .home-course + .home-course{margin-top:1rem}
+
+.home-subject-card[href="#anatomy"] .home-subject-icon{background:#fae8ee}
+@media(max-width:720px){.home-subjects{grid-template-columns:1fr}}

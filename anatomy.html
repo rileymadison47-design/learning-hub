@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy &amp; Physiology 12 | Personal Learning Hub</title>
+<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="weather.css?v=1">
+<script defer src="met-study.js?v=3"></script><script defer src="anatomy-content.js?v=1"></script><script defer src="weather.js?v=20"></script>
+<script defer src="records.js?v=3"></script><script defer src="study.js?v=3"></script><script defer src="app.js?v=4"></script>
+<link rel="stylesheet" href="study.css?v=1">
+</head><body>
+<header class="mast"><a href="index.html">Personal Learning Hub</a><nav aria-label="학습 메뉴"><a href="#unit">단원 목차</a><a href="#lesson">레슨</a><a href="#worksheet">워크시트</a><a href="#records">학습 기록</a></nav></header>
+<main>
+<section class="hero weather-hero" aria-labelledby="title"><div class="hero-copy">
+<p class="eyebrow" id="eyebrow"></p><h1 id="title"></h1><p id="intro"></p>
+<a class="button primary" href="#lesson">레슨 시작</a>
+</div><div class="weather-orbits" aria-hidden="true"></div></section>
+<section id="unit" aria-labelledby="unit-title"><h2 id="unit-title">Anatomy &amp; Physiology 12</h2><p id="unit-progress"></p><nav id="unit-links" aria-label="단원 레슨"></nav>
+<details class="panel"><summary>단원 전체 기록 백업</summary>
+<p>이 단원에서 브라우저에 저장된 기록을 한 파일로 내려받아요. 가져오면 파일에 포함된 레슨의 기록을 교체합니다.</p>
+<div class="actions"><button type="button" id="unit-export">단원 백업 내려받기</button><label for="unit-import">단원 백업 파일 선택</label><input type="file" id="unit-import" accept=".json,application/json"></div>
+<div id="unit-preview" hidden><p id="unit-summary"></p><button type="button" id="unit-restore">파일에 포함된 기록 교체</button> <button type="button" id="unit-cancel">취소</button></div>
+<p id="unit-status" role="status"></p></details></section>
+<section id="lesson" aria-labelledby="lesson-title"><p class="eyebrow">레슨 · 약 20분</p><h2 id="lesson-title"></h2><p id="opening"></p><div id="explain" class="cards"></div>
+<h3 id="lab-title"></h3><div class="lab weather-lab"><div><p id="instructions"></p><div class="layer-buttons" id="scenario-controls" aria-label="그림 장면 선택"></div><p id="scenario-result" role="status"></p></div><figure><canvas id="weather-visual" role="img"></canvas><figcaption id="caption"></figcaption></figure></div>
+<aside class="takeaway"><h3 id="takeaway-title"></h3><p id="takeaway"></p></aside><p class="source" id="sources"></p></section>
+<section id="worksheet" aria-labelledby="worksheet-title">
+<p class="eyebrow">워크시트 · 8점</p><h2 id="worksheet-title">이해 확인 워크시트</h2>
+<p>먼저 자신의 말로 써 보세요. 답안을 작성하면 이 브라우저에 저장됩니다. 풀이가 끝나면 해설을 열고 문항별 점수를 직접 매기세요.</p>
+<div id="questions"></div>
+<details id="solutions" class="panel"><summary>정답과 채점 기준 열기</summary><div id="rubrics"></div></details>
+<div class="panel grading"><div id="score-inputs"></div><button id="grade" type="button">채점 저장 및 레슨 완료</button><p id="grade-status" role="status"></p></div>
+</section>
+<section id="records" aria-labelledby="records-title">
+<p class="eyebrow">학습 기록</p><h2 id="records-title">진도와 백업</h2>
+<div class="record-grid"><article><h3>진도</h3><p id="progress"></p></article><article><h3>최근 자기 채점</h3><p id="result"></p></article></div>
+<label class="bookmark"><input type="checkbox" id="bookmark"> 이 레슨 북마크</label>
+<label for="notes">개인 필기</label><textarea id="notes" rows="4" maxlength="1500"></textarea>
+<p id="storage-status" role="status"></p>
+<div class="actions"><button id="export" type="button">JSON 백업 내려받기</button><label class="file-label" for="import">백업 파일 선택</label><input id="import" type="file" accept=".json,application/json"></div>
+<div id="restore-panel" hidden><p id="restore-preview"></p><button id="restore" type="button">현재 기록을 이 백업으로 교체</button> <button id="cancel-restore" type="button">취소</button></div>
+<p id="transfer-status" role="status"></p>
+<p class="source">학습 기록은 브라우저별로 저장됩니다. 다른 기기나 주소로 옮길 때 JSON을 내려받아 가져오세요. 레슨 또는 단원 JSON을 개인 폴더에 보관하세요.</p>
+</section>
+<p id="next-link"></p>
+</main><footer>Personal Learning Hub · VBA 101</footer><noscript>이 단원을 사용하려면 JavaScript를 켜 주세요.</noscript></body></html>

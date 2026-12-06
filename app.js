@@ -56,7 +56,7 @@ function renderRecord() {
   byId('notes').value = record.notes;
   byId('bookmark').checked = record.bookmarked;
   byId('progress').textContent = record.completed ? '1 / 1 레슨 완료' : '0 / 1 레슨 완료';
-  const legacyScore = record.scores.every(score => score !== null);
+  const legacyScore = record.scores.length > 0 && record.scores.every(score => score !== null);
   const quizScore = record.quiz?.submitted ? record.quiz.choices.filter((choice, index) => choice === lesson.quiz[index].correct).length : null;
   byId('result').textContent = quizScore !== null ? `${quizScore} / ${lesson.quiz.length}점` :
     legacyScore ? `${record.scores.reduce((sum, value) => sum + value, 0)} / ${pointsAvailable}점${lesson.quiz ? ' · 이전 자기 채점' : ''}` : '채점 전';
