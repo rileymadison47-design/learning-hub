@@ -1,7 +1,8 @@
 'use strict';
 
-const lesson = [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons]
-  .find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || weatherLessons[0];
+const volleyballPage = location.pathname.endsWith('/volleyball.html');
+const pageLessons = volleyballPage ? volleyballLessons : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons];
+const lesson = pageLessons.find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || pageLessons[0];
 
 {
   const element = id => document.getElementById(id);
@@ -10,8 +11,10 @@ const lesson = [...weatherLessons, ...stormLessons, ...forecastLessons, ...synth
     { id: 'met-101-wind', title: '기압과 바람', url: 'wind.html' },
     ...weatherLessons.map(item => ({ ...item, url: 'weather.html?lesson=' + item.theme }))
   ];
-  const lessonLinks = lessons => lessons.map(item => ({ ...item, url: 'weather.html?lesson=' + item.theme }));
-  const units = [
+  const lessonLinks = (lessons, page = 'weather.html') => lessons.map(item => ({ ...item, url: page + '?lesson=' + item.theme }));
+  const units = volleyballPage ? [
+    { id: 'volleyball-foundations', title: '코트에서 랠리까지', lessons: lessonLinks(volleyballLessons, 'volleyball.html') }
+  ] : [
     { id: 'surface-weather', title: '대기와 일기도', lessons: firstUnit, entry: firstUnit[2] },
     { id: 'convection', title: '가열과 대류', lessons: lessonLinks(stormLessons) },
     { id: 'forecast', title: '날씨 관측과 예보', lessons: lessonLinks(forecastLessons) },
@@ -21,6 +24,7 @@ const lesson = [...weatherLessons, ...stormLessons, ...forecastLessons, ...synth
   const unit = units[unitIndex];
   const course = unit.lessons;
   const unitId = unit.id;
+  const courseCode = volleyballPage ? 'VBA 101' : 'MET 101';
   const previousLessons = units.slice(0, unitIndex).reduce((total, entry) => total + entry.lessons.length, 0);
   const position = course.findIndex(item => item.id === lesson.id);
   const storageKey = item => item.id === 'met-101-atmosphere' ? 'personal-learning-hub:v1' : 'personal-learning-hub:v1:' + item.id;
@@ -36,7 +40,7 @@ const lesson = [...weatherLessons, ...stormLessons, ...forecastLessons, ...synth
 
   document.title = lesson.title + ' | Personal Learning Hub';
   const labels = {
-    title: lesson.title, eyebrow: 'MET 101 · 레슨 ' + (position + previousLessons + 1), intro: lesson.intro,
+    title: lesson.title, eyebrow: courseCode + ' · 레슨 ' + (position + previousLessons + 1), intro: lesson.intro,
     'unit-title': unit.title,
     'lesson-title': lesson.heading, opening: lesson.opening, 'lab-title': lesson.labTitle,
     instructions: lesson.instructions, caption: lesson.caption,
@@ -122,7 +126,87 @@ const lesson = [...weatherLessons, ...stormLessons, ...forecastLessons, ...synth
       [x - 14 * Math.cos(angle + .5), y - 14 * Math.sin(angle + .5)]], color);
   }
 
+  function teamCourt(netY, endY) {
+    const top = Math.min(netY, endY);
+    const bottom = Math.max(netY, endY);
+    ctx.fillStyle = '#e9d6b6';
+    ctx.fillRect(48, top, 334, bottom - top);
+    line([[48, netY], [48, endY], [382, endY], [382, netY]], '#4c655f', 3);
+    line([[48, netY], [382, netY]], '#173a4b', 5);
+    const attackLine = netY + (endY - netY) / 3;
+    line([[48, attackLine], [382, attackLine]], '#527064', 2);
+  }
+  function player(name, x, y, color = '#194e69') {
+    dot(x, y, 15, color);
+    ctx.save();
+    ctx.textAlign = 'center';
+    text(name, x, y + 5, '#fff', 13);
+    ctx.restore();
+  }
+
   const draw = {
+    rotation([stage]) {
+      teamCourt(56, 244);
+      text('네트', 190, 37);
+      const names = stage === 0 ? ['A', 'B', 'C', 'D', 'E', 'F'] : ['D', 'A', 'B', 'E', 'F', 'C'];
+      const slots = [4, 3, 2, 5, 6, 1];
+      for (let index = 0; index < slots.length; index++) {
+        const x = 108 + (index % 3) * 106;
+        const y = index < 3 ? 103 : 194;
+        text(String(slots[index]) + '번', x - 13, y - 21, '#385467', 14);
+        player(names[index], x, y, names[index] === 'C' ? '#a34421' : '#194e69');
+      }
+      text(stage ? 'C · 다음 서버' : '상대 서브 · 우리 리시브', 49, 270);
+    },
+    receive([stage]) {
+      teamCourt(43, 246);
+      const pass = [215, 88];
+      const targets = [[211, 144], [321, 226], [167, 186]];
+      for (const [name, x] of [['P1', 105], ['P2', 215], ['P3', 324]]) player(name, x, 184);
+      player('T', pass[0], pass[1], '#267366');
+      const target = targets[stage];
+      dot(target[0], target[1], 9, '#e18f38');
+      arrow([target[0] + 9, target[1] - 8], [pass[0] + 12, pass[1] + 9], '#a04425');
+      text('주황색 · 서브 도착 위치', 49, 273);
+    },
+    attack([stage]) {
+      teamCourt(218, 45);
+      text('상대 코트', 48, 31);
+      player('B', stage === 0 ? 86 : stage === 1 ? 161 : 128, 196, '#883b3f');
+      player('D', stage === 1 ? 308 : 137, 102, '#883b3f');
+      if (stage < 2) player('D', stage === 0 ? 194 : 242, 110, '#883b3f');
+      const hitter = stage === 2 ? [112, 260] : [98, 247];
+      const target = stage === 0 ? [317, 70] : stage === 1 ? [74, 64] : [223, 64];
+      player('A', hitter[0], hitter[1]);
+      arrow([hitter[0] + 9, hitter[1] - 8], target, '#1e7373');
+      text(stage === 0 ? '크로스 후보' : stage === 1 ? '라인 후보' : '깊은 중앙 후보', 231, 256);
+    },
+    rallies([stage]) {
+      if (stage === 2) {
+        text('우리의 사이드아웃률', 28, 43);
+        for (const [label, y] of [['3 / 5  =  60%', 115], ['6 / 10 =  60%', 208]]) {
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(28, y + 12, 365, 22);
+          ctx.fillStyle = '#23777c';
+          ctx.fillRect(28, y + 12, 219, 22);
+          text(label, 28, y);
+        }
+        return;
+      }
+      const records = [['우리','승'],['상대','승'],['상대','패'],['우리','패'],
+        ['상대','승'],['상대','패'],['우리','패'],['상대','승']];
+      text('서브 팀 / 우리 팀 결과', 28, 33);
+      records.forEach(([server, result], index) => {
+        if (stage && server === '우리') return;
+        const x = 30 + index % 4 * 98;
+        const y = 61 + Math.floor(index / 4) * 95;
+        ctx.fillStyle = result === '승' ? '#c3e5d8' : '#e8d1d0';
+        ctx.fillRect(x, y, 89, 70);
+        text(String(index + 1) + ' · ' + server, x + 8, y + 26, '#183954', 14);
+        text(result, x + 10, y + 53, '#183954', 16);
+      });
+      text(stage ? '상대 서브 5번 · 우리 팀 3승' : '전체 8랠리', 28, 268);
+    },
     circulation([cell]) {
       const x = [42, 156, 270, 384];
       const names = ['해들리', '페렐', '극'];
@@ -492,7 +576,8 @@ const lesson = [...weatherLessons, ...stormLessons, ...forecastLessons, ...synth
         const url = URL.createObjectURL(new Blob([JSON.stringify(archive, null, 2)], { type: 'application/json' }));
         const anchor = document.createElement('a');
         anchor.href = url;
-        anchor.download = 'learning-hub-met-101-' + (unitId === 'surface-weather' ? 'unit' : unitId) + '.json';
+        anchor.download = volleyballPage ? 'learning-hub-volleyball-foundations.json' :
+          'learning-hub-met-101-' + (unitId === 'surface-weather' ? 'unit' : unitId) + '.json';
         anchor.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       } catch (error) { unitStatus.textContent = error.message; }
