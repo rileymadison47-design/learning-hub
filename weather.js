@@ -1,7 +1,7 @@
 'use strict';
 
 const volleyballPage = location.pathname.endsWith('/volleyball.html');
-const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons, ...regionalLessons, ...tropicalLessons, ...observingLessons, ...airQualityLessons];
+const pageLessons = volleyballPage ? [...volleyballLessons, ...volleyballTactics] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons, ...regionalLessons, ...tropicalLessons, ...observingLessons, ...airQualityLessons, ...cloudParticleLessons, ...cityWeatherLessons];
 const lesson = pageLessons.find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || pageLessons[0];
 
 {
@@ -27,7 +27,9 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     { id: 'regional-weather', title: '해안과 산의 국지 날씨', lessons: lessonLinks(regionalLessons) },
     { id: 'tropical-weather', title: '열대저기압과 지역별 위험', lessons: lessonLinks(tropicalLessons) },
     { id: 'field-observations', title: '기상 관측 자료 읽기', lessons: lessonLinks(observingLessons) },
-    { id: 'air-quality', title: '날씨와 대기질', lessons: lessonLinks(airQualityLessons) }
+    { id: 'air-quality', title: '날씨와 대기질', lessons: lessonLinks(airQualityLessons) },
+    { id: 'cloud-particles', title: '구름 속에서 자라는 비와 눈', lessons: lessonLinks(cloudParticleLessons) },
+    { id: 'urban-weather', title: '도시의 낮과 밤', lessons: lessonLinks(cityWeatherLessons) }
   ];
   const unitIndex = units.findIndex(unit => unit.lessons.some(item => item.id === lesson.id));
   const unit = units[unitIndex];
@@ -445,6 +447,72 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     }
   }
 
+  function particleSymbol(x, y, radius, frozen) {
+    if (!frozen) {
+      dot(x, y, radius, '#24799e');
+      return;
+    }
+    for (const angle of [0, Math.PI / 3, 2 * Math.PI / 3]) {
+      const dx = radius * Math.cos(angle);
+      const dy = radius * Math.sin(angle);
+      line([[x - dx, y - dy], [x + dx, y + dy]], '#476a98', 2);
+    }
+  }
+
+  function cloudParticles(rows) {
+    const value = rows[0][1];
+    const warm = lesson.theme === 'warm-rain';
+    const hail = lesson.theme === 'hail-growth';
+    const fall = ['구름 아래 낙하', '눈 결정', '낙하'].includes(value);
+    const growth = ['큰 방울이 추월', '물방울과 얼음', '성장'].includes(value);
+    ctx.fillStyle = '#dbeaf4';
+    ctx.beginPath();
+    ctx.roundRect(24, 62, 382, 105, 32);
+    ctx.fill();
+    for (const [x, y] of [[57, 104], [102, 139], [153, 102], [218, 134], [263, 93], [340, 117], [372, 141]]) {
+      particleSymbol(x, y, x % 4 + 3, !warm && (x === 153 || x === 340));
+    }
+    const x = growth ? 193 : 229;
+    const diameter = growth || fall ? 12 : 6;
+    particleSymbol(x, 95, diameter, !warm && (growth || fall || hail));
+    if (fall) {
+      ctx.fillStyle = '#f1e6d7';
+      ctx.fillRect(25, 173, 380, 54);
+      particleSymbol(x, 195, warm ? 5 : 8, hail);
+      if (!(warm && value === '구름 아래 낙하')) particleSymbol(x, 218, 5, hail);
+      arrow([x + 28, 116], [x + 28, 210], '#547b95');
+    } else if (growth && hail) {
+      arrow([287, 147], [287, 81], '#a65d37');
+    } else {
+      arrow([x + 22, 95], [x + 22, growth ? 145 : 121], '#547b95');
+    }
+    line([[25, 231], [405, 231]], '#839a8f', 2);
+    text(rows[2][0] + ' · ' + rows[2][1], 25, 261, '#183954', 15);
+    text(value, 25, 37, '#183954', 18);
+  }
+
+  function surfaceAir(rows) {
+    if (rows[0][0] !== '표면 온도') return forecastRows(rows);
+    compareBars([['표면', Number.parseInt(rows[0][1], 10)], ['공기', Number.parseInt(rows[1][1], 10)]], 0, 55, '온도 (°C)');
+    text(rows[2][1], 25, 44, '#183954', 18);
+  }
+
+  function cityNight(rows) {
+    const points = ['18시', '22시', '02시'];
+    const selected = points.indexOf(rows[0][1]);
+    const { x, y } = climateAxes([20, 23, 26, 29, 32], '공기 온도 (°C)', points);
+    ctx.fillStyle = '#e5f1f5';
+    ctx.fillRect(x(selected) - 21, 53, 42, 159);
+    for (const [series, color, label] of [[[31, 28, 25], '#a64c28', '도시'], [[29, 23, 23], '#216685', '교외']]) {
+      const plot = series.map((value, index) => [x(index), y(value)]);
+      line(plot, color, 3);
+      plot.forEach(([pointX, pointY], index) => dot(pointX, pointY, index === selected ? 7 : 4, color));
+      text(label, label === '도시' ? 250 : 316, 28, color, 15);
+    }
+    const difference = Number.parseInt(rows[1][1], 10) - Number.parseInt(rows[2][1], 10);
+    text('선택한 시각의 도시 − 교외: ' + difference + '°C', 26, 263, '#183954', 15);
+  }
+
   function climateAxes(ticks, unit, xLabels) {
     const left = 62;
     const top = 52;
@@ -465,6 +533,12 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   }
 
   const draw = {
+    'warm-rain': cloudParticles,
+    'ice-growth': cloudParticles,
+    'hail-growth': cloudParticles,
+    'surface-air-heat': surfaceAir,
+    'urban-night': cityNight,
+    'city-heat-audit': forecastRows,
     'station-exposure': stationExposure,
     sounding: soundingProfile,
     'observation-qc': forecastRows,
