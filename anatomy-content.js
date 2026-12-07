@@ -2,7 +2,9 @@
 
 const anatomyUnits = [
   { id: 'bio-molecules', title: 'Biological Molecules, Enzymes & Metabolism', lessons: [] },
-  { id: 'bio-cells', title: 'Membrane Transport & Tissues', lessons: [] }
+  { id: 'bio-cells', title: 'Membrane Transport & Tissues', lessons: [] },
+  { id: 'bio-expression', title: 'DNA & Gene Expression', lessons: [] },
+  { id: 'bio-regulation', title: 'Homeostasis, Nervous System & Endocrine System', lessons: [] }
 ];
 const bcAnatomy = ['B.C. Curriculum · Anatomy and Physiology 12', 'https://curriculum.gov.bc.ca/curriculum/science/12/anatomy-and-physiology'];
 
@@ -10,6 +12,10 @@ const openStaxAnatomy = 'https://openstax.org/books/anatomy-and-physiology-2e/pa
 const organicCompounds = ['OpenStax · Organic Compounds', openStaxAnatomy + '2-5-organic-compounds-essential-to-human-functioning'];
 const cellMembrane = ['OpenStax · The Cell Membrane', openStaxAnatomy + '3-1-the-cell-membrane'];
 const anatomyReferences = {
+  'dna-expression': [['OpenStax · Protein Synthesis', openStaxAnatomy + '3-4-protein-synthesis']],
+  'genome-evidence': [['NHGRI · Gene Expression', 'https://www.genome.gov/genetics-glossary/Gene-Expression']],
+  'feedback-loops': [['OpenStax · Homeostasis', openStaxAnatomy + '1-5-homeostasis']],
+  'nerves-hormones': [['OpenStax · The Action Potential', openStaxAnatomy + '12-4-the-action-potential'], ['OpenStax · An Overview of the Endocrine System', openStaxAnatomy + '17-1-an-overview-of-the-endocrine-system']],
   'biological-molecules': [['OpenStax · Inorganic Compounds', openStaxAnatomy + '2-4-inorganic-compounds-essential-to-human-functioning'], organicCompounds],
   'enzymes-metabolism': [organicCompounds],
   'membrane-transport': [cellMembrane],
@@ -147,4 +153,124 @@ anatomyLesson(1, 'osmosis-tissues', 'Osmosis, Tonicity & Tissues',
     ['Intestine에서 내용물을 앞으로 보내는 수축을 주로 담당하는 tissue는?', 'Muscle tissue', ['Epithelial tissue', 'Connective tissue', 'Cell membrane'], 'Muscle tissue가 힘을 내며 수축해요.'],
     ['Epithelial polarity를 보여주는 관찰은?', 'Lumen 쪽과 반대쪽 면에 다른 transport proteins가 있다.', ['양쪽 면은 모든 물질을 똑같이 통과시킨다.', 'Cell 외부에는 water가 없다.', '두 면의 기능을 구별할 방법이 없다.'], '두 면의 protein 배치가 물질이 조직을 건너는 경로를 만들어요.'],
     ['같은 농도 차이와 면적에서 확산 경로만 두꺼워지면?', '같은 시간에 이동하는 양이 줄어들 수 있다.', ['이동이 반드시 더 빨라진다.', '이동 방향이 반드시 바뀐다.', 'Cell이 항상 hypertonic해진다.'], 'Diffusion이 일어날 때 경로 길이는 이동 속도에 영향을 줍니다.']
+  ]);
+
+anatomyLesson(2, 'dna-expression', 'DNA, Transcription & Translation',
+  'DNA의 정보가 mRNA를 거쳐 amino acid sequence로 이어지는 과정을 순서대로 추적해요.',
+  'mRNA의 양이 같으면 Protein도 같을까?', 'Relative signal (% of reference)', 100, [
+    ['Reference', 'mRNA와 Protein의 기준 신호는 각각 100%예요. 두 막대는 같은 종류의 분자 수를 세는 것이 아니에요.', [['mRNA', 100], ['Protein', 100]]],
+    ['mRNA 신호 감소', 'mRNA는 40%, Protein은 45%예요. mRNA가 줄었지만 이 그림만으로 transcription이 느려졌는지 mRNA가 빨리 분해됐는지는 구별하기 어려워요.', [['mRNA', 40], ['Protein', 45]]],
+    ['Protein 신호 감소', 'mRNA는 100%, Protein은 35%예요. Translation 속도 또는 Protein이 분해되는 속도가 달라졌을 수 있어요.', [['mRNA', 100], ['Protein', 35]]]
+  ], [
+    ['1. DNA structure와 replication',
+     'DNA는 nucleotide 두 사슬로 이루어져요. Base pairing에서 A는 T, G는 C와 짝을 이룹니다. 두 사슬의 방향은 서로 반대예요. 이 구조 덕분에 한 사슬의 순서가 주어지면 반대편 사슬의 순서를 추론할 수 있어요.',
+     'DNA replication에서는 기존 사슬 두 가닥이 각각 새 사슬의 template 역할을 합니다. 완성된 이중 사슬에는 기존 사슬 한 가닥과 새 사슬 한 가닥이 들어가요. Transcription에서도 template를 읽지만 이때 만들어지는 것은 RNA입니다.'],
+    ['2. Transcription에서 mature mRNA까지',
+     'RNA polymerase는 DNA template strand를 읽고 RNA를 합성합니다. RNA에서는 T 대신 U가 사용되고, RNA 서열은 template strand와 상보적이에요. Coding strand와 비교할 때는 같은 방향으로 놓아야 하며, 대응하는 위치의 T가 U로 표시됩니다.',
+     '사람의 세포에서는 많은 pre-mRNA가 RNA processing을 거쳐요. Splicing에서는 introns가 제거되고 exons가 이어집니다. 따라서 완성된 mRNA를 읽을 때 DNA에서 연속한 구간을 그대로 옮겨 놓은 것으로 생각하면 실제 sequence와 달라질 수 있어요.'],
+    ['3. Translation에서 각 분자가 맡는 역할',
+     'Ribosome은 mRNA를 codon 단위로 읽어요. 각 codon은 nucleotide 세 개이며, tRNA의 anticodon이 상보적으로 결합할 수 있어요. 맞는 amino acid가 사슬에 연결되고 ribosome이 다음 codon으로 이동합니다.',
+     'Start codon은 reading frame을 잡는 신호예요. 같은 문자라도 세 개씩 묶기 시작하는 지점이 달라지면 뒤에 읽히는 codon들이 달라질 수 있어요. Stop codon에 닿으면 사슬을 내보내는 과정이 시작됩니다.'],
+    ['4. 단일 시점 자료가 알려주는 범위',
+     'mRNA가 기준값에 가까워도 Protein 양이 달라질 수 있어요. 예를 들어 같은 양의 mRNA가 있어도 translation이 느려지거나 기존 Protein이 더 빨리 분해되면 측정값이 낮아집니다.',
+     '이 두 원인을 구분하려면 어느 시점에 새로 만들어지는 양과 이미 있던 Protein이 얼마나 오래 남는지 각각을 보여주는 자료가 필요해요. 그래프에서 관찰한 사실과 그 관찰을 설명할 수 있는 원인을 따로 적어 보세요.']
+  ], ['같은 mRNA, 다른 Protein', 'Protein 신호 감소에서 mRNA와 Protein의 기준 대비 변화량을 쓰세요. 이어서 같은 결과를 낼 수 있는 서로 다른 설명 두 가지를 적으세요.', 'mRNA는 기준과 같고 Protein은 65 percentage points 낮아요. Translation 감소 또는 Protein degradation 증가로 설명할 수 있어요.', 'Replication, transcription, translation의 산물을 구분하고 mRNA와 Protein 자료를 비교한다.'], [
+    ['DNA replication 직후 새 이중 사슬의 구성은?', '기존 사슬 하나와 새 사슬 하나', ['기존 사슬 두 개만', 'RNA 사슬 두 개', 'Protein 사슬과 DNA 사슬'], '각 기존 사슬이 새 사슬을 만드는 template가 됩니다.'],
+    ['RNA polymerase의 산물은?', 'RNA', ['Amino acid chain', 'Phospholipid', 'DNA double helix'], 'Transcription 중 RNA가 합성됩니다.'],
+    ['Splicing이 하는 일은?', 'Introns를 제거하고 exons를 연결한다.', ['mRNA를 DNA로 복제한다.', '모든 codon을 바꾼다.', 'Protein을 amino acids로 자른다.'], 'Splicing은 RNA processing 단계의 하나입니다.'],
+    ['tRNA anticodon이 직접 짝짓는 것은?', 'mRNA codon', ['DNA의 모든 사슬', 'Protein의 표면', 'Nuclear membrane'], 'Ribosome에서 codon과 anticodon이 결합합니다.'],
+    ['Reading frame이 한 칸 옮겨지면?', '뒤의 codon 묶음이 달라질 수 있다.', ['뒤의 codon은 언제나 같다.', 'mRNA의 모든 분자가 늘어난다.', 'DNA replication이 즉시 멈춘다.'], '세 nucleotide씩 묶는 시작점이 달라져요.'],
+    ['mRNA는 100%, Protein은 35%예요. 가능한 해석은?', 'Protein이 더 빨리 분해됐을 수 있다.', ['mRNA가 65% 감소했다.', 'Protein 양은 mRNA와 언제나 같다.', 'Transcription이 완전히 멈춘 것이 확실하다.'], 'Protein 양은 합성과 분해 모두의 영향을 받습니다.'],
+    ['mRNA 40%, Protein 45%만 보고 판단할 수 없는 것은?', 'mRNA 감소의 원인이 무엇인지', ['두 신호가 기준보다 낮은지', 'Protein 신호가 45%인지', 'mRNA 신호가 40%인지'], '합성 속도 감소와 분해 증가를 이 관찰만으로 구분할 수 없어요.'],
+    ['DNA sequence가 같아도 두 cell의 Protein이 다를 수 있는 이유는?', 'Gene expression이 cell마다 다르게 조절될 수 있다.', ['모든 cell의 RNA는 언제나 같다.', '각 cell에 genetic code가 반드시 다르다.', 'DNA가 있는 곳에서는 Protein을 만들 수 없다.'], '어떤 gene을 얼마나 발현하는지에 따라 Protein이 달라질 수 있어요.']
+  ]);
+
+anatomyLesson(2, 'genome-evidence', 'Gene Regulation, Genomes & Biotechnology',
+  'Genome을 읽는 자료와 gene expression을 측정한 자료를 구별하고, 같은 genome을 가진 cell의 차이를 설명해요.',
+  '같은 cell에서 신호가 어떻게 달라질까?', 'Relative signal (model units)', 100, [
+    ['Baseline', '세 장면은 같은 cell type의 가상 자료예요. Gene X의 mRNA 신호는 20, 내부 비교용 Reference는 50이에요.', [['Gene X', 20], ['Reference', 50]]],
+    ['Signal present', 'Gene X는 80, Reference는 그대로 50이에요. Gene X의 mRNA 신호가 기준 장면의 4배가 됐어요.', [['Gene X', 80], ['Reference', 50]]],
+    ['Recovery', 'Gene X는 30, Reference는 50이에요. 이전보다 낮아졌지만 Baseline까지 돌아가지는 않았어요.', [['Gene X', 30], ['Reference', 50]]]
+  ], [
+    ['1. Genome과 gene expression의 차이',
+     'Genome은 한 생물의 DNA 정보 전체를 가리켜요. 같은 사람의 많은 cell은 대체로 같은 genome을 공유하지만, cell마다 필요한 Protein이 다릅니다. 그래서 어떤 gene의 mRNA가 많이 만들어지거나 어느 시기에 줄어드는지가 달라져요.',
+     '예를 들어 muscle cell과 epithelial cell에서 서로 다른 RNA profile이 관찰돼도 먼저 어떤 gene이 발현되는지 비교합니다. 두 cell의 DNA sequence가 달라졌는지를 확인하려면 DNA에 대한 별도의 자료가 필요해요.'],
+    ['2. 환경의 신호와 gene regulation',
+     'Cell이 받는 신호는 transcription을 조절하는 Protein의 작동에 영향을 줄 수 있어요. 어떤 gene의 transcription이 달라지면 시간이 지나며 mRNA 양도 달라질 수 있습니다. mRNA 수명 역시 관찰값에 영향을 줘요.',
+     'Signal을 제거한 직후 모든 수치가 바로 출발점으로 돌아가지는 않아요. 이미 만들어진 mRNA와 Protein이 일정 시간 남을 수 있습니다. 시간 순서가 표시된 자료가 있으면 어떤 변화가 먼저 나타났는지 확인해 보세요.'],
+    ['3. Biotechnology에서 질문과 자료 연결',
+     'DNA sequencing은 DNA에 어떤 문자가 어떤 순서로 놓였는지 확인하는 데 쓰여요. RNA 자료는 어떤 transcript가 관찰되는지 알려주고, Protein을 측정한 자료는 결과로 존재하는 Protein의 양에 관한 증거를 줍니다.',
+     '한 단계의 측정은 다른 단계의 결과를 직접 보여주지 않아요. DNA에 variant가 있음을 확인했어도 RNA나 Protein에 실제 차이가 있는지 알려면 그 단계의 자료가 필요합니다. 여기서는 공개되거나 가상으로 만든 자료를 읽는 데 초점을 맞춰요.'],
+    ['4. Reference와 비교',
+     '그래프의 Reference는 세 조건에서 50으로 일정해요. Gene X 신호만 올라갔다는 관찰은 이 그림에서 두 신호가 똑같은 비율로 이동하지 않았음을 보여줘요. Reference 하나가 안정적이어도 측정 과정이나 cell 집단의 차이가 모두 배제되지는 않습니다.',
+     'Baseline의 Gene X가 20이고 Signal present가 80이면 차이는 60 model units, 비율은 4배예요. 보고서에서 차이와 배수를 함께 제시하면 독자가 어느 값을 기준으로 삼았는지 확인하기 쉬워요.']
+  ], ['어느 자료를 추가할까?', 'Signal present에서 Gene X의 mRNA 신호가 높아졌어요. Protein 양도 높아졌는지와 DNA variant가 생겼는지를 확인할 자료를 각각 고르세요.', 'Protein 수준을 직접 비교한 자료와 DNA sequence 자료가 각각 필요해요. 현재 그림은 mRNA의 변화를 보여줍니다.', 'Genome, transcript, Protein 자료가 각각 어떤 주장을 뒷받침하는지 판단한다.'], [
+    ['같은 사람의 두 cell type에서 RNA profile이 달라요. 직접 확인한 것은?', '관찰한 RNA 신호의 차이', ['DNA sequence 차이', '모든 Protein의 농도 차이', '두 cell의 chromosome 수 차이'], 'RNA를 재면 그 측정에서 관찰한 RNA의 차이를 확인할 수 있어요.'],
+    ['DNA variant를 직접 확인하려면?', 'DNA sequence 자료', ['Cell volume만 기록한 자료', 'pH 그래프', 'Protein 양만 기록한 그래프'], 'Variant의 존재는 DNA sequence를 비교해 판단해요.'],
+    ['Signal present에서 Gene X는 Baseline의 몇 배인가요?', '4배', ['2배', '3배', '60배'], '80을 20으로 나누면 4예요.'],
+    ['Recovery의 Gene X가 30이고 Baseline이 20이에요. 무엇을 말할 수 있나요?', 'Signal present보다 낮지만 Baseline보다 높다.', ['Baseline보다 낮다.', '완전히 원래대로 돌아왔다.', 'Reference도 반드시 감소했다.'], '30은 80보다 작고 20보다 커요.'],
+    ['Reference가 모든 장면에서 50이라는 사실은?', '두 신호가 같은 비율로 바뀌지 않았음을 보여준다.', ['측정 오차가 없음을 보장한다.', 'Gene X가 발현되지 않았음을 보여준다.', 'Gene X의 DNA가 4배 복제됐음을 증명한다.'], 'Reference는 비교 기준이지만 모든 다른 설명을 없애지 않아요.'],
+    ['Protein 양의 변화를 확인하려면?', '같은 조건에서 Protein을 직접 비교한다.', ['RNA만 다시 읽는다.', 'Genome 전체 길이만 잰다.', 'Reference의 이름을 바꾼다.'], 'RNA 양만으로 Protein 양을 확정할 수 없어요.'],
+    ['Signal을 없앤 뒤에도 mRNA가 잠시 남을 수 있는 까닭은?', '이미 만들어진 mRNA가 분해되기까지 시간이 걸린다.', ['mRNA는 영원히 분해되지 않는다.', 'Signal이 사라지면 반드시 DNA로 바뀐다.', '모든 RNA는 항상 동시에 사라진다.'], '기존 분자는 생산 신호가 줄어들어도 일정 시간 존재할 수 있어요.'],
+    ['두 cell type의 RNA 차이가 일관적인지 보려면?', '여러 독립 샘플을 같은 기준으로 비교한다.', ['같은 그림을 여러 번 확대한다.', '두 cell type의 측정 단위를 다르게 한다.', '가장 극적인 샘플 하나만 고른다.'], '독립 샘플을 비교하면 한 샘플에만 나타난 차이인지 살필 수 있어요.']
+  ]);
+
+anatomyLesson(3, 'feedback-loops', 'Homeostasis & Feedback Loops',
+  '몸의 상태가 변했을 때 sensor, control center, effector가 어떻게 연결되는지 자료로 따라가요.',
+  '같은 시작 조건에서 회복 경로 비교', 'Above reference (°C)', 2, [
+    ['Disturbance', '두 가상 모델의 시작 온도는 모두 기준보다 1.2°C 높아요. 그래프는 절대 온도 대신 기준과의 차이를 표시해요.', [['Loop active', 1.2], ['Loop limited', 1.2]]],
+    ['Early response', '같은 시간이 지났을 때 Loop active는 기준보다 0.6°C, Loop limited는 1.1°C 높아요.', [['Loop active', 0.6], ['Loop limited', 1.1]]],
+    ['Later response', 'Loop active는 0.1°C, Loop limited는 0.9°C 높아요. 두 모델 모두 처음보다는 기준에 가까워졌어요.', [['Loop active', 0.1], ['Loop limited', 0.9]]]
+  ], [
+    ['1. Homeostasis와 normal range',
+     'Homeostasis는 내부 환경을 일정 범위 안에 유지하는 과정이에요. 활동량과 주위 환경이 바뀌어도 여러 반응이 함께 작동해 변화 폭을 제한해요. 한 시점의 값보다 앞으로 어떤 방향으로 변화하는지가 단서가 되기도 합니다.',
+     '예를 들어 가상 체온이 기준보다 1.2°C 높아졌다가 0.6°C, 0.1°C로 줄면 차이가 작아지는 흐름을 볼 수 있어요. 수업의 기준값은 비교용이며, 이 모델 수치는 개인의 건강 상태를 판정하는 데 쓰는 값과 별개예요.'],
+    ['2. Sensor, control center, effector',
+     'Sensor는 내부 또는 주변 상태의 변화를 감지해요. Thermoregulation에서는 온도 정보가 hypothalamus를 포함한 조절 회로에 전달됩니다. 이 회로가 보내는 신호를 받은 effector가 반응을 일으켜요.',
+     '더운 환경에서 sweat gland가 water를 피부에 내보내면 증발하면서 열을 가져갈 수 있어요. 피부 가까이의 혈관이 확장되면 체내 열이 피부로 이동하기도 해요. 습한 환경에서는 sweat이 있어도 증발이 느려질 수 있어요.'],
+    ['3. Negative feedback와 positive feedback',
+     'Negative feedback에서는 반응이 처음 변화를 약하게 하는 방향으로 작용해요. 온도가 기준보다 높은 상황에서 열 손실이 늘고 기준과의 차이가 줄어드는 경로가 예입니다.',
+     'Positive feedback에서는 변화가 추가 변화를 촉진해요. 예를 들어 childbirth 과정에서 cervix가 늘어나면 oxytocin 신호가 uterine contraction을 강화하고, contraction이 다시 cervix의 늘어남을 촉진할 수 있어요. 출산이 진행되어 자극이 끝나면 이 고리가 멈출 수 있습니다.'],
+    ['4. 회복 속도와 원인 구분',
+     '두 모델의 시작값과 경과 시간을 맞추면 회복 경로를 비교할 수 있어요. Loop limited에서도 온도 차이가 줄어듭니다. 모델 밖으로 열이 이동하는 다른 경로가 있을 수 있으므로, 값이 줄었다는 사실만으로 특정 effector가 작동했다고 확정할 수 없어요.',
+     '특정 effector가 원인이라고 주장하려면 온도뿐 아니라 그 effector의 반응을 보여주는 측정도 필요해요. 환경의 온도와 습도처럼 열 손실에 영향을 줄 수 있는 조건도 함께 비교합니다.']
+  ], ['회복량을 계산하기', 'Disturbance에서 Later response까지 각 모델이 기준 쪽으로 얼마나 돌아왔는지 계산하세요. 마지막 시점에 무엇이 다른지도 쓰세요.', 'Loop active는 1.1°C, Loop limited는 0.3°C만큼 기준 쪽으로 돌아왔어요. 마지막에는 각각 기준보다 0.1°C, 0.9°C 높아요.', 'Feedback loop의 구성 요소를 찾고 기준에서 벗어난 값이 회복되는 경로를 읽는다.'], [
+    ['기준에서 벗어난 정도가 점점 줄어요. 이 경로와 일치하는 것은?', 'Negative feedback', ['Positive feedback으로 편차 확대', 'Transcription만 진행', '기준과의 차이가 항상 고정'], '처음 변화의 크기가 줄어드는 방향이에요.'],
+    ['온도 변화를 먼저 감지하는 역할은?', 'Sensor', ['Effector', 'Ribosome', 'Anticodon'], 'Sensor가 상태 변화에 대한 정보를 제공합니다.'],
+    ['Sweat gland가 thermoregulation에서 맡는 역할은?', 'Effector', ['Sensor로만 작동', 'Reference sample', 'DNA template'], '신호를 받고 sweat을 내보내는 반응을 실행해요.'],
+    ['Sweat이 열 손실을 늘리려면 특히 어떤 과정이 중요한가요?', 'Evaporation', ['Translation', 'DNA replication', 'Condensation만'], '증발할 때 피부에서 열을 가져갑니다.'],
+    ['Loop active가 1.2°C 차이에서 0.1°C 차이로 갔어요. 회복량은?', '1.1°C', ['0.1°C', '1.3°C', '0.6°C'], '1.2에서 0.1을 빼면 1.1이에요.'],
+    ['Later response에서 어느 쪽이 기준에 더 가까운가요?', 'Loop active', ['Loop limited', '두 모델이 같다.', '시작값이 같으므로 비교할 수 없다.'], '0.1°C가 0.9°C보다 작은 편차입니다.'],
+    ['온도가 내려갔다는 자료만으로 확정하기 어려운 것은?', '특정 effector가 온도를 낮췄는지', ['온도가 내려갔는지', '어느 수치가 더 작은지', '처음에서 마지막까지 차이가 줄었는지'], '다른 열 손실 경로가 있었을 수 있어요.'],
+    ['Contraction이 다음 contraction을 강화하는 고리는?', 'Positive feedback', ['Negative feedback', 'Simple diffusion', 'Passive transport'], '처음 변화가 이어지는 반응을 통해 더 커집니다.']
+  ]);
+
+anatomyLesson(3, 'nerves-hormones', 'Nervous Signals & Endocrine Control',
+  'Electrical signal, synapse, hormone이 전달되는 경로를 나누고 시간이 다른 반응을 비교해요.',
+  '같은 사건 뒤 두 신호의 시간 경과', 'Signal (% of own maximum)', 100, [
+    ['Early', '가상 자료에서 Neural 신호는 90%, Hormonal 신호는 20%예요. 각 막대는 해당 신호 자체의 최대값을 기준으로 계산했어요.', [['Neural', 90], ['Hormonal', 20]]],
+    ['Middle', 'Neural은 20%, Hormonal은 95%예요. 초기보다 Neural 신호는 줄고 Hormonal 신호는 커졌어요.', [['Neural', 20], ['Hormonal', 95]]],
+    ['Late', 'Neural은 5%, Hormonal은 45%예요. 이 사례에서는 시간이 지난 뒤에도 Hormonal 신호가 자기 최대값의 45% 남아 있어요.', [['Neural', 5], ['Hormonal', 45]]]
+  ], [
+    ['1. Neuron과 action potential',
+     'Neuron에서는 막 양쪽에 ion이 다르게 분포해 resting membrane potential이 생겨요. 충분한 자극으로 threshold에 도달하면 voltage-gated sodium channels가 열려 depolarization이 진행됩니다. 이어 sodium channel의 inactivation과 potassium의 유출이 repolarization에 기여해요.',
+     '같은 axon에서 threshold를 넘는 더 강한 자극이 각 action potential을 계속 더 크게 만드는 것은 아니에요. 자극 세기의 차이는 일정 시간에 신호가 얼마나 자주 발생하는지로 드러날 수 있습니다.'],
+    ['2. Synapse에서 다음 cell로',
+     'Chemical synapse에서 action potential이 axon terminal에 도착하면 calcium이 들어오는 통로가 열려요. Calcium 유입은 neurotransmitter 방출을 촉진합니다. Neurotransmitter는 틈을 건너 다음 cell의 receptor와 만나 반응을 일으킬 수 있어요.',
+     '다음 cell의 반응은 neurotransmitter와 receptor의 조합에 달려요. 어떤 조합은 다음 neuron이 threshold에 도달하기 쉽게 하고, 다른 조합은 어렵게 할 수 있어요. 신호가 도착했다는 사실과 다음 neuron이 실제로 발화했다는 사실을 구분해요.'],
+    ['3. Endocrine signaling과 target cells',
+     'Endocrine cell이 내보낸 hormone은 혈액을 통해 이동할 수 있어요. 전달 경로에 여러 tissue가 있어도 적절한 receptor와 반응에 필요한 기능을 갖춘 target cell이 반응합니다.',
+     '같은 혈중 hormone 농도에 노출돼도 tissue마다 반응이 다를 수 있어요. 예를 들어 한 tissue는 receptor가 많고 다른 tissue는 적을 수 있습니다. Hormone 농도 하나만으로 모든 tissue의 반응 크기를 예측하기 어려워요.'],
+    ['4. 두 system이 만나는 예',
+     'Hypothalamus는 nervous system의 신호를 받아 endocrine system의 조절에 관여해요. 예를 들어 hypothalamus의 신호가 anterior pituitary의 hormone 분비에 영향을 주고, 그 hormone이 다른 endocrine gland의 분비를 조절할 수 있어요.',
+     'Thyroid axis에서는 thyroid hormones가 hypothalamus와 pituitary 쪽 조절에 되먹임을 줄 수 있어요. 이 경로를 그릴 때 신호가 전달되는 순서와 최종 hormone이 앞 단계에 미치는 영향 방향을 따로 표시하면 loop를 확인할 수 있어요.']
+  ], ['같은 퍼센트 눈금, 다른 기준값', 'Middle의 두 수치가 어떤 점에서 비교 가능한지 말해 보세요. Hormonal 분자 수가 Neural의 4.75배라고 결론 내릴 수 있는지도 판단하세요.', '각 신호가 자기 최대값에 얼마나 가까운지 비교할 수 있어요. 서로 다른 기준으로 나눈 퍼센트이므로 분자 수의 비율을 뜻하지 않아요.', 'Action potential, chemical synapse, endocrine signaling을 구분하고 두 신호의 시간 자료를 해석한다.'], [
+    ['일반적인 neuron의 빠른 depolarization에 기여하는 것은?', 'Sodium의 유입', ['Sodium의 유출만', 'Protein synthesis 정지', 'Potassium의 유출만'], 'Voltage-gated sodium channels가 열리며 Na⁺가 들어옵니다.'],
+    ['강한 자극의 정보가 같은 axon에서 나타날 수 있는 방식은?', '일정 시간당 action potential 빈도의 증가', ['각 action potential의 크기가 제한 없이 증가', 'Ion이 더 이상 움직이지 않음', 'Axon이 DNA를 분비함'], '빈도가 자극 세기의 차이를 나타낼 수 있어요.'],
+    ['Chemical synapse에서 calcium 유입 바로 뒤 촉진되는 과정은?', 'Neurotransmitter 방출', ['DNA replication', '혈액 내 모든 hormone의 분해', 'Myelin의 즉각적인 형성'], 'Calcium은 neurotransmitter를 담은 vesicle의 방출을 촉진해요.'],
+    ['Hormone이 두 tissue에 도달했는데 한쪽만 반응해요. 가능한 설명은?', '반응하는 tissue가 적절한 receptor를 갖고 있다.', ['혈액에 들어간 모든 hormone은 모든 tissue에 같은 효과를 낸다.', '반응한 tissue에는 DNA가 없다.', '반응하지 않은 tissue는 항상 수용체가 더 많다.'], 'Target cell의 receptor와 downstream response가 중요해요.'],
+    ['Middle에서 Hormonal 95%와 Neural 20%를 비교해 말할 수 있는 것은?', 'Hormonal이 자기 최대값에 더 가깝다.', ['Hormonal 분자 수가 정확히 4.75배다.', '두 수치는 항상 같은 단위의 분자 수다.', 'Hormonal이 앞 장면보다 줄었다.'], '각각 자기 최대값으로 나눈 수치입니다.'],
+    ['Late에서 자기 최대값에 더 가까운 신호는?', 'Hormonal', ['Neural', '두 신호가 같다.', 'Early에 큰 수치였으므로 항상 Neural'], '가상 자료에서 45%와 5%를 비교하면 Hormonal이 자기 최대값에 더 가까워요.'],
+    ['Hypothalamus의 신호 다음 endocrine 경로에서 같은 축의 연결은?', 'Anterior pituitary가 다른 endocrine gland에 신호를 보낼 수 있다.', ['모든 신호는 처음부터 muscle에만 도착한다.', 'Endocrine gland는 feedback을 보낼 수 없다.', 'Nervous system 신호는 endocrine system과 연결되지 않는다.'], '일부 endocrine axes에서는 pituitary가 다음 gland에 신호를 보냅니다.'],
+    ['최종 hormone 증가가 이전 단계 분비를 줄이면?', 'Negative feedback', ['Positive feedback', 'Facilitated diffusion', 'DNA replication'], '앞 단계 신호가 줄면서 최초 변화의 확대가 제한됩니다.']
   ]);
