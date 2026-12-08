@@ -947,6 +947,43 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     if (stage === 2) text('갈색 선 · 조정 전 결과', 24, 251, '#783e25', 14);
   }
 
+  function drawAnatomyDiagram([stage]) {
+    ctx.fillStyle = '#eff8f7';
+    ctx.fillRect(0, 0, 430, 280);
+    if (lesson.theme === 'organelles-pathways') {
+      ctx.fillStyle = '#d5eae8';
+      ctx.beginPath();
+      ctx.roundRect(24, 46, 382, 168, 52);
+      ctx.fill();
+      text('Cytoplasm', 44, 79);
+      ['Rough ER', 'Golgi apparatus', 'Membrane'].forEach((label, index) => {
+        const x = 78 + index * 132;
+        dot(x, 135, 25, index === stage ? '#753f86' : '#88b8bb');
+        if (index < 2) text('→', x + 53, 141);
+        text(label, x - (index === 1 ? 57 : 40), 182, '#193c48', 14);
+      });
+      text(['Protein enters ER', 'Protein is sorted', 'Protein is released'][stage], 44, 248);
+      return;
+    }
+    text('Lumen', 28, 41);
+    text('Basement membrane', 28, 238);
+    line([[28, 210], [402, 210]], '#315760', 4);
+    const layers = stage === 2 ? [[188, 19], [162, 25], [145, 16]] : [[stage === 0 ? 180 : 116, stage === 0 ? 27 : 91]];
+    layers.forEach(([y, height], row) => {
+      for (let x = 32; x <= 352; x += 53) {
+        ctx.beginPath();
+        ctx.fillStyle = row % 2 ? '#bba0d5' : '#9ad5d0';
+        ctx.roundRect(x, y, 48, height, 7);
+        ctx.fill();
+        dot(x + 24, y + height * .6, 4, '#425375');
+        if (stage === 1) {
+          for (let tip = x + 5; tip < x + 46; tip += 7) line([[tip, y], [tip, y - 9]], '#176578', 2);
+        }
+      }
+    });
+    text(['Simple squamous', 'Simple columnar · microvilli', 'Stratified squamous'][stage], 28, 269);
+  }
+
   function drawAnatomyComparison(values) {
     const left = 139;
     const width = 248;
@@ -965,7 +1002,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       text(label, 20, y + 21, '#193c48', 16);
       ctx.fillStyle = palette[index];
       ctx.beginPath();
-      ctx.roundRect(left, y, length, 35, 8);
+      if (length > 0) ctx.roundRect(left, y, length, 35, 8);
       ctx.fill();
       text(String(value), left + length + 7, y + 23, '#193c48', 16);
     });
@@ -1554,7 +1591,8 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     canvas.width = canvas.clientWidth * scale;
     canvas.height = canvas.clientHeight * scale;
     ctx.scale(canvas.width / 430, canvas.height / 280);
-    if (anatomyPage) drawAnatomyComparison(state.values);
+    if (anatomyPage && lesson.max === 0) drawAnatomyDiagram(state.values);
+    else if (anatomyPage) drawAnatomyComparison(state.values);
     else draw[lesson.theme](state.values);
   }
   new ResizeObserver(renderScenario).observe(canvas);

@@ -26,9 +26,9 @@ function anatomyLesson(unit, theme, title, intro, labTitle, axis, max, states, c
   const id = 'bio-120-' + theme;
   anatomyUnits[unit].lessons.push({
     id, theme, title, intro, heading: title, opening: '', notes: [],
-    labTitle, instructions: '먼저 결과를 예상하세요. 장면을 하나씩 바꾸면서 같은 눈금에서 값을 비교해 보세요.',
+    labTitle, instructions: max === 0 ? '그림 장면을 바꾸며 구조와 역할을 연결해 보세요.' : '먼저 결과를 예상하세요. 장면을 하나씩 바꾸면서 같은 눈금에서 값을 비교해 보세요.',
     axis, max, states: states.map(([label, detail, values]) => ({ label, detail, values })),
-    caption: '연습용 가상 자료입니다. 이 레슨의 모든 장면은 같은 눈금을 사용해요.',
+    caption: max === 0 ? '구조와 경로를 단순화한 그림입니다.' : '연습용 가상 자료입니다. 이 레슨의 모든 장면은 같은 눈금을 사용해요.',
     sources: [bcAnatomy, ...anatomyReferences[theme]], takeaway: ['이번 레슨에서 기억할 것', guided[3]],
     questions: []
   });
