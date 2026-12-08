@@ -987,7 +987,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   function drawAnatomyComparison(values) {
     const left = 139;
     const width = 248;
-    const palette = ['#176578', '#753f86'];
+    const palette = ['#176578', '#753f86', '#81551f'];
     ctx.fillStyle = '#eff8f7';
     ctx.fillRect(0, 0, 430, 280);
     text(lesson.axis, 24, 31, '#193c48', 18);
@@ -997,7 +997,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       text(String(lesson.max * tick / 4), x - 6, 236, '#315760', 14);
     }
     values.forEach(([label, value], index) => {
-      const y = 85 + index * 74;
+      const y = values.length > 2 ? 67 + index * 47 : 85 + index * 74;
       const length = width * value / lesson.max;
       text(label, 20, y + 21, '#193c48', 16);
       ctx.fillStyle = palette[index];
