@@ -131,3 +131,53 @@ document.addEventListener('DOMContentLoaded', () => {
   panel.append(title, prompt, details);
   document.getElementById('worksheet').append(panel);
 });
+
+anatomyReferences['molecule-structure'] = [organicCompounds];
+anatomyReferences['osmosis-investigation'] = [cellMembrane];
+
+anatomyLesson(0, 'molecule-structure', 'Molecular Structure, Bonds & Hydrolysis',
+  '분자의 구성 단위와 결합을 비교하고, hydrolysis가 일어난 뒤 어떤 산물을 찾아야 하는지 판단해요.',
+  'Starch가 분해될 때 분자 수 비교', 'Count in a simplified model', 16, [
+    ['Start', '모델은 glucose 단위 12개가 연결된 선형 사슬 하나로 시작해요. Free glucose는 0개예요.', [['Fragments', 1], ['Free glucose', 0]]],
+    ['Partial hydrolysis', '결합 세 개가 끊어져 길이 5, 4, 2, 1의 조각이 되었어요. 단일 glucose를 포함해 조각은 4개예요.', [['Fragments', 4], ['Free glucose', 1]]],
+    ['Complete hydrolysis', '나머지 결합 8개도 끊어졌어요. 조각 12개 모두 free glucose입니다.', [['Fragments', 12], ['Free glucose', 12]]]
+  ], [
+    ['1. Carbohydrates · 결합 위치와 가지', 'Glucose는 monosaccharide이고 두 단위 사이에 glycosidic bond가 생길 수 있어요. Starch에는 사슬이 거의 가지 없는 형태와 가지가 있는 형태가 있고, glycogen은 가지가 많은 저장 carbohydrate예요.', '같은 glucose 단위로 이루어진 cellulose도 결합 배치가 달라요. 사람의 starch 분해 enzyme이 cellulose의 결합을 같은 방식으로 끊을 수 없다는 점은 단위의 종류만으로 기능을 설명하기 어렵다는 예예요.'],
+    ['2. Lipids · 저장과 bilayer', 'Triglyceride에는 glycerol과 fatty acid 세 개가 ester bonds로 연결돼요. 흔한 membrane phospholipid는 두 hydrophobic tails와 phosphate를 포함한 hydrophilic head를 가져요.', 'Water 안에서 head와 tail이 자리 잡는 방식이 bilayer 형성에 중요해요. Cis unsaturated fatty acid의 굽은 형태는 인접한 tails가 촘촘히 배열되는 정도에도 영향을 줄 수 있어요.'],
+    ['3. Proteins와 nucleic acids', 'Amino acids는 peptide bonds로 연결되고, 순서와 주변 환경은 Protein의 folding에 영향을 줘요. Denaturation으로 folding이 달라져도 peptide bonds가 모두 끊기는 것은 아니에요.', 'Nucleotides는 phosphodiester bonds로 이어져 DNA나 RNA의 backbone을 이룹니다. DNA의 두 사슬 사이에서 상보적인 bases가 이루는 hydrogen bonds는 backbone의 결합과 구별하세요.'],
+    ['4. Dehydration synthesis와 hydrolysis의 수지', '간단한 결합 모델에서 두 단위를 잇는 dehydration synthesis는 water의 형성을, 결합 하나를 끊는 hydrolysis는 water의 사용을 동반해요. 가지 없는 사슬에서 단위가 12개라면 연결 결합은 11개예요.', '결합 세 개가 끊어지면 조각이 네 개가 되지만 free glucose가 반드시 네 개라는 뜻은 아니에요. 그래프에서 Free glucose는 Fragments에 포함되므로 두 막대를 더하면 중복 계산이 됩니다.']
+  ], ['두 enzyme 결과 비교', 'Enzyme A 처리 후 길이 4와 8의 두 조각, B 처리 후 길이 1과 11의 두 조각을 얻었어요. 끊어진 결합 수와 free glucose 수를 각각 비교하세요.', '둘 다 결합 1개가 끊어졌어요. A는 free glucose가 0개, B는 1개예요. 절단 위치에 따라 산물이 달라져요.', 'Biological molecule의 구성 단위와 결합 유형을 연결하고 hydrolysis 산물을 추론한다.'], [
+    ['Glucose 두 단위 사이에 형성되는 결합은?', 'Glycosidic bond', ['Peptide bond', 'Phosphodiester bond', '두 가닥 사이의 hydrogen bond'], 'Carbohydrate의 단위 사이에 glycosidic bond가 생길 수 있어요.'],
+    ['Cellulose와 starch가 모두 glucose로 구성돼도 성질이 다른 이유는?', 'Glucose를 연결하는 결합의 배치가 다르다.', ['Cellulose에만 amino acids가 있다.', 'Starch에만 ester bonds가 있다.', '둘은 항상 같은 경로로 소화된다.'], '연결 방식이 전체 구조와 enzyme 작용에 영향을 줘요.'],
+    ['Triglyceride의 구성은?', 'Glycerol과 fatty acids 세 개', ['Glucose 세 개와 phosphate', 'Amino acids 세 개', 'Nucleotides와 glycerol'], 'Fatty acids가 glycerol에 ester bonds로 결합해요.'],
+    ['Bilayer를 만드는 데 도움이 되는 phospholipid의 성질은?', 'Hydrophilic head와 hydrophobic tails를 모두 갖는다.', ['Head와 tails가 모두 강한 전하를 띤다.', '모든 부분이 water를 피한다.', 'Peptide bonds가 두 가닥을 잇는다.'], 'Water와 상호작용하는 부분과 피하는 부분이 함께 있어요.'],
+    ['Protein의 folding이 풀려도 남을 수 있는 결합은?', 'Peptide bonds', ['DNA 사슬 사이의 모든 결합', 'Glucose의 glycosidic bonds만', 'RNA의 모든 backbone 결합'], 'Denaturation이 amino acid 사슬의 절단을 뜻하지는 않아요.'],
+    ['DNA backbone에서 nucleotide 사이를 잇는 결합은?', 'Phosphodiester bond', ['Peptide bond', 'Glycosidic bond만', '두 사슬 사이의 hydrogen bond'], 'Phosphodiester bonds가 한 사슬의 backbone에 있어요.'],
+    ['Glucose 단위 12개의 선형 사슬을 모두 free glucose로 나누려면?', '결합 11개를 끊는다.', ['결합 12개를 끊는다.', '결합 6개를 끊는다.', '결합 하나만 끊는다.'], '단위 수에서 1을 빼면 선형 사슬의 연결 수예요.'],
+    ['Partial hydrolysis에서 Fragments와 Free glucose를 더하면 안 되는 이유는?', 'Free glucose가 이미 Fragments에 포함돼 있다.', ['두 값이 항상 같다.', 'Free glucose는 물질의 이름이 아니다.', 'Fragments가 0일 때만 그래프에 나온다.'], '단위 하나로 된 조각을 두 번 세게 돼요.']
+  ]);
+
+anatomyLesson(1, 'osmosis-investigation', 'Osmosis Investigation & Evidence',
+  '가상 샘플의 mass를 시간별로 비교하고, 변화율과 반복 측정으로 관찰을 해석해요.',
+  '서로 다른 초기 mass를 같은 기준으로 비교', 'Mass (% of initial mass)', 140, [
+    ['0 min', 'A와 B는 각각 10.0 g, 12.0 g으로 시작했어요. 각 시작 질량을 100%로 놓았어요.', [['Sample A', 100], ['Sample B', 100]]],
+    ['15 min', 'A는 11.0 g으로 110%, B는 11.4 g으로 95%예요. 같은 15분 동안 방향이 달라요.', [['Sample A', 110], ['Sample B', 95]]],
+    ['30 min', 'A는 12.0 g으로 120%, B는 10.8 g으로 90%예요. 같은 시간에 A는 20% 증가, B는 10% 감소했어요.', [['Sample A', 120], ['Sample B', 90]]]
+  ], [
+    ['1. 가설 세우기', '가상 모델의 membrane은 water를 통과시키고 비교하는 용질은 통과시키지 않아요. 내부 용액을 같게 둔 채 바깥 용액의 농도를 바꾸면 water의 net movement 방향을 예상할 수 있어요.', '바깥의 nonpenetrating solute 농도가 낮으면 안쪽으로 water가 더 들어올 수 있고, 바깥 농도가 높으면 반대 방향이 예상돼요. 샘플의 membrane이 새거나 solute도 이동한다면 이 가정은 다시 점검해야 해요.'],
+    ['2. 같은 기준으로 숫자 바꾸기', 'Mass change (%)는 final mass에서 initial mass를 뺀 후 initial mass로 나누고 100을 곱해요. B의 30분 값은 (10.8−12.0)/12.0 × 100 = −10%예요.', '그래프의 90%는 남은 질량의 비율이고, 변화율은 −10%입니다. 두 샘플에서 같은 1 g 차이가 나도 시작 질량이 다르면 변화율은 다를 수 있어요.'],
+    ['3. Variables, control과 uncertainty', 'Independent variable은 바깥 용액의 농도이고 dependent variable은 같은 시간 동안의 mass change예요. Temperature, 샘플 크기와 membrane 면적을 가능한 한 맞추고, 표면에 묻은 물을 제거하는 방법도 일정하게 유지해요.', '한 샘플을 여러 시점에 재는 것은 궤적을 보여줘요. 서로 다른 샘플을 같은 조건에서 반복해야 샘플 간 변동도 확인할 수 있습니다. Mean과 함께 range를 제시하면 처리 조건 간 차이를 평가하기 쉬워요.'],
+    ['4. 중간 농도 추정하기', '농도 0.20 mol/L에서 평균 변화율이 +4%, 0.30 mol/L에서 −2%라면 두 값 사이에 0% 부근이 있을 수 있어요. 두 점 사이가 가깝게 직선이라고 가정하면 0.20에서 0.10의 4/6만큼 이동한 약 0.27 mol/L를 추정할 수 있어요.', '이는 가상의 보간값이에요. 정확히 그 농도에서 측정한 값이 아니므로 0.25–0.30 mol/L 범위에서 농도 간격을 줄이고 독립 반복을 하세요. 시간에 따라 값이 달라질 수 있으니 측정 시간도 함께 보고해요.']
+  ], ['반복 자료 해석', '새 조건 C의 세 독립 샘플에서 30분 변화율이 −1%, 0%, +1%였어요. Mean과 range를 쓰고, 이 자료로 어느 한 샘플에서 water가 반드시 움직이지 않았다고 말할 수 있는지 판단하세요.', 'Mean은 0%, 관찰 범위는 −1%에서 +1%예요. 개별 샘플에는 변화가 있고, 0%인 샘플도 water의 양방향 이동이 균형을 이루었을 수 있어요.', 'Mass change를 계산하고 tonicity에 대한 추론의 근거와 한계를 설명한다.'], [
+    ['B가 12.0 g에서 10.8 g으로 변했어요. 변화율은?', '−10%', ['90%', '−1.2%', '+10%'], '차이 −1.2 g을 처음 12.0 g으로 나눠요.'],
+    ['A의 30분 그래프 값 120%는?', '시작 질량 대비 20% 증가', ['시작 질량 대비 120% 증가', '20% 감소', '120 g 증가'], '축은 처음 값을 100%로 둔 비율이에요.'],
+    ['시작 질량이 다른 샘플을 비교할 때 적절한 값은?', '각 시작 질량을 분모로 한 mass change (%)', ['최종 질량만', '각 샘플의 이름', '질량계 화면 크기'], '자기 시작값을 기준으로 비교할 수 있어요.'],
+    ['Independent variable로 바꾸는 것은?', '바깥 용액의 농도', ['샘플에 묻은 물을 제거하는 방법', '측정 시간과 온도를 동시에', 'Membrane 면적과 샘플 종류를 동시에'], '바깥 농도의 효과를 확인할 수 있게 다른 조건을 맞춰요.'],
+    ['샘플 간 변동을 알려면?', '같은 조건에서 독립 샘플을 여러 개 사용한다.', ['한 샘플을 여러 번 확대한다.', '한 샘플만 두 시점에 잰다.', '가장 큰 값 하나만 남긴다.'], '시간에 따른 변화와 독립 샘플 간 변동을 구별해요.'],
+    ['같은 처리에서 샘플에 표면 물이 서로 다르게 묻어 있으면?', '기록된 mass 차이가 달라질 수 있다.', ['Mass change가 반드시 0이다.', 'Tonicity를 확정할 수 있다.', '초기 질량을 재지 않아도 된다.'], '표면에 남은 물도 저울에 함께 올라가요.'],
+    ['0.20 mol/L에서 +4%, 0.30 mol/L에서 −2%예요. 직선 모델의 0% 예측은?', '약 0.27 mol/L', ['정확히 0.20 mol/L', '정확히 0.30 mol/L', '0.10 mol/L'], '변화율 6 percentage points 중 4만큼 떨어지는 위치예요.'],
+    ['Mean 0%는 무엇을 뜻하나요?', '평균 mass change가 0에 가까웠다.', ['Water molecule이 이동을 멈췄다.', '모든 개별 샘플이 같은 값을 보였다.', 'Membrane이 항상 water를 막는다.'], 'Mean은 개별 값도, molecule의 양방향 이동도 보여주지 않아요.']
+  ]);
+
+anatomyUnits[0].lessons.splice(1, 0, anatomyUnits[0].lessons.pop());
+anatomyUnits[1].lessons.splice(2, 0, anatomyUnits[1].lessons.pop());
