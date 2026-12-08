@@ -1591,7 +1591,9 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     canvas.width = canvas.clientWidth * scale;
     canvas.height = canvas.clientHeight * scale;
     ctx.scale(canvas.width / 430, canvas.height / 280);
-    if (anatomyPage && lesson.max === 0) drawAnatomyDiagram(state.values);
+    if (anatomyPage && lesson.max === 0 && unitId === 'bio-nervous') {
+      drawNervousDiagram(lesson.theme, state.values, ctx, text, line, dot);
+    } else if (anatomyPage && lesson.max === 0) drawAnatomyDiagram(state.values);
     else if (anatomyPage) drawAnatomyComparison(state.values);
     else draw[lesson.theme](state.values);
   }
