@@ -1752,3 +1752,249 @@ addApLesson('hardy-weinberg','Hardy–Weinberg Equilibrium',
  answer:'p=0.60, q=0.40(1점). Expected 72 AA, 96 Aa, 32 aa(1점). χ²≈34.72(1점). 34.72>3.84라 HWE 기대값 가설 reject(1점). Nonrandom mating 또는 population structure 등 여러 원인이 가능하고 한 시점의 관측만으로 원인을 구분할 수 없음(1점).',
  teach:'학생에게 p, p², 2pq를 각각 “무엇을 세니?”라고 묻고 allele card와 genotype pair를 동시에 그리게 해요. 0.16을 바로 q라고 적으면 그것이 allele인지 genotype인지 먼저 표시하게 하세요.'
  },apSelection);
+
+addApLesson('evidence-of-evolution','Evidence of Evolution',
+ 'Topic 7.6. Fossils, anatomy, biogeography와 molecular data가 각각 어떤 진화 예측을 시험하는지 비교해요.',
+ '가상 taxa의 두 독립 DNA 구간과 morphology 비교','Recorded differences',22,[
+ ['A versus B','DNA region 1에서 3, region 2에서 4, morphology에서 2개 차이.',[['Region 1',3],['Region 2',4],['Morphology',2]]],
+ ['A versus C','DNA regions에서 12·14, morphology에서 2개 차이. 겉모양은 A–B와 같은 점수예요.',[['Region 1',12],['Region 2',14],['Morphology',2]]],
+ ['A versus D','DNA regions에서 18·19, morphology에서 8개 차이.',[['Region 1',18],['Region 2',19],['Morphology',8]]]
+ ],[
+ ['1. Fossil은 변화의 순서와 시기를 제약해요','Fossil은 과거 생물의 형태와 그 형태가 존재했던 시기에 대한 직접적인 증거예요. 상대적 지층 순서와 radiometric dating을 함께 쓰면 어떤 trait이 먼저 나타났는지 검토할 수 있어요.',
+ 'Transitional fossil은 오래된 계통과 뒤에 나타나는 그룹의 특징이 섞인 모습을 보일 수 있어요. 반드시 살아 있는 그룹의 직접 조상이라는 뜻은 아니며, fossil이 없는 지층에서 해당 생물이 없었다고 단정하기도 어려워요.'],
+ ['2. Homology와 analogy','사람 팔과 고래 flipper의 안쪽 뼈 배열은 기능이 달라도 공통 조상에서 물려받은 homologous structure로 해석할 수 있어요. 새 날개와 곤충 날개의 비행 기능은 독립적으로 발달한 analogous feature예요.',
+ '비슷한 환경에서 비슷한 기능이 독립적으로 생기는 convergent evolution 때문에 겉모양 하나로 관계를 결정하기 어려워요. 비교할 trait을 “날개가 있다”보다 구체적으로 정의하고 내부 구조와 발달도 같이 봐요.'],
+ ['3. 지리 분포와 분자 비교','Biogeography는 종의 분포를 지질 역사, barrier, dispersal과 함께 읽어요. 여러 섬의 plants가 비슷한 기후의 멀리 떨어진 종보다 가까운 대륙의 종과 여러 traits를 공유한다면 colonization 뒤 divergence와 일치할 수 있어요.',
+ 'Molecular data는 homologous DNA 또는 protein regions를 정확히 맞춰 차이를 세어요. 여러 독립 regions에서 같은 grouping이 반복되면 한 region만 비교할 때보다 설명을 검토할 재료가 많아져요.'],
+ ['4. 서로 다른 증거가 충돌할 때','A–B와 A–C의 morphology 차이는 둘 다 2인데, DNA region 1에서 A–B는 3, A–C는 12예요. Region 2도 A–B가 더 비슷해요. 두 DNA regions는 모델에서 A–B의 더 가까운 관계를 지지해요.',
+ 'Genes마다 변하는 속도가 다르고 sampling이나 alignment에도 영향이 있어요. Morphology count와 base differences를 단위를 무시하고 그냥 더하지 말고, 각각 어떤 특징을 비교했고 왜 차이가 생길 수 있는지 설명해요.']
+ ],['같은 기능인가, 같은 구조인가','두 동물에 모두 “날개”가 보인다면 공유 조상의 증거로 바로 쓸 수 있나요?','비행 기능만 같을 수 있어요. 내부 구조, 발달과 분자 자료를 비교해 homology인지 독립적으로 생긴 analogy인지 검토해요.'],[
+ ['Fossils가 직접 알려줄 수 있는 것은?','과거 특정 시기에 보였던 구조','현재 모든 species의 완전한 genome','직접 조상 관계를 항상 확정','진화의 목표','형태와 연대가 가능한 설명을 제약해요.'],
+ ['고래 flipper와 사람 팔의 유사한 뼈 배열은?','Homology의 근거','같은 기능만을 보여주는 analogy','공통 조상이 없다는 증거','같은 현재 환경의 증거','내부 배열이 계통 정보를 줄 수 있어요.'],
+ ['새와 곤충의 날개에서 비행 기능의 유사성은?','Analogy와 일치','반드시 같은 날개 구조의 공통 조상','같은 DNA sequence의 직접 증거','Evolution이 멈췄다는 증거','비슷한 기능이 독립적으로 생길 수 있어요.'],
+ ['A–B와 A–C의 region 1 차이 수 간격은?','9','12','3','15','12−3 = 9예요.'],
+ ['두 DNA regions의 자료가 지지하는 비교는?','A–B가 A–C보다 가깝다.','A–D가 가장 가깝다.','A–B와 A–C가 모든 지표에서 같다.','Morphology 차이만으로 결정된다.','두 독립 구간에서 A–B의 차이가 적어요.'],
+ ['Biogeography의 근거가 될 자료는?','섬과 인접 대륙 사이 종의 분포 및 유사성','한 개체의 나이만','특정 gene length만','두 종의 이름 철자','공간과 역사에 관한 자료예요.'],
+ ['Fossil이 특정 지층에 없다는 결과 해석은?','보존·발견 한계가 있을 수 있다.','그 생물이 존재하지 않았음이 확정됐다.','모든 fossils가 같은 시기에 생겼다.','과거 형태는 조사할 수 없다.','관측되지 않은 이유를 비교해요.'],
+ ['더 강한 ancestry 비교에는?','독립적인 molecular regions와 구체적 anatomical traits를 함께 검토한다.','가장 마음에 드는 trait 한 개만 고른다.','차이의 단위와 자료 출처를 무시한다.','외형이 비슷하면 나머지 자료를 버린다.','서로 다른 증거의 일치와 차이를 함께 봐요.']
+ ],{
+ source:apBioChapter('Understanding Evolution','18-1-understanding-evolution'),
+ goal:'서로 다른 evolutionary evidence를 비교하고 각 자료의 한계를 설명한다.',
+ prompt:'A–B와 A–C의 DNA 차이는 각각 3/4와 12/14이고 morphology 차이는 둘 다 2예요. 더 가까운 relationship에 대한 claim과 두 수치 근거를 쓰세요. Morphology가 같은 비율로 달라지지 않을 이유와 추가 근거 하나를 쓰세요.',
+ answer:'A–B가 더 가깝다는 가설(1점). Region 1의 3 대 12(1점). Region 2의 4 대 14(1점). Convergent morphology나 다른 evolutionary rates 등 가능한 이유(1점). 추가 homologous region 또는 독립적 해부·fossil 자료 제시(1점).',
+ teach:'학생에게 두 외형 그림과 별도의 DNA 자료를 주고, “어느 두 종이 닮아 보이나?”와 “어느 분기 가설을 더 지지하지?”에 각각 근거를 한 줄씩 쓰게 해요.'
+ },apSelection);
+
+addApLesson('common-ancestry','Common Ancestry',
+ 'Topic 7.7. 여러 생물이 공유하는 분자 장치와 shared derived traits가 어떤 범위의 common ancestry를 뒷받침하는지 설명해요.',
+ '가상 taxa에서 shared traits가 만드는 nested groups','Number of taxa',8,[
+ ['Basic cellular traits','모델의 여섯 taxa 모두 ribosomes와 DNA inheritance를 공유해요.',[['Taxa sharing traits',6]]],
+ ['Derived trait X','여섯 중 네 taxa가 derived trait X를 공유해요.',[['Taxa sharing traits',4]]],
+ ['Derived trait Y within X','X group 중 두 taxa만 trait Y를 공유해요. 더 작은 nested group이에요.',[['Taxa sharing traits',2]]]
+ ],[
+ ['1. Shared cellular machinery에서 출발하기','알려진 cellular life는 DNA에 hereditary information을 저장하고, RNA와 ribosome을 통한 protein synthesis를 사용해요. Genetic code도 매우 넓게 공유되며 일부 예외가 있어요.',
+ '서로 먼 생물이 같은 여러 기본 장치를 공유하는 것은 이 장치들이 매우 오래된 common ancestry에서 물려왔다는 설명을 지지해요. 현재의 단순해 보이는 종을 다른 현생 종의 조상으로 자동 지정하지 않아요.'],
+ ['2. Ancestral과 derived는 비교 범위에 따라 달라요','Shared ancestral trait은 넓은 비교 집단에 이미 있었던 특징, shared derived trait은 주어진 비교에서 한 내부 lineage에 새로 나타난 특징이에요.',
+ '예를 들어 새와 다른 여러 vertebrates의 backbone은 공통 조상 근거이지만 새 안의 더 가까운 관계만 구분하는 데 정보량이 작아요. 여러 종 중 한 subgroup이 공유하는 새 trait을 찾으면 더 좁은 관계를 판별할 수 있어요.'],
+ ['3. Nested groups가 만드는 예측','모형에서 여섯 taxa가 기본 traits를 공유하고, 네 taxa가 trait X, 그중 둘이 Y를 공유해요. X가 먼저, Y가 이후에 한 branching lineage에서 나타난 모델로 자료를 설명할 수 있어요.',
+ '같은 trait이 독립적으로 생기거나 일부 descendants가 trait을 잃을 수 있어요. 한 trait에만 의존하기보다 다른 traits에서도 같은 nested pattern이 나오는지 확인해요.'],
+ ['4. Common ancestor에 관해 무엇을 말할 수 있나요?','공통 조상은 descendant lineages가 갈라지기 전의 lineage를 나타내요. 공통 조상의 역할을 설명하려면 “A가 B로 변했다” 대신 “A와 B가 공통 조상에서 분기했다”고 쓰는 것이 정확한 경우가 많아요.',
+ '공유 molecular trait을 기준으로 공통 조상을 추론해도 조상의 모든 phenotype을 알 수는 없어요. 여러 descendants의 traits와 outgroup을 함께 보면 어떤 trait state가 더 일찍 있었는지 추론할 수 있어요.']
+ ],['모두 가진 trait을 쓰는 질문','모두가 ribosome을 갖는다는 사실로 여섯 taxa 중 가장 가까운 쌍을 고를 수 있나요?','넓은 common ancestry에는 근거지만 그 안의 쌍을 가르려면 subgroup이 공유하는 derived traits가 필요해요.'],[
+ ['Cellular life의 넓은 common ancestry 근거는?','여러 계통에서 공유되는 ribosomes와 genetic code','모든 개체가 같은 몸 크기','모든 cells가 chloroplast 보유','모든 gene sequence가 동일','기본 molecular machinery의 반복이 근거예요.'],
+ ['좁은 lineage를 구분하는 데 더 직접적인 특징은?','그 subgroup이 공유하는 derived trait','모든 taxa가 동일하게 가진 trait만','비교 대상에 없는 특징','같은 이름 철자','큰 group 내부의 공유 변화가 도움이 돼요.'],
+ ['Trait X 4개 중 trait Y 2개의 패턴은?','Nested group','모든 species가 독립 기원','Y가 X 바깥에만 존재','Ancestor가 현재 종이라는 확증','작은 group이 큰 group 안에 있어요.'],
+ ['공통 조상에 관한 적절한 표현은?','두 현생 lineages가 공유 조상에서 분기했다.','현재의 한 종이 자동으로 다른 현대 종의 조상이다.','현생 taxa는 모두 같은 ancestor와 같은 모습이다.','조상은 진화를 멈춘 개체다.','Ancestor와 modern tips를 구분해요.'],
+ ['Trait 하나의 뜻을 비교할 때 필요한 것은?','어떤 taxa를 비교하는지','종의 이름 길이','가설의 순서 무관','항상 동일한 trait label','Derived 여부는 비교 기준에 따라 달라져요.'],
+ ['X를 공유하는 taxa 수와 Y를 공유하는 taxa 수의 차이는?','2','4','6','8','4−2 = 2예요.'],
+ ['한 종에서만 trait이 사라졌을 때 가능한 설명은?','Trait loss','공통 조상이 없어짐','모든 molecular data가 불가능','아무 변화도 없음','Traits는 gain뿐 아니라 loss도 생길 수 있어요.'],
+ ['공통 조상의 정확한 phenotype을 알고 싶을 때 필요한 것은?','Descendants와 outgroup의 추가 trait 자료','공유 ribosome 유무만','현재 종의 몸무게 한 번','Classification 이름만','근거가 부분적이라는 점을 밝혀요.']
+ ],{
+ source:apBioChapter('Determining Evolutionary Relationships','20-2-determining-evolutionary-relationships'),
+ goal:'Shared ancestral traits와 derived traits가 지지하는 관계의 범위를 설명한다.',
+ prompt:'여섯 taxa 모두 ribosomes, 네 taxa는 X, X를 가진 taxa 중 둘은 Y를 공유해요. 세 수준이 지지하는 관계를 설명하고, ribosomes만으로 가까운 두 taxa를 고르기 어려운 이유와 추가 evidence 하나를 쓰세요.',
+ answer:'Ribosomes는 넓은 common ancestry 근거(1점). X가 네 taxa subgroup을 지지(1점). Y가 그 안의 두 taxa subgroup을 지지(1점). Ribosomes가 전부에 있어 subgroup 차이를 주지 않음(1점). 독립적 derived trait 또는 homologous sequence 비교(1점).',
+ teach:'모든 카드에 ribosome 표식을 붙인 다음 네 카드에 X, 그중 두 카드에 Y를 붙여요. 학생이 원을 겹쳐 그리면서 어느 표시가 더 좁은 관계에 쓰이는지 설명하게 해요.'
+ },apSelection);
+
+addApLesson('continuing-evolution','Continuing Evolution',
+ 'Topic 7.8. 여러 세대의 population data로 evolution이 현재도 일어나는지 확인하고 다른 원인을 비교해요.',
+ '두 환경의 가상 island plant에서 allele K 추적','K allele frequency (%)',85,[
+ ['Generation 0','Dry 40%, moist 40%. 같은 값에서 시작해요.',[['Dry',40],['Moist',40]]],
+ ['Generation 3','Dry 52%, moist 39%.',[['Dry',52],['Moist',39]]],
+ ['Generation 6','Dry 67%, moist 42%. Dry의 시작 대비 변화는 +27 percentage points.',[['Dry',67],['Moist',42]]]
+ ],[
+ ['1. Evolution은 조사 가능한 세대 변화예요','특정 locus에서 allele frequency가 여러 generations에 걸쳐 변하면 그 locus에서 population evolution이 일어났다고 말할 수 있어요. 현대 populations도 environment가 달라지고 genes를 전달하므로 계속 진화할 수 있어요.',
+ '한 개체의 일시적 physiological response와 세대 사이 genetic frequency change를 구분해요. 같은 population에서 비슷한 방법으로 여러 generation을 관측하는 것이 중요해요.'],
+ ['2. 변하는 환경에서 selection의 방향도 바뀔 수 있어요','가상 식물에서 K와 연결된 trait이 건조한 조건에서 더 많은 offspring과 관련될 수 있어요. 습한 조건에서는 이점이 작거나 비용이 더 클 수 있어요.',
+ '자료의 dry line은 40→67%, moist line은 40→42%예요. 이런 차이는 환경에 따른 selection 가설과 일치해요. Migration이나 각 line의 표본 크기도 비교해야 다른 설명을 줄일 수 있어요.'],
+ ['3. Replicates는 방향의 일관성을 시험해요','Dry population을 여러 개 관측했는데 각각 K가 비슷한 방향으로 늘고 moist에서는 여러 방향으로 작게 움직인다면 조건에 따른 차이를 더 강하게 검토할 수 있어요.',
+ '같은 population에서 개체를 여러 번 세는 것은 측정 정밀도를 높일 수 있지만, 독립 population을 여러 개 관측하는 것과 다른 종류의 근거예요. Selection을 주장하려면 K 또는 관련 trait과 reproductive success의 관계도 비교해요.'],
+ ['4. 환경이 다시 달라지면?','Dry에서 늘어난 allele이 이후 기후가 moist로 바뀌어도 계속 증가한다고 보장할 수 없어요. 상대 fitness가 바뀌면 정체하거나 감소할 수 있어요.',
+ 'Population에 variation이 거의 없거나 환경 변화가 빠르면 adaptation이 충분히 일어나기 전에 population size가 줄 수 있어요. Evolution은 개체의 필요를 예측해서 작동하는 과정이 아니에요.']
+ ],['퍼센트와 percentage points','40%에서 67%로 변한 수치를 percentage points로 쓰면?','27 percentage points예요. 시작 대비 상대 증가율은 27/40×100 = 67.5%예요.'],[
+ ['여러 generation 사이 evolution의 직접 지표는?','한 locus의 allele frequency 변화','한 개인의 수분량 변화','하루 동안 기온 변화만','같은 개체의 나이 증가','Population의 genetic composition을 봐요.'],
+ ['Dry line의 시작 대비 절대 변화는?','27 percentage points','67 percentage points','40 percentage points','25 percentage points','67−40 = 27이에요.'],
+ ['Generation 6의 dry와 moist 간격은?','25 percentage points','27 percentage points','42 percentage points','109 percentage points','67−42 = 25예요.'],
+ ['Selection 가설에 더 직접적인 추가 근거는?','Dry에서 K와 연결된 phenotype이 더 많은 offspring을 남긴다.','K 이름에 같은 철자가 있다.','두 환경의 실험 색이 다르다.','Population count를 기록하지 않는다.','Heritable trait과 reproduction을 연결해요.'],
+ ['독립 반복으로 더 적절한 것은?','각 환경의 독립 populations 여러 개','같은 개체를 여러 번 복사하여 세기','한 population의 최종 값 하나만 반복 보고','한 번의 그래프를 다른 색으로 저장','독립적인 집단 비교로 일관성을 확인해요.'],
+ ['Moist로 환경이 바뀌면 적절한 예측은?','K의 상대 fitness에 따라 변화 방향이 달라질 수 있다.','K가 무조건 빠르게 계속 증가한다.','Allele frequency는 절대 바뀔 수 없다.','모든 개체가 즉시 K를 얻는다.','Selection pressure는 환경에 따라 달라져요.'],
+ ['빈도의 상승만 보고 알기 어려운 것은?','Selection이 유일한 과정인지','상승 폭의 크기','관측한 generation 번호','두 관측값의 차이','Drift나 gene flow도 고려할 수 있어요.'],
+ ['빠른 환경 변화에서 adaptation이 항상 일어나지 않는 이유는?','충분한 heritable variation이나 시간이 없을 수 있다.','환경 변화는 reproduction에 영향이 없다.','모든 populations가 무한 크기다.','Genetic variation은 어느 집단에도 없다.','선택이 작용할 자료와 세대가 필요해요.']
+ ],{
+ source:apBioChapter('Population Evolution','19-1-population-evolution'),
+ goal:'현대 population 자료에서 allele frequency 변화를 정량화하고 selection 가설을 평가한다.',
+ prompt:'K가 dry 40→67%, moist 40→42%로 변했어요. 두 변화량을 percentage points로 쓰세요. Dry에서 selection이 작용했다는 설명과 이를 평가할 추가 자료를 두 가지 제안하세요.',
+ answer:'Dry +27 points(1점), moist +2 points(1점). Dry에서 K 관련 heritable phenotype이 더 많이 번식했을 가능성(1점). Genotype 또는 phenotype별 offspring 자료(1점). 독립 population 반복 또는 migration 기록 등 대안 평가 자료(1점).',
+ teach:'Dry와 moist의 추세를 학생이 먼저 그린 뒤, “두 선을 보니 변화가 있었다”와 “왜 바뀌었는지 알아냈다”에 각각 어떤 자료가 필요한지 구분하게 해요.'
+ },apSelection);
+
+addApLesson('phylogeny','Phylogeny',
+ 'Topic 7.9. Tips의 좌우 위치 대신 most recent common ancestor를 찾고, trait matrix를 branching hypothesis로 바꿔요.',
+ 'Outgroup으로 정한 trait state에서 세 가상 tree 비교','Minimum model changes',9,[
+ ['Tree 1 ((A,B),C)','이 가상 matrix를 설명하는 minimum changes가 3이에요.',[['Changes',3]]],
+ ['Tree 2 ((A,C),B)','같은 matrix에서 최소 5 changes가 필요해요.',[['Changes',5]]],
+ ['Tree 3 ((B,C),A)','같은 matrix에서 최소 6 changes가 필요해요.',[['Changes',6]]]
+ ],[
+ ['1. Root, nodes, tips','Root는 diagram에서 포함한 lineages의 공통 조상 방향을 보여줘요. Internal node는 그 지점에서 나온 branches의 common ancestor를 나타내고 tips는 연구자가 비교하는 taxa예요.',
+ '두 tips의 관계를 알고 싶으면 각 가지를 root 방향으로 추적해 가장 먼저 만나는 node를 보세요. 종이에서 가깝게 쓰인 이름이 아니라 공유하는 most recent common ancestor(MRCA)가 관계를 결정해요.'],
+ ['2. Node 회전과 clade','Node에서 가지를 돌려 좌우 tips를 바꿔도 연결 관계가 같으면 같은 topology예요. ((A,B),C)와 (C,(B,A))를 옆에 그려 같은 nodes를 찾아요.',
+ 'Clade는 공통 조상 하나와 그 조상의 모든 descendants를 포함해요. ((A,B),C)에서 A와 B는 clade를 이루지만, A와 C만 고르면 그 둘의 조상 아래 있는 B가 빠져요.'],
+ ['3. Trait matrix에서 tree 만들기','가상 outgroup은 X=0, Y=0, Z=0이에요. A=110, B=111, C=100으로 주어지면 X=1은 A/B/C all ingroup을, Y=1은 A/B만을, Z=1은 B branch를 지지해요.',
+ 'X를 공통 ingroup branch, Y를 A–B 내부 branch, Z를 B tip 쪽에 표시해요. Outgroup은 비교 그룹 밖의 가까운 계통으로, 어떤 trait state가 비교 기준에서 ancestral일지 추론하는 데 도움을 줘요.'],
+ ['4. Parsimony는 한 판단 기준이에요','같은 자료를 설명하는 두 trees가 있다면 maximum parsimony는 필요한 변화의 수가 적은 tree를 우선해요. 위 그래프는 별도 가상 matrix에서 3, 5, 6 changes를 비교해요.',
+ 'Trait의 convergence나 loss가 빈번하면 단순히 가장 적은 변화만 생각하는 모형의 결론이 실제 계통과 다를 수 있어요. 새로운 fossils, 추가 sequence regions, 다른 evolutionary models로 tree를 다시 검토할 수 있어요.'],
+ ['5. 길이와 polytomy 읽기','Cladogram에서 가지 길이 자체에 변화량이나 시간을 표시하지 않을 수 있어요. Scale bar나 시간축이 있을 때 표시한 단위에 맞춰 길이를 해석해요.',
+ '한 node에서 세 가지 이상이 갈라지는 polytomy는 branching 순서가 자료로 해결되지 않은 상태를 나타낼 수 있어요. 세 계통이 정확히 같은 순간에 분기했다고 자동으로 해석하지 않아요.']
+ ],['Tree를 돌려 보기','((A,B),C)를 (C,(B,A))로 다시 그리면 A와 B의 relationship은?','같아요. A와 B가 공유하는 node와 C가 합류하는 node의 연결이 같아요.'],[
+ ['두 tips의 가까운 관계를 판단하는 핵심은?','Most recent common ancestor','화면에 표시한 이름의 간격','글자 순서','항상 branch의 가로 길이','같이 공유하는 가장 최근 node를 확인해요.'],
+ ['같은 node에서 branches를 회전시키면?','Topology가 유지된다.','반드시 common ancestor가 바뀐다.','한 종이 멸종한다.','모든 길이가 진화 시간으로 바뀐다.','연결을 따라 읽어요.'],
+ ['((A,B),C)에서 clade인 것은?','A와 B','A와 C만','B와 C만','Tips는 어떤 조합도 clade가 아님','A–B ancestor의 모든 descendants에 해당해요.'],
+ ['Outgroup 사용의 목적은?','Trait state의 ancestral 기준을 추정한다.','Outgroup을 항상 모든 taxa의 직접 조상으로 지정','Morphology 자료를 자동 제거','모든 tree가 같은 관계가 되게 함','비교 그룹 바깥의 가까운 lineage예요.'],
+ ['Outgroup 000, A 110, B 111, C 100에서 A–B를 지지하는 것은?','Y=1','X=1만','Z=1','모든 traits가 없음','두 taxa만 Y=1을 공유해요.'],
+ ['3, 5, 6 changes 중 parsimony가 우선하는 tree는?','3 changes','5 changes','6 changes','세 경우가 항상 동일','필요한 변화가 가장 적어요.'],
+ ['길이에 척도가 없는 cladogram에서 판단할 수 없는 것은?','두 branch의 정확한 divergence 시간','A와 B의 node 공유 여부','Clade가 어느 descendants를 포함하는지','Tip label','Branch length 의미는 문서의 scale을 확인해요.'],
+ ['Polytomy가 의미할 수 있는 것은?','여러 branching 순서가 자료로 해결되지 않았다.','세 종이 정확히 같은 순간에 분기함을 증명했다.','모든 taxa가 관계없다.','Tree에 ancestor가 없다.','자료가 추가되면 branching이 더 잘 구분될 수 있어요.']
+ ],{
+ source:apBioChapter('Organizing Life on Earth','20-1-organizing-life-on-earth'),
+ goal:'Trait matrix에서 clades를 추론하고 node, outgroup과 parsimony를 해석한다.',
+ prompt:'Outgroup 000, A 110, B 111, C 100인 X/Y/Z matrix의 rooted tree를 그리세요. X, Y, Z를 어느 branch에 놓았는지 표시하고, tree를 돌려도 관계가 유지되는 이유를 쓰세요.',
+ answer:'Outgroup을 ingroup A/B/C 밖에 둔 rooted tree(1점). X를 세 taxa의 공통 ingroup branch에 둠(1점). Y를 A/B의 공통 branch에 둠(1점). Z를 B branch에 둠(1점). 회전은 nodes와 branches의 연결을 바꾸지 않음(1점).',
+ teach:'실이나 끈으로 가지를 그린 뒤 A와 B의 순서만 바꾸게 해요. 어느 node가 그대로인지 먼저 짚게 하고, A와 C만 둘러싸면 B가 빠지는 이유를 설명하게 해요.'
+ },apSelection);
+
+addApLesson('speciation','Speciation',
+ 'Topic 7.10. 이동을 막는 barrier와 gene flow를 막는 reproductive isolation을 구별해요.',
+ '가상 두 lineages의 번식 장벽 비교','Successful events (%)',100,[
+ ['Same breeding conditions','Encounter 85%, successful mating given encounter 79%, viable offspring given mating 85%.',[['Encounter',85],['Mating',79],['Viability',85]]],
+ ['Different breeding seasons','Encounter 15%, 조건부 mating 77%, 조건부 viability 83%.',[['Encounter',15],['Mating',77],['Viability',83]]],
+ ['Low hybrid viability','Encounter 82%, 조건부 mating 76%, hybrid viability 18%.',[['Encounter',82],['Mating',76],['Viability',18]]]
+ ],[
+ ['1. Species를 보는 기준','Biological species concept는 자연 상태에서 번식하고 gene flow를 유지할 수 있는 populations를 함께 보며 다른 집단과의 reproductive isolation을 살펴요. 모든 개체 쌍이 서로 번식해야 한다는 뜻은 아니에요.',
+ 'Asexual organisms와 fossils는 이 기준에 직접 적용하기 어려워요. Morphology나 molecular phylogeny 자료를 이용하는 다른 species concepts도 있고 어떤 개념을 쓰는지 밝혀야 해요.'],
+ ['2. Geographic barrier와 allopatric speciation','강, 산맥, 섬 사이 거리처럼 물리적 barrier가 생기면 gene flow가 줄 수 있어요. 나뉜 populations에서 mutation, genetic drift와 selection이 서로 다르게 작용해 divergence가 생길 수 있어요.',
+ '처음에 지리적으로 나뉘었다는 사실은 species가 나뉘었다는 결론과 달라요. 다시 접촉했을 때 mate 선택과 viable·fertile offspring을 확인하면 reproductive barriers의 형성 여부를 평가할 수 있어요.'],
+ ['3. Sympatric speciation과 polyploidy','같은 지역에서도 먹이·서식지 선택과 mate preference가 결합해 gene flow가 줄 수 있어요. 일부 plants에서는 chromosome sets가 늘어나는 polyploidy가 서로 다른 ploidy의 교배에서 정상적인 meiosis를 어렵게 해 빠른 reproductive isolation에 기여할 수 있어요.',
+ 'Populations이 같은 지리 공간에 있더라도 실제로 언제 어디서 만나고 어떤 대상을 mate로 고르는지가 중요해요. 공존만으로 gene flow를 가정하지 않아요.'],
+ ['4. Prezygotic과 postzygotic barriers','다른 breeding seasons, courtship behavior, habitat, mechanical 또는 gametic incompatibility는 fertilization 이전의 prezygotic barriers예요. Fertilization 뒤 hybrid viability, fertility나 다음 세대 성과가 낮아지는 것은 postzygotic barriers에 해당해요.',
+ '그래프의 mating과 viability는 앞 단계가 일어난 경우만 세는 조건부 값이에요. 예를 들어 낮은 encounter는 기간 분리와 일치하고, encounter/mating이 높은데 viability가 18%라면 fertilization 이후 위험을 지지해요.']
+ ],['분리가 어느 때 생기나요?','두 populations가 mate해서 살아 있는 hybrids를 만들지만 hybrids가 자손을 남기지 못해요. 어느 장벽인가요?','Hybrid sterility라는 postzygotic barrier예요. Fertilization이 일어나 hybrid가 생긴 뒤 fertility가 낮았어요.'],[
+ ['Biological species concept의 핵심은?','번식 집단 내부의 gene flow와 다른 집단과의 reproductive isolation','겉모양 하나의 차이','같은 섬에 사는지만','Genomes가 한 글자도 달라서는 안 됨','자연에서의 번식 관계를 봐요.'],
+ ['물리적 barrier 뒤 divergence가 생기는 유형은?','Allopatric speciation의 경로','Sympatric만','Artificial selection','Polyploidy만','지리적 분리부터 시작해요.'],
+ ['같은 지역에서 polyploidy로 reproductive isolation이 생길 수 있는 유형은?','Sympatric','Allopatric만','Mitosis','Genetic drift만','지리적 barrier가 없는 경우예요.'],
+ ['다른 breeding seasons는 어떤 장벽인가요?','Prezygotic temporal isolation','Postzygotic sterility','Hybrid breakdown','Gene flow 증가','Fertilization 전에 만날 기회를 줄여요.'],
+ ['Hybrid viability가 18%인 조건이 지지하는 것은?','Postzygotic barrier','시간이 달라 만나지 못하는 것만','두 lineages가 같은 viability라는 것','모든 encounters가 일어나지 않음','Hybrid가 생긴 뒤 생존에서 차이를 봐요.'],
+ ['Sterile hybrid가 성체까지 생존한다면?','Viable이지만 fertile하지 않다.','Fertilization은 전혀 없었다.','Prezygotic barrier만 존재한다.','Offspring을 많이 남겼다.','Viability와 fertility를 구분해요.'],
+ ['다른 breeding seasons가 되면 encounter는 얼마나 줄었나요?','70 percentage points','15 percentage points','85 percentage points','100 percentage points','85−15 = 70이에요.'],
+ ['섬에서 지역이 나뉜 사실만으로 불충분한 결론은?','Reproductive isolation이 확립됐다.','지리적 barrier가 있다.','두 지역을 구분했다.','이동에 제약이 생길 수 있다.','재접촉이나 번식에 대한 자료가 필요해요.']
+ ],{
+ source:apBioChapter('Formation of New Species','18-2-formation-of-new-species'),
+ goal:'Prezygotic과 postzygotic barriers를 자료로 판단하고 geographic separation과 구별한다.',
+ prompt:'조건 A는 encounter 15%, mating 77%, viability 83%예요. 조건 B는 82%, 76%, 18%예요. A와 B에서 어느 단계가 주된 장벽인지 수치로 설명하고, B에서 viable hybrid도 gene flow를 남기는지 확인할 자료를 쓰세요.',
+ answer:'A에서 낮은 encounter 15%(1점), fertilization 전 temporal 또는 habitat 장벽과 일치(1점). B에서 낮은 viability 18%(1점), postzygotic barrier와 일치(1점). 살아남은 hybrids의 fertility 또는 실제 offspring 확인(1점).',
+ teach:'만남 → 교배 → zygote → 생존 → 번식의 다섯 칸을 그려요. 학생에게 각 사례가 막히는 지점을 표시하게 하고, “살아 있다”와 “다음 세대에 기여했다”를 구분하도록 물어요.'
+ },apSelection);
+
+addApLesson('variations-populations','Variations in Populations',
+ 'Topic 7.11. Genetic diversity가 환경 변화에 대응할 가능성을 어떻게 바꾸며, 어떤 자료로 그 효과를 판단할지 공부해요.',
+ '가상의 식물 집단에서 다양성과 환경 변화 뒤 생존','Survival of plants (%)',100,[
+ ['Before environmental change','High diversity 89%, low diversity 88%.',[['High diversity',89],['Low diversity',88]]],
+ ['After dry season','High diversity 64%, low diversity 38%.',[['High diversity',64],['Low diversity',38]]],
+ ['After second dry season','High diversity 52%, low diversity 25%. 두 평균 간격은 27 percentage points.',[['High diversity',52],['Low diversity',25]]]
+ ],[
+ ['1. Genetic variation은 무엇을 가능하게 하나요?','Population에 여러 alleles와 genotype combinations가 있으면 새로운 환경에서 일부가 유지하거나 번식하기에 유리한 traits를 가질 가능성이 커져요.',
+ 'Genetic diversity는 항상 더 높은 평균 survival을 보장하지 않아요. 어떤 alleles가 있는지, 환경이 무엇인지, population size와 gene flow가 어떻게 달랐는지에 따라 결과가 달라질 수 있어요.'],
+ ['2. Diversity와 단순한 개체 수는 달라요','같은 수의 plants가 있어도 한 집단에는 여러 alleles가 있고 다른 집단에는 거의 같은 genotype만 있을 수 있어요. Allelic richness는 다른 allele의 수, heterozygosity는 locus에서 서로 다른 alleles를 가진 비율과 관련된 별도 지표예요.',
+ 'Bottleneck 뒤 population count가 다시 증가해도 사라진 alleles가 자동으로 돌아오지는 않아요. 따라서 생존 개체 수와 genetic diversity를 각자 기록해요.'],
+ ['3. Variation을 만들거나 유지하는 과정','Mutation은 새 alleles를 만들 수 있고, meiosis의 recombination은 기존 alleles를 새 조합으로 배열할 수 있어요. Gene flow는 다른 곳의 alleles를 population에 가져올 수 있어요.',
+ '환경이 기간이나 위치에 따라 달라지면 각 조건에서 서로 다른 variants가 유리할 수 있어요. 특정 환경에서 heterozygotes의 fitness가 두 homozygotes보다 높다면 두 alleles의 유지에 기여할 수도 있어요.'],
+ ['4. 다양성 가설을 시험할 자료','두 diversity 집단의 시작 survival은 89 대 88%로 비슷하지만 두 번의 dry seasons 뒤 52 대 25%예요. 가상 자료는 변화된 환경에서 높은 diversity 집단이 더 높은 survival을 보였다는 주장과 일치해요.',
+ '시작 population size, soil, 물, plant age가 다르면 diversity 외의 설명이 남아요. Replicated populations에서 같은 조건의 survival과 reproductive output을 함께 재고, 어떤 genotypes가 기여했는지 보면 해석을 좁힐 수 있어요.']
+ ],['반례 생각하기','두 집단의 diversity는 다르지만 둘 다 dry 조건에 맞는 allele이 없어요. 높은 diversity가 더 잘 버틴다고 확정할까요?','아니에요. Diversity의 크기뿐 아니라 해당 환경에서 중요한 variation이 있는지와 시작 조건을 봐요.'],[
+ ['같은 개체 수라도 genetic diversity가 다를 수 있는 이유는?','Allele 종류와 genotype 분포가 다를 수 있다.','개체 수만이 유일한 지표다.','모든 populations가 동일한 DNA를 갖는다.','Population size는 측정할 수 없다.','개체 수와 allele 변이를 분리해요.'],
+ ['새 allele의 근원은?','Mutation','Recombination이 항상 새 base를 만들기 때문','Mating 자체만','이미 있는 allele을 세기','Recombination은 기존 variants의 조합을 바꿀 수 있어요.'],
+ ['다른 population에서 allele이 유입되는 과정은?','Gene flow','Nondisjunction','Phosphorylation','Translation','이동과 reproduction이 연결돼요.'],
+ ['두 번째 dry season 후 survival gap은?','27 percentage points','52 percentage points','25 percentage points','77 percentage points','52−25 = 27이에요.'],
+ ['Bottleneck 뒤 population 수가 회복되면?','잃은 alleles가 여전히 적을 수 있다.','원래의 모든 allele가 자동 복원된다.','Genetic diversity가 항상 두 배가 된다.','Drift의 효과가 시간과 무관하게 사라진다.','개체 수와 allele richness가 같은 속도로 회복되진 않아요.'],
+ ['Diversity의 효과를 분리할 비교는?','시작 크기와 환경을 맞춘 replicated populations','High group만 물을 더 줌','Low group만 오래 추적','한 집단에서 가장 큰 개체 하나만 비교','다른 설명을 줄이려면 조건을 맞춰요.'],
+ ['Heterozygote가 두 homozygotes보다 유리하면 가능한 결과는?','두 alleles의 유지에 기여한다.','두 alleles가 즉시 모두 없어진다.','Mutation이 완전히 정지한다.','Heterozygote의 genotype은 전달될 수 없다.','상대 fitness가 allele 유지에 영향을 줄 수 있어요.'],
+ ['높은 diversity가 늘 survival을 높이지 않는 이유는?','현재 환경에서 유리한 variation이 있는지에 따라 다르다.','유전 변이는 phenotype과 언제나 무관하다.','Survival은 항상 100%다.','환경은 변하지 않기 때문이다.','구체적인 alleles와 조건을 함께 봐요.']
+ ],{
+ source:apBioChapter('Adaptive Evolution','19-3-adaptive-evolution'),
+ goal:'Genetic diversity와 환경 변화의 관계를 설명하고 대조 조건이 있는 자료를 해석한다.',
+ prompt:'첫 관측에서 두 집단의 survival은 89/88%, 두 번째 dry season 뒤는 52/25%예요. 마지막 차이를 구하고 자료와 일치하는 claim을 쓰세요. 가능한 biological mechanism과 다른 원인을 줄이는 비교를 제안하세요.',
+ answer:'27 percentage points(1점). Dry 조건 뒤 높은 diversity 집단이 더 많이 생존(1점). 다양한 heritable traits 중 일부가 dry 환경에 유리했을 가능성(1점). 동일한 시작 크기와 조건에서 비교(1점). 여러 독립 populations 또는 genotype별 생존·번식 자료로 검토(1점).',
+ teach:'같은 개수의 색 카드 두 묶음에서 한 묶음만 여러 색을 섞어요. “특정 색만 다음 라운드를 통과”하는 조건을 바꿔, 다양성이 어떤 의미에서 여지를 늘려 주는지 학생에게 설명하게 해요.'
+ },apSelection);
+
+addApLesson('origins-of-life','Origins of Life on Earth',
+ 'Topic 7.12. 생명의 기원에 관한 가설을 분리하고, 관측이 가능한 화학 단계와 역사적 결론을 구별해요.',
+ '가상 모델에서 각 가설과 관련된 관측 항목 비교','Observed properties (model count)',5,[
+ ['Organic molecules','가상 자료 1: nonliving chemistry로 organic building blocks가 생길 수 있다는 관측 하나.',[['Properties',1]]],
+ ['Compartments','가상 자료 2: boundary 형성과 내부 조건의 차이를 관측했어요.',[['Properties',2]]],
+ ['RNA-like system','가상 자료 3: information storage, complementary copying 가능성, catalysis를 별도로 관측했어요. 세 항목이 한 시스템에서 동시에 작동했다는 뜻은 아니에요.',[['Properties',3]]]
+ ],[
+ ['1. 어떤 질문을 풀고 있나요?','Origins of life는 nonliving chemistry에서 heredity와 evolution이 가능한 시스템이 어떻게 생겼는지 묻는 분야예요. 이미 번식하고 variation을 물려주는 populations에서 일어나는 natural selection과 관련되지만 질문의 출발점은 다릅니다.',
+ '화학적 building blocks, information storage와 copying, compartment, 에너지 이용이 각각 어떻게 가능해졌고 어떤 순서로 함께 작동했는지는 별도 질문이에요. 하나의 sequence가 유일한 역사라고 확정돼 있지는 않아요.'],
+ ['2. Organic compounds를 얻을 수 있었을까?','Early Earth와 관련된 일부 가상 환경 모형에서는 nonliving chemistry로 amino acids 같은 organic building blocks가 생성될 수 있다는 관측이 있어요. 우주에서 유래한 물질에서도 일부 organic molecules가 관측됩니다.',
+ 'Organic molecules가 만들어졌다는 증거는 그 물질이 어떤 조건에서 생길 수 있다는 가능성을 보여줘요. 그 자료만으로 초기 지구의 정확한 환경이나 첫 cell의 기원을 확인할 수 없어요.'],
+ ['3. Compartments가 뜻하는 것','Amphipathic molecules는 물과의 상호작용 때문에 경계를 형성할 수 있어요. 경계가 있으면 일부 물질을 가까이 두거나 바깥과 다른 chemistry를 유지하는 데 도움이 될 수 있어요.',
+ '경계를 가진 구조가 있다고 self-replication이나 heredity가 자동으로 성립하는 것은 아니에요. Compartment를 설명하는 가설과 genetic information을 설명하는 가설이 어떻게 연결될 수 있는지 따로 검토해요.'],
+ ['4. RNA world hypothesis','RNA는 nucleotide order로 정보를 담을 수 있고, 일부 RNA는 ribozymes로 작용하여 chemical reactions를 촉진해요. 이런 두 성질 때문에 RNA-like molecules가 초기 information과 catalysis에 관여했을 수 있다는 가설이 있어요.',
+ '이 가설은 RNA가 처음부터 현대 cell과 같은 방식으로 복제됐다는 확정된 역사나, 모든 초기 반응이 RNA 하나로 이루어졌다는 주장이 아니에요. 안정적으로 여러 세대의 copying과 inheritance가 가능한지와 어떤 조건에서 가능한지는 별도 증거가 필요해요.'],
+ ['5. 초기 생명의 기록과 한계','오래된 암석의 structures, minerals와 isotopic patterns는 과거 생명과 환경을 추론할 자료가 될 수 있어요. 암석이 변형되거나 비생물 과정이 비슷한 형태를 남길 수 있어 가능한 설명을 비교해요.',
+ '가상 그래프의 1·2·3은 각 모형에서 설명한 관측 항목 수예요. 3이 1보다 역사적으로 더 확실하다는 점수는 아니에요. 관측이 어떤 예측에 해당하고 대안도 같은 결과를 만들 수 있는지 읽어요.']
+ ],['가능성과 역사','가상 조건에서 organic molecule을 얻었다는 결과가 초기 지구에서 생명의 기원을 재현했다는 뜻인가요?','그 조건에서 building block의 abiotic formation 가능성을 지지해요. Heredity, compartment와 실제 초기 역사에 대해서는 다른 근거가 필요해요.'],[
+ ['Origins of life가 묻는 질문은?','Nonliving chemistry에서 heredity를 갖는 시스템이 어떻게 나왔는가','한 개체가 먹이를 고르는 기준만','Mitosis에서 chromosome 수만','Species 이름 결정 규칙만','이미 존재하는 집단의 evolution과 출발점이 달라요.'],
+ ['Abiotic organic molecule formation의 증거는?','일부 building blocks가 비생물 과정으로 생길 수 있다.','현대 cell이 그대로 만들어졌다.','첫 species를 확인했다.','Heredity가 증명됐다.','가설의 일부 단계가 가능함을 보여줘요.'],
+ ['Compartment가 제공할 수 있는 것은?','일부 물질을 모으거나 내부 조건 차이를 유지하는 경계','Self-replication의 자동 보장','모든 유전 정보','현대 genome 전체','경계와 정보 시스템을 분리해요.'],
+ ['RNA world hypothesis를 지지하는 RNA 특징은?','정보를 저장하고 일부 RNA가 catalysis를 수행한다.','RNA는 nucleotide order가 없다.','RNA가 언제나 현대 cell 전체를 만든다.','RNA에는 backbone이 없다.','두 기능을 할 수 있다는 것이 가설의 근거예요.'],
+ ['RNA-like 모형에서 비교한 property의 개수는?','3','1','2','5','Storage, copying 가능성, catalysis를 별도로 세어요.'],
+ ['RNA 모형에서 세 property가 관측되면 직접 증명되는 것은?','각 관측의 조건에서 해당 성질이 보였다.','모든 성질이 한 초기 생물에서 동시에 작용했다.','RNA world의 모든 역사 순서가 맞다.','다른 가설은 불가능하다.','같은 system에서 통합됐는지는 별도 문제예요.'],
+ ['Early Earth rock evidence의 한계는?','비생물 과정도 비슷한 pattern을 만들 수 있다.','암석이 절대 변형되지 않는다.','모든 초기 organisms가 보존된다.','모든 isotope pattern이 DNA를 보여준다.','대안과 독립 증거를 살펴요.'],
+ ['항목 수 3을 읽는 타당한 방법은?','가상 모형에서 기록한 성질의 수다.','가설이 세 배 더 확실하다는 뜻이다.','정확한 historical dates를 나타낸다.','현재 생물 종의 수다.','항목의 quality와 historical sequence는 따로 검토해요.']
+ ],{
+ source:apBioChapter('The Process of Science','1-1-the-science-of-biology'),
+ goal:'Origins-of-life hypotheses를 각각의 가능한 evidence와 한계에 연결한다.',
+ prompt:'Organic building blocks, boundary, catalytic RNA가 각각 관측됐어요. 각 결과가 지지하는 가능성을 쓰고, 이 자료만으로 현대 cell의 origin을 확정하기 어려운 이유 하나와 추가로 필요한 evidence 하나를 쓰세요.',
+ answer:'Abiotic chemistry로 building blocks가 생길 수 있음(1점). Compartments가 형성될 수 있음(1점). 일부 RNA가 catalysis를 할 수 있음(1점). 관측을 하나의 self-sustaining system이나 실제 초기 역사로 바로 연결하기 어려움(1점). 여러 세대의 복제·heredity 또는 독립적인 초기 지구 증거 같은 추가 자료(1점).',
+ teach:'Building blocks, boundary, heredity를 세 카드로 쓰고 각각을 뒷받침하는 관측을 짝지어 보게 해요. 학생에게 “세 카드를 각각 봤다는 것”과 “같은 곳에서 함께 작동했다는 것”을 구분해 말하게 해요.'
+ },apSelection);
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (lesson.theme !== 'origins-of-life') return;
+  const panel = document.createElement('section');
+  panel.className = 'study-guided';
+  const heading = document.createElement('h3');
+  heading.textContent = 'Unit 7 종합 FRQ · 9 points';
+  const question = document.createElement('p');
+  question.textContent = '가상 island plants의 X/Y/Z trait matrix는 outgroup 000, A 110, B 111, C 100이에요. A와 B는 가뭄 habitat에서 같은 leaf trait을 공유해요. 또 A population에서 allele K의 frequency를 dry habitat에서 generation 0/3/6에 40/52/67%, moist habitat에서 40/39/42%로 관측했어요. (a) Rooted tree를 그려 A/B의 clade와 이를 지지하는 trait를 표시하세요. (b) K frequency를 두 habitat의 line graph로 그리세요. (c) Dry의 0→6 변화를 percentage points로 쓰고, 이 변화와 일치하는 selection 가설의 직접 근거 하나를 제안하세요. (d) 비슷한 leaf trait 하나만으로 close ancestry를 판단하기 어려운 이유와 추가 자료 하나를 제시하세요.';
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = '종합 FRQ 답안과 채점 기준 보기';
+  const answer = document.createElement('p');
+  answer.textContent = '(a) Outgroup이 A/B/C 바깥에 있는 rooted tree(1점). A와 B를 sister lineages로 표시하고 shared derived Y를 공통 branch에 표시(1점). (b) x축 Generation, y축 K allele frequency (%)와 일관된 눈금(1점). Dry 40/52/67(1점), moist 40/39/42와 범례(1점). (c) +27 percentage points(1점). Dry에서 K와 연결된 heritable phenotype이 더 많은 offspring을 남긴다는 직접 자료(1점). (d) 환경이 비슷하면 leaf trait이 독립적으로 나타날 수 있음(1점). 여러 독립 homologous DNA regions나 추가 derived traits 비교(1점).';
+  details.append(summary, answer);
+  panel.append(heading, question, details);
+  document.getElementById('worksheet').append(panel);
+});
