@@ -1429,3 +1429,157 @@ addApLesson('translation','Translation',
  answer:'Met–Pro(1점). Release factor가 stop을 인식해 polypeptide 방출(1점). 65 units 감소(1점). mRNA가 비슷하므로 관측된 full-length 차이를 mRNA 양만으로 설명하기 어려움(1점). Length별 protein 신호를 재서 짧은 product의 존재를 비교(1점).',
  teach:'학생에게 mRNA 띠, tRNA 카드, release factor 카드를 줘요. Start부터 세 글자씩 이동하게 하고 stop에는 amino acid 카드가 아니라 release factor 카드를 놓도록 해요.'
  },apExpression);
+
+addApLesson('gene-expression-regulation','Regulation of Gene Expression',
+ 'Topic 6.5. Gene이 켜지고 꺼지는 과정을 DNA 접근성, transcription, mRNA 수명과 protein 양이라는 서로 다른 단계로 설명해요.',
+ '가상 세포에서 regulation 단계에 따른 읽기값','Relative signal (model units)',100,[
+ ['Baseline','Nascent RNA 24, mature mRNA 28, protein 31.',[['Nascent RNA',24],['Mature mRNA',28],['Protein',31]]],
+ ['More transcription','Nascent RNA 78, mature mRNA 72, protein 68.',[['Nascent RNA',78],['Mature mRNA',72],['Protein',68]]],
+ ['Reduced translation','Nascent RNA 77, mature mRNA 71, protein 23. 초기 RNA와 mature RNA는 비슷해요.',[['Nascent RNA',77],['Mature mRNA',71],['Protein',23]]]
+ ],[
+ ['1. Gene이 있다는 것과 쓰인다는 것은 달라요','Cell이 특정 gene의 DNA를 갖고 있어도 언제나 같은 양의 RNA나 protein을 만들지는 않아요. Regulation은 어떤 genes를, 어느 시점에, 얼마나 발현할지 바꿔 줘요.',
+ '전등이 켜져 있느냐만 묻는 대신 nascent RNA, mature mRNA, protein을 각각 보세요. 한 단계의 양은 그 분자가 만들어지는 속도와 사라지는 속도 모두의 영향을 받아요.'],
+ ['2. Operon으로 조건에 따라 조절되는 transcription 읽기','Operon은 함께 조절되어 한 RNA에 전사될 수 있는 여러 genes와 관련 조절 영역의 모형이에요. Promoter는 RNA polymerase가 transcription을 시작하는 데 관여하고, operator는 조절 protein이 결합할 수 있는 DNA 영역이에요.',
+ '교과서 lac operon에서 lactose가 없으면 repressor가 operator에 결합해 발현을 낮출 수 있어요. Lactose에서 유래한 allolactose가 repressor에 결합하면 억제가 완화될 수 있어요. Glucose가 낮을 때의 activator 조절까지 고려하면, lactose가 있고 glucose가 낮을 때 강한 발현을 예상해요.'],
+ ['3. Eukaryotic regulation과 DNA 접근성','Transcription factors가 promoter나 enhancer 같은 조절 DNA와 상호작용해 transcription 시작 가능성을 바꿔요. Enhancer가 선형 sequence에서 멀리 떨어져 있어도 DNA가 접히면 promoter 근처의 조절 장치와 상호작용할 수 있어요.',
+ 'Chromatin 상태에 따라 조절 DNA가 접근하기 쉬워지거나 어려워져요. 일부 promoter 주변의 DNA methylation은 낮은 transcription과 관련될 수 있고, histone acetylation은 흔히 더 열린 chromatin과 관련돼요. 위치와 cell type에 따라 해석이 달라질 수 있어요.'],
+ ['4. RNA와 protein 수준의 조절','Splicing, mRNA stability와 translation efficiency가 같은 nascent RNA에서 다른 protein output을 만들 수 있어요. 일부 small RNAs는 특정 mRNA와 상호작용해 그 mRNA의 stability나 translation을 낮출 수 있어요.',
+ 'Protein 양에도 합성과 degradation이 함께 반영돼요. mRNA가 같고 protein이 낮다면 translation이 느려졌을 수도, protein turnover가 빨라졌을 수도 있어요. 단일 시점의 protein 양을 곧바로 번역 속도로 읽지 않아요.'],
+ ['5. 세 단계의 자료를 연결해요','가상 모형에서 more transcription의 RNA 두 지표는 78과 72, reduced translation의 지표는 77과 71로 비슷하지만 protein은 68에서 23으로 줄어요.',
+ '이 패턴은 RNA가 만들어진 뒤의 설명을 살펴보게 해요. 같은 시간 범위에서 새 protein 생성과 기존 protein의 감소를 각각 읽으면 translation 감소와 protein turnover 증가를 구분할 수 있어요.']
+ ],['변화가 보이는 단계','Mature mRNA는 비슷한데 protein 양만 낮다면 가능한 설명 두 가지는?','한 mRNA당 translation이 줄었거나 protein이 더 빨리 분해됐을 수 있어요.'],[
+ ['Operator의 기능을 가장 잘 설명하는 것은?','Regulatory protein이 결합할 수 있는 DNA 영역','Protein 합성이 일어나는 ribosome site','모든 amino acids를 갖는 tRNA','mRNA의 poly(A) tail','Promoter와 구분해요.'],
+ ['교과서 lac 모형에서 lactose가 없을 때 repressor는?','Operator에 결합해 transcription을 낮출 수 있다.','Operator를 새로 합성한다.','Transcription을 항상 최대화한다.','Translation의 stop codon을 바꾼다.','Inducer가 없을 때 억제 조건이 유지돼요.'],
+ ['Enhancer가 멀리 있어도 작용하는 설명은?','DNA 구조가 조절 요소를 공간적으로 가깝게 할 수 있다.','Enhancer가 항상 RNA로 이동한다.','모든 genes가 한 promoter를 공유한다.','DNA가 사라져 거리 개념이 없다.','선형 거리와 세포 안의 실제 거리는 달라요.'],
+ ['Chromatin이 더 접근 가능해지면 직접 달라질 수 있는 것은?','Transcription factors의 접근','Chromosome set 수','모든 mRNA의 base order','모든 proteins의 amino acid order','DNA sequence 변경 없이도 조절할 수 있어요.'],
+ ['More transcription과 reduced translation의 protein 차이는?','45 units','68 units','23 units','91 units','68−23 = 45예요.'],
+ ['RNA 두 값이 비슷하고 protein이 크게 다르면 먼저 조사할 단계는?','Translation 또는 protein turnover','반드시 DNA replication','Chromosome segregation만','모든 ligands의 시작 농도','달라지는 출력과 앞 지표를 함께 읽어요.'],
+ ['Small RNA의 가능한 효과는?','표적 mRNA의 translation 또는 stability 감소','모든 DNA base를 단백질로 바꿈','Nucleus를 chromosome으로 바꿈','ATP synthase를 직접 복제','RNA 수준에서 조절할 수 있어요.'],
+ ['Mature mRNA 양에 영향을 줄 수 있는 요인은?','RNA synthesis와 RNA degradation','Transcription만 언제나 영향','Translation만 언제나 영향','Chromosome count만 영향','농도와 flux를 구분해요.']
+ ],{
+ source:apBioChapter('Eukaryotic Transcriptional Gene Regulation','16-3-eukaryotic-transcriptional-gene-regulation'),
+ goal:'Transcription, mRNA processing과 stability, translation 및 protein turnover의 효과를 구분한다.',
+ prompt:'조건 A의 nascent RNA/mature RNA/protein은 78/72/68, B는 77/71/23이에요. Calculate protein 차이. Explain RNA 증거가 어떤 단계를 우선 조사하게 하는지 쓰고, 두 가설과 이를 구분할 자료를 제안하세요.',
+ answer:'45 units(1점). RNA 지표가 비슷해 큰 protein 차이는 RNA 이후 단계와 일치(1점). Translation 감소 가설(1점). Protein degradation 증가 가설(1점). 시간에 따른 새 protein 생성과 기존 protein 소실을 분리해 비교(1점).',
+ teach:'수도꼭지와 배수구가 있는 수조를 그려요. 수위가 낮아졌을 때 공급이 줄었는지 배수가 늘었는지, 한 장의 사진으로는 왜 알기 어려운지 학생에게 설명하게 하세요.'
+ },apExpression);
+
+addApLesson('gene-expression-specialization','Gene Expression and Cell Specialization',
+ 'Topic 6.6. 같은 genome을 가진 cells가 서로 다른 proteins를 만들어 다른 구조와 기능을 갖는 이유를 설명해요.',
+ '같은 개체의 가상 cell types에서 expression 비교','Relative RNA abundance',100,[
+ ['Precursor','Contractile 12, secretory 13, core 60.',[['Contractile',12],['Secretory',13],['Core',60]]],
+ ['Muscle-like','Contractile 85, secretory 8, core 59.',[['Contractile',85],['Secretory',8],['Core',59]]],
+ ['Secretory-like','Contractile 9, secretory 81, core 61.',[['Contractile',9],['Secretory',81],['Core',61]]]
+ ],[
+ ['1. 공통 genome, 다른 expression','같은 개체의 많은 differentiated somatic cells는 대체로 같은 genome을 공유해요. 근육에 필요한 contractile proteins와 물질을 분비하는 세포의 secretory machinery가 서로 다른 양으로 만들어질 수 있어요.',
+ 'Core cellular functions에 필요한 genes는 여러 cell types에서 발현될 수 있어요. 차이를 설명하려면 “이 cell에 없는 gene”보다 “어느 cell에서 어느 gene이 더 발현되는가”를 먼저 자료로 확인해요.'],
+ ['2. Signal에서 cell identity까지','Development 중 neighboring cells에서 오는 signals가 target cell의 receptors와 pathways를 통해 transcription factors를 바꿀 수 있어요. 특정 조절 조합이 켜지면 여러 genes의 expression이 함께 바뀌고, 그중 일부는 다시 다른 genes를 조절해요.',
+ '이런 연결은 세포의 위치와 환경을 cell fate에 연결할 수 있어요. 같은 초기 signal을 받아도 수용체나 조절 성분의 차이, 발달 시점 차이로 서로 다른 결과가 나타날 수 있어요.'],
+ ['3. 상태의 유지와 epigenetics','Differentiation 이후에도 expression pattern이 유지되는 데에는 여러 조절 경로와 chromatin 상태가 기여할 수 있어요. DNA base order가 같아도 특정 DNA 영역의 접근성이 다를 수 있어요.',
+ '같은 결과가 보인다고 모든 차이가 영구적이라는 뜻은 아니에요. 상태가 계속되는지 보려면 시간에 따라 cell identity, proteins, function을 비교해요. Epigenetic mark와 DNA sequence change를 다른 층으로 표시해 보세요.'],
+ ['4. 자료를 조직의 기능과 연결하기','Muscle-like cell의 contractile RNA가 85이고 secretory-like에서는 9예요. Secretory RNA는 반대로 8과 81이에요. Core RNA는 둘 다 60 부근이어서 모든 gene의 양이 같은 방향으로 움직이지 않아요.',
+ 'RNA 양은 protein 양이나 활동의 근거 중 하나예요. 수축 기능의 차이를 확인하려면 contractile protein의 양·위치와 실제 수축 지표도 확인해요. 평균 RNA만 높으면 같은 cell type 안의 모든 세포가 똑같이 높다고 볼 수도 없어요.'],
+ ['5. 원인과 표지를 구분하기','Marker는 어느 cell state와 함께 관측되는 특징일 수 있어요. 높아진 marker RNA가 그 상태를 만들었는지, 그 상태가 된 결과인지 한 시점의 자료로 결정할 수 없어요.',
+ '가설을 평가할 때 어느 변화가 먼저 나타날지 예상하고, 여러 시점의 자료와 독립적인 기능 지표를 함께 읽어요. 어떤 marker를 썼는지와 어떤 기능을 실제로 측정했는지 답에 포함해요.']
+ ],['기능을 입증할 자료','근육과 비슷한 cell에서 contractile RNA가 많으면 실제로 수축하는지 어떻게 구별할까요?','Protein의 위치와 양, 그리고 관측된 수축을 별도로 비교해요.'],[
+ ['같은 개체의 일반적 differentiated somatic cells가 다르게 기능하는 이유는?','서로 다른 genes를 다른 수준으로 발현한다.','모든 cells의 genome이 각각 전혀 다르다.','대부분이 DNA가 없다.','모든 cells가 같은 protein만 만든다.','공통 genome에서 gene use가 달라질 수 있어요.'],
+ ['Cell-cell signal이 development expression을 바꾸는 경로는?','Receptor → intracellular relay → transcription factors','Ribosome → DNA 모두 제거','Cell wall → chromosome sets 무조건 두 배','Protein → 모든 RNA 제거','Unit 4의 signal pathway와 연결해요.'],
+ ['Muscle-like와 secretory-like의 contractile RNA 차이는?','76 units','85 units','94 units','9 units','85−9 = 76이에요.'],
+ ['두 differentiated cell types에서 비슷한 지표는?','Core RNA','Contractile RNA','Secretory RNA','세 지표 모두 크게 다름','Core RNA는 59와 61이에요.'],
+ ['같은 DNA sequence인데 접근성이 다른 이유가 될 수 있는 것은?','Chromatin 상태 차이','반드시 DNA sequence 차이','모든 nucleotides가 RNA로 변함','Sister chromatids가 항상 분리됨','Chromatin 상태와 염기 배열은 다른 층이에요.'],
+ ['RNA 양이 높다는 결과만으로 증명할 수 없는 것은?','해당 cell의 실제 수축 기능','측정된 RNA 지표가 높았다는 것','두 평균이 다르다는 것','비교한 cell type 이름','Protein과 기능 지표를 따로 비교해요.'],
+ ['Cell marker가 기능의 원인이라고 바로 말하기 어려운 이유는?','Marker가 상태 변화의 결과일 수도 있다.','모든 marker는 무조건 무관하다.','Cell type은 측정할 수 없다.','RNA와 protein은 항상 수치가 같다.','상관과 인과를 구분해요.'],
+ ['상태가 안정적으로 유지되는지 평가할 자료는?','여러 시점의 expression과 기능 비교','맨 처음 한 시점만 관찰','가장 높은 RNA 수치 하나만 보고','Cell type마다 다른 단위를 혼용','시간 자료가 유지와 일시 변화를 나눠줘요.']
+ ],{
+ source:apBioChapter('Eukaryotic Epigenetic Gene Regulation','16-2-eukaryotic-epigenetic-gene-regulation'),
+ goal:'Differential gene expression을 cell specialization과 연결하고 자료의 한계를 판단한다.',
+ prompt:'Muscle-like와 secretory-like cell에서 contractile RNA는 85와 9예요. 차이를 구하세요. 같은 genome을 갖는데 기능이 달라질 수 있는 이유를 설명하세요. RNA가 많은 cell의 실제 수축을 확인할 자료를 두 가지 제시하세요.',
+ answer:'76 units(1점). Cell type별 transcription factors 또는 chromatin 상태가 다름(1점). 같은 genes 중 일부가 다른 수준으로 발현되어 protein 구성과 기능이 달라짐(1점). Contractile protein 양 또는 위치 조사(1점). 실제 수축에 대한 측정(1점).',
+ teach:'같은 전체 악보를 두 사람에게 주고 각각 다른 부분에 표시하게 해요. 어느 음표가 종이에서 없어진 것과 어느 음표가 연주되지 않은 것의 차이를 gene과 expression에 대응시켜 설명하게 해요.'
+ },apExpression);
+
+addApLesson('mutations','Mutations',
+ 'Topic 6.7. DNA change가 reading frame, protein과 phenotype에 미치는 영향을 차례로 추론해요.',
+ '가상 enzyme variants에서 양과 기능 비교','Relative signal (model units)',100,[
+ ['Reference','Protein amount 80, total activity 80.',[['Protein amount',80],['Total activity',80]]],
+ ['Variant A','Amount 76, total activity 19. Protein 양은 기준과 비슷해요.',[['Protein amount',76],['Total activity',19]]],
+ ['Variant B','Amount 21, total activity 20. 이 모형에서 남은 protein의 단위당 activity는 기준에 가까워요.',[['Protein amount',21],['Total activity',20]]]
+ ],[
+ ['1. Mutation은 DNA sequence의 변화','Substitution은 한 base가 다른 것으로 바뀌는 경우예요. Insertion과 deletion은 nucleotides가 추가되거나 빠지는 경우예요. 복제 중 오류, 자연적인 DNA 손상 또는 특정 환경 요인으로 변화가 생길 수 있어요.',
+ 'DNA damage와 stable mutation은 구분해요. 손상이 수리될 수 있고, 수리되지 않은 변화가 복제되면 뒤 세대의 세포에 이어질 수 있어요. Mutation이 항상 강한 phenotype을 만드는 것도 아니에요.'],
+ ['2. Coding sequence에서 읽기','Synonymous substitution은 codon이 달라져도 같은 amino acid를 지정해요. Missense는 amino acid가 달라지고, nonsense는 보통 amino acid를 지정하던 codon이 stop으로 바뀌어 translation이 일찍 끝날 수 있어요.',
+ '예를 들어 교과서용 짧은 mRNA 비교에서 GAA → GAG는 둘 다 Glu, GAA → GUA는 Glu에서 Val, GAA → UAA는 Glu에서 stop이에요. Amino acid가 같다는 근거와 실제 expression이 영향받지 않는다는 결론은 구분해요.'],
+ ['3. Frameshift와 위치 효과','Coding region에서 한두 bases가 추가되거나 빠지면 바로 뒤 codons를 묶는 reading frame이 바뀔 수 있어요. 세 bases가 빠지면 downstream frame은 유지될 수 있지만 해당 위치의 amino acid가 하나 사라지거나 주변 codons가 달라질 수 있어요.',
+ '같은 substitution도 active site에 필요한 residue를 바꿀 때와 protein 표면의 덜 중요한 위치를 바꿀 때 효과가 다를 수 있어요. Promoter나 splice site에 생긴 변화는 protein sequence를 직접 바꾸지 않고 RNA 양이나 종류를 바꿀 수도 있어요.'],
+ ['4. Protein 양과 protein 한 단위의 기능','Variant A의 total activity는 19이고 protein amount는 76이에요. Ratio는 19/76 = 0.25로, 기준 80/80 = 1보다 낮아요. 단순히 protein이 적어서 전체 activity가 낮아진 모형과 구별돼요.',
+ 'Variant B는 20/21 ≈ 0.95예요. Total activity는 A와 비슷하지만 protein amount가 작아요. 이 자료만으로 어떤 base가 바뀌었는지 알 수 없고, 단위당 activity의 계산은 두 읽기값을 비례 척도로 비교할 수 있다는 모델 가정을 사용해요.'],
+ ['5. Somatic과 germline, environment와 fitness','Somatic mutation은 그 세포에서 나온 cell lineage에 전달될 수 있어요. Germline mutation은 gamete에 포함되면 offspring에 전달될 수 있어요. 한 조직에서 발견됐다는 것만으로 germline inheritance를 추론하진 않아요.',
+ 'Mutation의 fitness 효과는 환경과 genetic background에 따라 달라질 수 있어요. 대부분의 sequence 변화를 한마디로 좋다거나 나쁘다고 판단하기보다 어떤 조건에서 어떤 phenotype과 reproductive outcome이 달라졌는지 물어요.']
+ ],['양과 activity 분리','Variant A와 B의 total activity가 비슷해도 원인 가설이 다른 이유는?','A는 protein 양이 남아 있지만 단위당 activity가 낮고, B는 단위당 값은 기준과 비슷한데 protein 양이 적어요.'],[
+ ['GAA → GAG가 둘 다 Glu라면 어떤 변화인가요?','Synonymous substitution','Nonsense substitution','Frameshift','Chromosome duplication','Amino acid는 같지만 codon이 달라요.'],
+ ['GAA → GUA가 Glu를 Val로 바꾸면?','Missense substitution','Synonymous substitution','Frameshift','Nondisjunction','하나의 amino acid identity가 달라져요.'],
+ ['Amino acid codon이 UAA로 바뀌면?','Nonsense substitution','항상 synonymous','Chromosome inversion만','모든 protein 양이 반드시 증가','조기 termination이 일어날 수 있어요.'],
+ ['Coding region에서 한 base deletion의 대표 결과는?','Frameshift 가능','Reading frame은 반드시 유지','Protein이 항상 정상이 된다.','모든 DNA가 사라진다.','세 단위 묶음이 바뀔 수 있어요.'],
+ ['Variant A의 단위당 activity는?','0.25','4','0.95','1','19/76이에요.'],
+ ['Variant B의 결과가 더 직접적으로 지지하는 것은?','낮은 protein 양이 낮은 total activity에 기여한다.','단위당 기능이 기준의 1/4이다.','Protein 양은 기준과 동일하다.','모든 variant가 같은 원인을 가진다.','20/21은 80/80에 가까워요.'],
+ ['Promoter 변화가 직접 바꿀 수 있는 것은?','Transcription level','모든 proteins의 amino acid 순서','모든 chromosomes의 수','모든 gametes의 ploidy','조절 부위는 coding region과 다른 방식으로 영향을 줘요.'],
+ ['Offspring으로 전달될 수 있는 mutation의 위치는?','Gamete에 포함되는 germline','어떤 피부 cell에만 있는 mutation','일시적인 RNA 오류만','Ribosome의 위치 변화','DNA variant가 gamete를 통해 전달돼야 해요.']
+ ],{
+ source:apBioChapter('DNA Repair','14-6-dna-repair'),
+ goal:'Sequence change를 분류하고 protein 양, 단위당 기능 및 phenotype의 근거를 구분한다.',
+ prompt:'Reference와 A의 protein/activity가 80/80과 76/19예요. 두 조건의 단위당 activity를 계산하세요. Explain A의 낮은 total activity가 protein 양만으로 설명되기 어려운 이유. Predict coding region의 single-base deletion과 nonsense substitution이 각각 어떻게 영향을 줄 수 있는지 쓰세요.',
+ answer:'Reference 1(1점), A 0.25(1점). Protein 양은 비슷하지만 단위당 activity가 크게 낮음(1점). Single-base deletion은 downstream reading frame을 바꿀 수 있음(1점). Nonsense는 premature stop을 만들어 polypeptide를 짧게 할 수 있음(1점).',
+ teach:'“THE CAT ATE”처럼 세 글자씩 나눈 문장에서 한 글자만 지워 보게 해요. 다음에는 단어 하나의 글자만 바꾸고, 뒤쪽 단어 묶음 전체가 달라지는 경우를 학생에게 설명하게 해요.'
+ },apExpression);
+
+addApLesson('biotechnology-data','Biotechnology',
+ 'Topic 6.8. PCR, gel electrophoresis, transformation, sequencing이 각각 어떤 질문에 답하는지 가상 결과로 연습해요.',
+ '가상 gel에서 fragment size 읽기','Fragment size (bp)',550,[
+ ['Size ladder','Reference bands: 500, 300, 150 bp.',[['Upper',500],['Middle',300],['Lower',150]]],
+ ['Sample A','450, 300, 150 bp. A는 300 bp 위치에 band가 보여요.',[['Upper',450],['Middle',300],['Lower',150]]],
+ ['Sample B','450, 250, 150 bp. 250 bp fragment가 A의 300 bp fragment보다 더 멀리 이동해요.',[['Upper',450],['Middle',250],['Lower',150]]]
+ ],[
+ ['1. 방법마다 얻는 정보가 달라요','PCR(polymerase chain reaction)은 특정 DNA 구간의 copies를 늘리는 개념이에요. 두 strands가 분리되고 primers가 상보 구간에 결합하며 polymerase가 새 strand를 연장하는 원리가 반복돼요.',
+ 'PCR 결과가 보인다는 것은 조건에 맞는 DNA fragment가 관측됐다는 근거예요. 그 DNA가 어떤 tissue에서 발현되는지, 또는 protein이 실제로 기능하는지는 RNA나 protein 및 기능 자료로 판단해요.'],
+ ['2. Gel electrophoresis와 ladder','DNA는 phosphate backbone 때문에 음전하를 띠고, gel을 통과할 때 비슷한 형태의 작은 DNA fragments가 일반적으로 더 멀리 이동해요. Size ladder의 알려진 band 위치를 기준으로 sample fragment의 길이를 추정해요.',
+ '여기 그래프는 이동 거리 대신 이미 추정된 길이를 표시해요. 실제 gel 그림을 그릴 때는 wells에 더 가까운 쪽에 500 bp, 더 멀리 간 쪽에 150 bp를 놓아요. 길이 그래프에서 막대가 큰 것과 gel에서 이동이 멀다는 말을 구분해요.'],
+ ['3. Same size와 same sequence 구별','A와 B에는 모두 450 bp 위치에 band가 있어요. 이 결과는 길이가 비슷하다는 뜻이에요. 같은 길이를 가진 다른 sequences도 비슷한 위치에 놓일 수 있어서 sequence의 identity는 별도 자료가 필요해요.',
+ 'Sequencing은 nucleotide order를 읽고, gel band 비교는 주로 관측된 fragment lengths의 패턴을 비교해요. 여러 위치의 pattern이 맞으면 하나의 band보다 강한 비교 자료가 될 수 있지만 완전히 같은 genome이라는 증거는 아니에요.'],
+ ['4. Controls로 결과가 해석 가능한지 확인','가상 데이터에서 expected positive control에 band가 보이면 측정 시스템이 기대대로 반응했다는 근거예요. Template DNA가 없는 negative control에서 band가 보이면 contamination 등의 가능성을 먼저 점검해요.',
+ 'Sample에 band가 보이지 않을 때에는 target이 없거나 검출에 충분하지 않았거나 분석에 문제가 있었을 수 있어요. 동시에 기록된 controls가 어떤 대안을 약화시키는지 쓰고, 하나의 관찰로 모든 설명을 버리지 않아요.'],
+ ['5. Transformation과 expression은 다른 증거','Bacterial transformation은 cell이 외부 DNA를 받아들이는 현상을 가리켜요. 교과서에서 보는 가상 결과에서 새 DNA의 존재, 그 DNA에서 생긴 RNA, functional protein이나 phenotype은 서로 다른 주장입니다.',
+ '예를 들어 DNA 관련 측정값만 달라졌으면 DNA가 검출됐다는 주장에 더 직접적이에요. 새로운 기능을 설명하려면 그 기능의 직접 측정과 적절한 대조군이 필요해요. Band 하나만 보고 uptake, inheritance, expression, phenotype이 모두 확인됐다고 말하지 않아요.']
+ ],['같은 위치의 band','A와 B에서 450 bp band가 같은 위치에 있어요. Sequence까지 같은지 확인하려면 무엇을 보나요?','Sequencing 자료로 nucleotide order를 비교해요. 같은 크기만으로 같은 순서는 확정할 수 없어요.'],[
+ ['PCR이 직접 늘리는 것은?','선택된 DNA 구간의 copy 수','Protein activity','Allele의 dominance','Chromosome sets 전체','증폭 대상과 표현형을 구분해요.'],
+ ['비슷한 형태의 DNA fragments 중 gel에서 더 멀리 이동하는 것은?','150 bp','500 bp','300 bp가 항상 가장 멀다.','크기에 상관없이 동일하다.','일반적으로 작은 fragment가 더 멀리 가요.'],
+ ['Ladder의 역할은?','알려진 크기의 bands로 sample 길이를 추정하는 기준','모든 DNA를 똑같게 만드는 것','mRNA를 amino acid로 번역','세포가 DNA를 흡수했다는 증거','이동 위치와 크기를 연결해요.'],
+ ['A와 B의 middle fragment 크기 차이는?','50 bp','250 bp','300 bp','150 bp','300−250 = 50 bp예요.'],
+ ['같은 450 bp band에서 직접 결론 낼 수 있는 것은?','관측된 fragment 길이가 비슷하다.','nucleotide 순서 전체가 같다.','두 genome이 동일하다.','Protein 기능이 같다는 것이 확정됐다.','크기와 sequence information을 구분해요.'],
+ ['Negative control에서 예상 밖 band가 나오면?','Contamination 등의 가능성을 검토한다.','Sample에 대한 모든 결론이 자동으로 강화된다.','Band가 없는 것과 같은 데이터다.','Sequence 전체를 아는 것이다.','대조군의 예상 결과부터 확인해요.'],
+ ['Bacterial transformation의 뜻은?','외부 DNA가 bacterial cell에 들어가는 현상','모든 genes가 동시에 translation되는 현상','DNA가 gel에서 이동하는 현상','Protein을 RNA로 변환하는 현상','DNA uptake와 subsequent expression은 다른 관측이에요.'],
+ ['Nucleotide order를 직접 비교하는 자료는?','Sequencing read','Gel band 크기 하나','Protein 양만','세포 크기 사진','순서를 읽는 방법과 크기를 추정하는 방법이 달라요.']
+ ],{
+ source:apBioChapter('Biotechnology','17-1-biotechnology'),
+ goal:'DNA 양, fragment 크기, sequence 및 gene expression에 대한 증거를 구분한다.',
+ prompt:'A의 bands는 450/300/150 bp, B는 450/250/150 bp예요. 가운데 fragment 차이를 계산하세요. 같은 gel에서 어느 middle band가 well에서 더 먼지 근거를 쓰세요. 450 bp bands의 sequence가 같은지 확인할 자료와 negative control band의 해석을 제안하세요.',
+ answer:'50 bp(1점). B의 가운데 band가 더 멀리 이동(1점). 같은 조건에서 더 작은 250 bp fragment이기 때문(1점). Nucleotide sequence 자료로 비교(1점). Negative control에서 band는 contamination 등의 문제 가능성을 시사(1점).',
+ teach:'학생에게 같은 길이의 문장 두 개를 보여 주고, 글자 수가 같아도 문장이 다를 수 있는지 확인해요. 그 다음 gel과 sequencing이 각각 문장의 길이와 순서 중 무엇을 보여 주는지 대답하게 해요.'
+ },apExpression);
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (lesson.theme !== 'biotechnology-data') return;
+  const panel = document.createElement('section');
+  panel.className = 'study-guided';
+  const heading = document.createElement('h3');
+  heading.textContent = 'Unit 6 종합 FRQ · 9 points';
+  const question = document.createElement('p');
+  question.textContent = '가상 자료: 같은 gene에 대해 reference의 nascent RNA/mature mRNA/full-length protein은 80/74/64, Variant X는 81/30/26, Variant Y는 80/73/12예요. Variant X에는 unspliced RNA signal이 높고, Variant Y의 RNA에는 upstream stop codon이 관찰됐어요. (a) 세 sample의 mature mRNA와 full-length protein 값을 grouped bar graph로 그리세요. (b) Reference 대비 Y의 full-length protein 감소율을 계산하세요. (c) X와 Y에서 어느 과정이 가장 먼저 달라진다는 설명과 일치하는지 각각 자료와 연결하세요. (d) 두 samples의 DNA에 같은 크기의 band가 보일 때 base order가 같은지 판단할 자료를 제안하세요.';
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = '종합 FRQ 답안과 채점 기준 보기';
+  const answer = document.createElement('p');
+  answer.textContent = '(a) x축 sample, y축 relative signal, 축 간격과 범례(1점). Mature mRNA 74/30/73(1점), full-length protein 64/26/12를 정확히 표시(1점). (b) (64−12)/64 × 100 = 81.25% 감소(1점). (c) X는 nascent RNA가 비슷하지만 mature mRNA 감소(1점), unspliced RNA 축적과 함께 RNA processing 감소 가설을 지지(1점). Y는 mature RNA가 비슷하지만 full-length protein 감소(1점), premature stop에 의한 조기 translation termination과 일치(1점). (d) 같은 band 크기는 base order의 일치를 입증하지 않으므로 sequencing 결과를 비교(1점).';
+  details.append(summary, answer);
+  panel.append(heading, question, details);
+  document.getElementById('worksheet').append(panel);
+});
