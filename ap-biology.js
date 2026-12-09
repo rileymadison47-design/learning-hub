@@ -858,3 +858,222 @@ document.addEventListener('DOMContentLoaded', () => {
   panel.append(heading, prompt, details);
   document.getElementById('worksheet').append(panel);
 });
+
+const apSignaling = { id: 'ap-signaling', title: 'Unit 4 · Cell Communication and Cell Cycle', lessons: [] };
+apUnits.push(apSignaling);
+
+addApLesson('cell-communication','Cell Communication',
+ 'Topic 4.1. 신호를 보내는 cell, 신호가 이동하는 경로, 반응할 수 있는 target cell을 구분해요.',
+ '세 가지 전달 상황에서 관측한 반응 세기','Response index',100,[
+ ['Direct contact','막에 고정된 ligand 모형: 닿은 cell 84, 떨어진 cell 3.',[['Contact cell',84],['Near cell',3],['Far cell',2]]],
+ ['Local release','조직에 분비된 local signal 모형: 가까운 cell 68, 먼 cell 5.',[['Contact cell',75],['Near cell',68],['Far cell',5]]],
+ ['Circulation','혈류를 타는 signal 모형: 먼 receptor-positive cell도 63만큼 반응해요.',[['Contact cell',65],['Near cell',66],['Far cell',63]]]
+ ],[
+ ['1. 누가 보내고 누가 받을까요?','Signaling cell이 ligand를 만들거나 표면에 표시해요. Target cell의 receptor가 ligand를 인식하면 cell 내부에 변화가 이어질 수 있어요. 같은 ligand가 여러 세포에 도착해도 적절한 receptor와 내부 경로가 있는 세포가 반응해요.',
+ 'Receptor에 결합하는 일과 response를 관측하는 일은 다른 단계예요. 신호를 받았는지 궁금하다면 receptor occupancy 또는 activity를, 세포가 일을 했는지 궁금하다면 secretion이나 gene expression 같은 출력을 확인해요.'],
+ ['2. 닿아야 하는 신호와 통로','Contact-dependent signaling에서는 한 세포의 membrane-bound ligand가 옆 세포의 receptor와 직접 만나야 해요. Gap junctions는 인접 animal cells 사이에 작은 분자와 ions가 지날 통로를 만들어요.',
+ 'Plant cells의 plasmodesmata도 이웃 세포 사이의 연결을 제공해요. 인접했다는 공통점이 있어도, 표면 receptor에 신호가 결합하는 방식과 세포 사이 통로를 통해 물질이 이동하는 방식은 그림에서 다르게 표시해요.'],
+ ['3. 가까운 세포와 멀리 있는 세포','Paracrine signaling은 방출된 signal이 가까운 세포에 작용하는 경우예요. Synaptic signaling은 neuron이 특정 접점에서 neurotransmitter를 방출하는 경우예요. Axon을 따라 먼 곳까지 전기 신호가 이동해도 synaptic cleft에서 화학 신호가 건너는 거리는 짧아요.',
+ 'Endocrine signaling에서는 hormone이 circulation을 통해 여러 곳에 도착할 수 있어요. 적절한 receptor를 가진 target만 반응할 수 있어요. Autocrine signaling에서는 signal을 분비한 세포 자체도 그 신호에 반응할 수 있어요.'],
+ ['4. 거리 자료에서 결론의 한계','모형에서 local release의 가까운 세포 반응은 68, 먼 세포 반응은 5예요. 거리 효과를 보려면 receptor 종류와 양, 신호를 받은 시간 같은 조건도 비교해야 해요.',
+ '먼 세포만 receptor가 적었다면 같은 자료가 나와도 diffusion 거리만의 효과라고 단정할 수 없어요. 같은 세포 유형을 여러 거리에 배치하는 개념 모형과, 각 거리에서 receptor 유무를 비교하는 개념 모형이 답하는 질문을 구분해요.']
+ ],['경로를 그림으로 비교','혈액에 hormone이 있지만 특정 세포가 반응하지 않는 경우 가능한 설명 하나는?','해당 receptor가 없거나, receptor 이후 response에 필요한 성분이 부족할 수 있어요.'],[
+ ['막에 고정된 ligand를 직접 인식하는 방식은?','Contact-dependent signaling','Endocrine signaling','Osmosis','Exocytosis 자체','두 세포의 표면이 만나야 해요.'],
+ ['인접 animal cells에 작은 분자 통로를 제공하는 것은?','Gap junction','Cellulose fiber','Ribosome','Chromatin','통로 전달과 ligand 결합을 구분해요.'],
+ ['가까운 이웃에 분비된 signal의 예는?','Paracrine signaling','Endocrine signaling만','DNA replication','Cytokinesis','신호가 주변에서 작용해요.'],
+ ['혈류로 움직이는 신호에 선택적으로 반응하는 조건은?','적절한 receptor와 downstream components','혈액에 닿으면 모두 같은 반응','Nucleus 크기가 같음','Cell wall이 두꺼움','신호 도착과 반응 가능성은 달라요.'],
+ ['Local release에서 near와 far 차이는?','63 units','73 units','68 units','5 units','68−5 = 63이에요.'],
+ ['Synaptic cleft의 chemical signal은 어떻게 전달되나요?','좁은 틈을 건너 target receptor에 작용한다.','혈류를 통해서만 전달된다.','반드시 sender 자신의 nucleus에 붙는다.','세포가 분열해야만 이동한다.','Axon 길이와 cleft의 길이를 구분해요.'],
+ ['거리 효과만 비교할 때 통제할 것은?','Target의 receptor 상태와 관찰 시간','Target까지의 거리','측정 결과 자체','거리마다 다른 ligand 사용','거리만 독립 변수로 바꿔요.'],
+ ['Autocrine signaling의 특징은?','분비한 cell도 자신의 signal에 반응한다.','모든 signal이 반드시 혈류를 탄다.','반드시 receptor가 없다.','Ligand가 물리적으로 움직이지 않는다.','Sender와 target이 겹칠 수 있어요.']
+ ],{
+ source:apBioChapter('Signaling Molecules and Cellular Receptors','9-1-signaling-molecules-and-cellular-receptors'),
+ goal:'신호 경로의 거리와 target specificity를 자료와 그림으로 구분한다.',
+ prompt:'Local release의 near/far 반응은 68/5, circulation에서는 66/63이에요. Calculate 두 조건의 near–far 차이. Explain circulation에서 먼 세포가 반응하는 이유와 반응하지 않는 세포가 있을 이유를 각각 쓰세요. Propose 거리 효과를 확인할 비교를 제시하세요.',
+ answer:'Local 차이 63(1점), circulation 차이 3(1점). Circulation이 ligand를 먼 곳에 운반(1점). 적절한 receptor나 downstream components를 가진 세포가 반응(1점). 같은 receptor 상태의 세포를 다른 거리에서 동일 시간에 비교(1점).',
+ teach:'Ligand 카드를 교실 전체에 보여 준 뒤 같은 모양의 receptor 카드가 있는 학생만 손을 들게 해요. 그 다음에는 바로 옆 학생에게만 카드를 보여 주고 Endocrine과 paracrine의 다른 점을 학생에게 말하게 해요.'
+ },apSignaling);
+
+addApLesson('signal-transduction-intro','Introduction to Signal Transduction',
+ 'Topic 4.2. Reception → transduction → response를 그린 뒤 receptor 위치와 ligand 성질을 연결해요.',
+ '동일한 ligand에서 각 단계의 측정값 비교','Activity index',100,[
+ ['No ligand','Receptor 4, relay 5, response 6. 배경 activity를 보여요.',[['Receptor',4],['Relay',5],['Response',6]]],
+ ['Ligand added','Receptor 74, relay 70, response 58.',[['Receptor',74],['Relay',70],['Response',58]]],
+ ['Relay unavailable','Receptor 73인데 relay 5, response 8. Reception이 유지돼도 response가 줄어요.',[['Receptor',73],['Relay',5],['Response',8]]]
+ ],[
+ ['1. 세 단계에 각각 이름 붙이기','Reception은 ligand가 receptor에 결합해 receptor 상태를 바꾸는 단계예요. Transduction은 그 변화를 세포 안에서 다른 proteins나 small molecules에 전달하는 과정이에요. Response는 세포가 실제로 바꾸는 기능이에요.',
+ 'Stimulus가 들어온 다음 이미 있던 enzyme이 활성화되거나 ion flow가 바뀔 수 있고, 시간이 지나 gene expression이 바뀔 수도 있어요. 따라서 같은 signal의 response라도 측정할 지표와 시점을 정해야 해요.'],
+ ['2. Membrane receptor와 intracellular receptor','많은 water-soluble ligands는 bilayer의 hydrophobic core를 직접 건너기 어려워요. 이러한 signal은 plasma membrane receptor의 바깥쪽에 결합하고, receptor의 안쪽 상태가 바뀌어 signal이 전달돼요.',
+ '일부 lipid-soluble signals는 cell 안으로 들어가 cytosol이나 nucleus에 있는 receptor에 결합할 수 있어요. Steroid hormone과 receptor complex가 특정 gene의 transcription에 영향을 주는 경우를 예로 들어요.'],
+ ['3. 같은 입력에서도 다른 출력','두 cell types가 같은 ligand를 받아도 receptor 종류나 downstream pathways가 다르면 출력이 달라질 수 있어요. 같은 종류의 receptor를 가졌어도 relay 뒤에 어떤 protein이 놓여 있는지가 중요해요.',
+ 'Ligand가 들어가는 경로와 receptor가 작동을 시작하는 위치를 표시한 후, output을 실제 측정 가능한 말로 적어요. 예를 들어 “활성화됐다”를 “enzyme activity가 증가했다”로 구체화해요.'],
+ ['4. 결합과 기능을 함께 재기','모형의 ligand 조건에서 receptor 74, response 58인데 relay가 없으면 receptor 73, response 8이에요. 같은 ligand가 있을 때 receptor는 거의 같은 반응을 하고 최종 출력은 크게 달라져요.',
+ '이 자료는 relay가 receptor와 output 사이 연결에 필요하다는 설명을 지지해요. 서로 다른 activity index의 숫자를 분자 개수로 비교할 수는 없어요. 실험에서는 각 지표의 기준과 control을 확인해요.']
+ ],['세 단계에 증거 붙이기','Ligand가 receptor에 결합했지만 response가 낮다면 어디를 확인하나요?','Receptor activity와 relay activity를 함께 확인해요. 결합 이후 receptor가 활성화되지 않았거나 relay 이후 연결이 끊겼을 수 있어요.'],[
+ ['Ligand가 receptor에 결합하는 단계는?','Reception','Transduction','Cytokinesis','Response','입력 인식에 해당해요.'],
+ ['Kinase relay를 따라 signal이 전달되는 과정은?','Transduction','Reception만','Translation','Endocrine transport','효과가 cell 안으로 전달돼요.'],
+ ['Response의 직접 지표 예는?','Target enzyme activity','Ligand의 이름','Cell 바깥에 있는 무관한 ion 농도','배양 용기의 색','세포가 바꾼 기능을 측정해요.'],
+ ['Polar ligand의 일반적인 입구는?','Plasma membrane receptor','항상 직접 nucleus로 확산','Cell wall을 제거한 곳만','Centromere','Hydrophobic core를 직접 넘기 어려워요.'],
+ ['일부 steroid signal이 작용하는 방식은?','Intracellular receptor와 결합한다.','무조건 ligand-gated ion channel만 사용한다.','S phase가 끝나야 결합 가능하다.','Histones를 전부 분해한다.','막을 통과한 signal이 내부 receptor를 만나요.'],
+ ['Ligand 조건과 relay unavailable의 response 차이는?','50 units','65 units','58 units','8 units','58−8 = 50이에요.'],
+ ['Relay unavailable 조건에서 reception이 유지된다는 근거는?','Receptor index가 74와 비슷한 73이다.','Response가 8이다.','Relay가 5이다.','배경값이 6이다.','Receptor 지표를 같은 지표끼리 비교해요.'],
+ ['같은 ligand로 다른 output이 생기는 설명은?','Cell type마다 downstream components가 다를 수 있다.','Ligand의 원자 수가 저절로 달라진다.','Receptor 차이가 언제나 무의미하다.','모든 세포가 하나의 response만 갖는다.','같은 입력도 경로에 따라 달라져요.']
+ ],{
+ source:apBioChapter('Propagation of the Signal','9-2-propagation-of-the-signal'),
+ goal:'신호 인식, 세포 안 전달, 최종 반응을 구분하고 어느 단계가 달라졌는지 진단한다.',
+ prompt:'Ligand 조건의 receptor/relay/response는 74/70/58이고 relay unavailable에서는 73/5/8이에요. Calculate response 차이. Identify 유지된 단계와 낮아진 단계. Explain ligand binding만으로 response를 보장할 수 없는 이유를 쓰세요.',
+ answer:'50 units(1점). Reception이 거의 유지됨(1점). Relay를 통한 transduction이 크게 감소(1점). Response도 낮아짐(1점). Receptor 변화가 최종 effector에 전달되려면 downstream 경로가 필요하다고 설명(1점).',
+ teach:'칠판에 초인종, 전선, 벨을 그리고 각각 reception, transduction, response를 붙여요. 전선을 끊어도 누르는 동작이 관측될 수 있는지 묻고, 세포에서 대응되는 측정값을 학생이 고르게 해요.'
+ },apSignaling);
+
+addApLesson('signal-transduction-pathways','Signal Transduction Pathways',
+ 'Topic 4.3. GPCR, receptor kinase와 ligand-gated ion channel을 비교하고, signal amplification과 shutoff를 설명해요.',
+ '가상 kinase pathway에서 중간 단계의 activity','Relative activity',100,[
+ ['Reference','Receptor 80, early relay 60, output 82.',[['Receptor',80],['Early relay',60],['Output',82]]],
+ ['Relay inactive','Receptor 79, early relay 5, output 9.',[['Receptor',79],['Early relay',5],['Output',9]]],
+ ['Downstream branch active','Receptor 79, early relay 5, output 72. 모형에서 downstream branch가 별도 입력을 받아요.',[['Receptor',79],['Early relay',5],['Output',72]]]
+ ],[
+ ['1. GPCR과 second messenger','Ligand가 G protein-coupled receptor(GPCR)를 활성화하면 receptor가 G protein의 GDP가 GTP로 교체되도록 도울 수 있어요. 활성 G protein은 다른 effector에 작용하고, 일부 경로에서는 adenylyl cyclase가 ATP에서 cAMP를 만들어요.',
+ 'cAMP는 cell 안에서 signal을 전달하는 second messenger예요. 일부 경로에서는 protein kinase A를 활성화해요. Calcium ions도 second messenger가 될 수 있어요. 바깥 ligand가 cell 안에 그대로 들어온 것으로 그리지 않아요.'],
+ ['2. Receptor kinase와 ion channel','일부 receptor tyrosine kinases(RTKs)는 ligand를 받으면 함께 배열되어 서로의 tyrosine residues를 phosphorylate해요. 그 위치에 relay proteins가 결합하면서 여러 downstream 경로가 시작될 수 있어요.',
+ 'Ligand-gated ion channel은 ligand 결합에 따라 channel이 열리거나 닫혀 ion 이동을 조절해요. Ion은 열린 통로에서 electrochemical gradient에 따라 움직여요. 막 전위나 cytosolic Ca²⁺ 농도가 바뀌는 것은 후속 신호가 될 수 있어요.'],
+ ['3. Phosphorylation, amplification, branching','Protein kinase는 ATP의 phosphate를 target protein에 전달하고, phosphatase는 phosphate를 제거해요. Phosphorylation은 protein에 따라 기능을 높이거나 낮출 수 있어요.',
+ '활성 kinase 하나가 여러 targets를 바꾸고, 각 target이 다시 여러 molecules에 작용하면 작은 receptor input이 큰 output으로 이어질 수 있어요. 경로가 분기하면 일부 response만 사라질 수도 있어요.'],
+ ['4. 신호를 끄는 과정','G protein은 결합한 GTP를 hydrolyze해 GDP 상태로 돌아갈 수 있어요. Phosphatases가 relay를 되돌리거나, phosphodiesterase가 cAMP를 분해하거나, Ca²⁺가 이동해 cytosolic signal이 낮아질 수 있어요.',
+ 'Signal duration은 켜지는 속도와 꺼지는 속도의 결과예요. 같은 peak를 보여도 shutoff가 느리면 response가 더 오래 지속될 수 있어요. 한 시점의 값만 보면 이 차이를 놓칠 수 있어요.'],
+ ['5. 중간이 막힌 자료와 다른 입력','Reference에서 output은 82, relay inactive는 9, 별도 downstream input이 있는 모델은 72예요. Relay가 5에 머무는 동안 output이 9에서 72로 올라가면, 이 모형에서는 downstream 요소가 여전히 반응할 수 있어요.',
+ '해당 결과는 early relay가 유일한 input이라는 주장을 약화시켜요. 최종 output 하나가 복원됐다는 사실은 다른 branch까지 모두 정상이라는 증거가 아니므로 필요한 outputs를 따로 기록해요.']
+ ],['위치 찾기','Receptor와 early relay는 높은데 output만 낮다면 어떤 설명이 가능한가요?','Early relay 뒤의 연결이나 effector activity가 낮을 수 있어요. 다른 branch output도 조사해 어느 범위가 바뀌었는지 확인해요.'],[
+ ['GPCR에 의해 활성화되는 G protein의 대표 변화는?','GDP가 GTP로 교체된다.','ATP가 DNA로 변한다.','G protein이 lipid bilayer가 된다.','GTP가 처음부터 전부 분해되어야 켜진다.','GTP 결합 형태가 effector를 조절할 수 있어요.'],
+ ['cAMP는 보통 어디에서 전달 역할을 하나요?','Cell 내부','Extracellular matrix에서만','Cell wall에서만','Chromosome의 centromere에서만','Second messenger는 내부 relay예요.'],
+ ['Ligand-gated ion channel이 열리면 ion 방향은?','Electrochemical gradient에 따라 정해진다.','항상 cell 밖으로 나간다.','항상 ATP를 직접 써서 이동한다.','Ligand가 ion 방향을 바꿀 때까지 움직이지 않는다.','Gate와 driving force를 구분해요.'],
+ ['Phosphatase의 역할은?','Target에서 phosphate를 제거한다.','Target에 phosphate를 붙인다.','DNA를 복제한다.','Ligand를 항상 membrane에 붙인다.','Kinase가 붙인 phosphate를 제거할 수 있어요.'],
+ ['Signal amplification의 예는?','활성 kinase 하나가 여러 targets를 바꾼다.','모든 단계가 molecule 하나에만 작용한다.','Ligand가 receptor에 붙지 않는다.','Output이 언제나 input보다 작다.','여러 relay 단계에서 효과가 늘어날 수 있어요.'],
+ ['Downstream input일 때 output은 inactive 조건보다 얼마나 높나요?','63 units','72 units','81 units','5 units','72−9 = 63이에요.'],
+ ['G protein의 shutoff에 기여하는 과정은?','GTP hydrolysis','항상 GTP 결합 유지','새 chromosome 복제','Cytokinesis','GDP 상태로 돌아갈 수 있어요.'],
+ ['Branch 두 개 중 하나만 낮으면 결론은?','그 branch의 연결이 선택적으로 달라졌을 수 있다.','Receptor가 무조건 완전히 사라졌다.','두 branch가 동일하게 중단됐다.','아무 반응도 측정할 필요가 없다.','출력을 개별적으로 비교해요.']
+ ],{
+ source:apBioChapter('Propagation of the Signal','9-2-propagation-of-the-signal'),
+ goal:'대표적인 receptor 경로의 전달과 종료를 설명하고 중간 단계 자료를 해석한다.',
+ prompt:'세 조건의 output이 82, 9, 72예요. Calculate 두 번째에서 세 번째로의 증가량. Explain early relay가 낮은데 output이 돌아올 수 있는 이유. Describe amplification과 shutoff 각각의 예를 쓰세요.',
+ answer:'63 units(1점). Early relay 이후에 별도 input이 들어감(1점). 작동 가능한 downstream effector가 output을 만듦(1점). Kinase가 여러 targets를 활성화하는 등 amplification 예(1점). GTP hydrolysis 또는 dephosphorylation 등 shutoff 예(1점).',
+ teach:'학생 세 명에게 receptor, relay, output 역할을 줘요. Relay를 건너뛴 별도 화살표를 output에 그려 놓고 “원래 전달 단계가 고쳐진 걸까, 다른 길로 반응이 돌아온 걸까?”를 측정값으로 설명하게 해요.'
+ },apSignaling);
+
+addApLesson('biological-feedback','Feedback',
+ 'Topic 4.4. Response가 최초 변화를 줄이는지 키우는지 추적해 feedback의 부호를 판단해요.',
+ '같은 perturbation 이후 조절 변수의 가상 시간 자료','Distance from reference (model units)',100,[
+ ['At disturbance','두 모형 모두 deviation 20에서 시작해요.',[['Negative',20],['Positive',20]]],
+ ['Middle','Negative 10, positive 37. 방향이 갈라져요.',[['Negative',10],['Positive',37]]],
+ ['Later','Negative 4, positive 67. Positive는 endpoint에 닿기 전의 값이에요.',[['Negative',4],['Positive',67]]]
+ ],[
+ ['1. Feedback에는 닫힌 loop가 있어요','어떤 변화가 response를 만들고 그 response가 처음의 변수나 신호에 다시 영향을 줘요. 단순히 A가 B를 바꾸는 한 방향 경로와 달리, loop를 그리면 response에서 처음 대상을 향하는 화살표가 있어요.',
+ 'Negative feedback에서는 response가 최초의 deviation을 줄여요. Positive feedback에서는 최초 변화를 강화해요. Positive와 negative는 좋고 나쁨이 아니라 되돌아가는 효과의 방향이에요.'],
+ ['2. Negative feedback과 homeostasis','Blood glucose가 높아지면 insulin signaling이 일부 tissues의 glucose uptake와 저장에 기여해 blood glucose를 낮춰요. Blood glucose가 낮을 때에는 glucagon이 liver의 glucose 공급을 높이는 데 기여할 수 있어요.',
+ 'Homeostasis는 값이 한 점에 고정된다는 뜻보다, disturbance 후 조절된 범위로 돌아오는 과정에 가까워요. 지연 때문에 목표 범위를 잠깐 넘을 수 있으므로 시간 자료로 해석해요.'],
+ ['3. Positive feedback은 변화를 끝점까지 키울 수 있어요','Childbirth의 교과서 모델에서는 cervical stretch가 oxytocin release와 더 강한 uterine contractions에 연결돼요. Contraction이 stretch를 늘리면 loop가 강화돼요. Delivery가 이루어지면 loop를 유지할 stimulus가 줄어요.',
+ '한 시점에 output이 컸다고 positive feedback이라고 결론 내릴 수 없어요. Response가 다시 처음의 변화를 강화하는 연결과, 강화가 어떤 조건에서 끝나는지 확인해요.'],
+ ['4. 숫자와 인과 경로를 함께 읽기','가상 모형에서 deviation 20이 나중에 4가 되면 16 units, 즉 시작 대비 80% 줄어요. Positive 조건에서는 20에서 67로 47 units 늘어요. 그래프는 기준값과의 거리이고 실제 변수가 기준값보다 위인지 아래인지는 별도 정보예요.',
+ '두 조절 시스템을 비교할 때 perturbation 크기와 관측 간격을 맞춰요. Loop가 있는 경우와 response가 처음 변수에 되돌아가지 않는 경우를 비교하면 feedback 역할을 평가할 수 있어요.']
+ ],['감소 자체가 negative feedback일까요?','Temperature가 내려갔을 때 shivering으로 heat production이 늘어나면 loop의 부호는?','Temperature 하강을 shivering의 열 생산이 상쇄하므로 negative feedback이에요. Response 자체는 증가해도 최초 deviation이 줄어요.'],[
+ ['Feedback loop의 정의에 필요한 연결은?','Response가 최초 변수에 다시 영향을 준다.','두 단계가 항상 한 방향으로만 연결된다.','최초 변수는 절대 바뀌지 않는다.','Response를 아무것도 측정할 수 없다.','되돌아가는 화살표를 확인해요.'],
+ ['Negative feedback의 효과는?','최초 deviation을 줄인다.','최초 deviation을 항상 키운다.','모든 response를 낮춘다.','변수를 영원히 한 값으로 고정한다.','Output 크기보다 최초 변수로 돌아오는 효과를 봐요.'],
+ ['Blood glucose 상승 뒤 glucose uptake가 상승해 blood glucose가 낮아지면?','Negative feedback','Positive feedback','No feedback','Oxidative phosphorylation','상승이 상쇄돼요.'],
+ ['Childbirth 모델의 positive loop를 종료시키는 사건은?','Delivery로 stretch stimulus가 줄어든다.','Contraction이 더 강해진다.','Oxytocin release가 처음 시작된다.','Stretch가 더 커진다.','Stimulus가 줄면 강화 연결이 약해져요.'],
+ ['Negative 조건 deviation 20 → 4의 감소율은?','80%','20%','16%','400%','(20−4)/20 × 100이에요.'],
+ ['Positive 조건 deviation 20 → 67의 절대 증가는?','47 units','67 units','87 units','20 units','67−20 = 47이에요.'],
+ ['Deviation 자료만으로 알 수 없는 것은?','실제 변수가 reference보다 위인지 아래인지','나중에 deviation이 4인지','어느 조건의 deviation이 더 큰지','시작 deviation이 같은지','Distance에는 방향 부호가 없어요.'],
+ ['Feedback 비교에서 통제할 변수는?','Perturbation의 시작 크기와 관측 시간','Loop의 종류까지 동일하게 함','반응 결과를 같게 맞춤','한 조건만 최장 시간 관측','출발점을 맞추면 회복 양상을 비교할 수 있어요.']
+ ],{
+ source:apBioChapter('Homeostasis','33-3-homeostasis'),
+ goal:'Feedback의 부호를 인과 화살표와 시간 자료로 판별한다.',
+ prompt:'Negative 조건 deviation은 20에서 4, positive는 20에서 67이 됐어요. Calculate negative 조건 감소율. Explain 두 feedback의 서로 다른 causal loop를 하나씩 쓰세요. Describe positive feedback이 끝날 수 있는 조건을 예와 함께 쓰세요.',
+ answer:'80%(1점). Negative response가 최초 변화를 상쇄(1점). Positive response가 최초 변화를 강화(1점). Endpoint에서 원래 stimulus가 줄거나 사라짐(1점). Delivery 뒤 cervical stretch 감소 같은 대응 예(1점).',
+ teach:'실내 온도 하강 → heater 작동 → 온도 상승을 그리고, 학생에게 첫 화살표의 방향과 돌아오는 영향의 방향을 손으로 표시하게 해요. “Heater가 더 열심히 일하는데 왜 negative야?”에 답할 수 있으면 부호를 이해한 거예요.'
+ },apSignaling);
+
+addApLesson('cell-cycle','Cell Cycle',
+ 'Topic 4.5. DNA 양과 chromosome 수를 따로 추적하고, mitosis와 cytokinesis에서 무엇이 나뉘는지 설명해요.',
+ 'Diploid cell 한 개에서 본 chromosome과 chromatid 감수','Count per cell',18,[
+ ['G₁','2n=8인 cell: chromosomes 8, chromatids 8.',[['Chromosomes',8],['Chromatids',8]]],
+ ['Metaphase','Chromosomes 8, chromatids 16. Sister chromatids가 붙어 있어요.',[['Chromosomes',8],['Chromatids',16]]],
+ ['Anaphase','한 cell 안에서 centromeres가 분리돼 daughter chromosomes 16개예요. 각 pole 쪽에는 8개가 이동해요.',[['Chromosomes',16],['Chromatids',16]]]
+ ],[
+ ['1. Interphase에서 일어나는 일','G₁에서는 cell이 자라고 필요한 components를 만들어요. S phase에서는 DNA가 복제돼 각 chromosome에 sister chromatids가 생겨요. G₂에서는 mitosis를 준비해요. Interphase는 G₁, S, G₂를 포함해요.',
+ '일부 세포는 G₀ 상태에서 주기를 벗어나 분열하지 않은 채 기능을 수행해요. 세포 종류에 따라 다시 주기로 들어올 수 있거나 오랫동안 G₀에 머물 수 있어요.'],
+ ['2. Chromosome count와 DNA content','G₁의 2n=8 cell은 chromosomes 8개예요. S phase가 끝나면 DNA content는 2C에서 4C로 두 배가 되지만 연결된 sister chromatids 때문에 chromosome 수는 여전히 8개예요.',
+ 'Anaphase에는 sisters가 분리되어 각각 daughter chromosome으로 불려요. Cytokinesis 전까지 한 cell 안에서 16개가 보이지만, 양쪽에 8개씩 분배되므로 각각의 daughter cell은 2n=8, DNA content 2C로 돌아와요.'],
+ ['3. Mitosis를 배열과 이동으로 설명하기','Prophase에 chromosomes가 응축하고 spindle이 형성되기 시작해요. Prometaphase에는 nuclear envelope가 해체되고 spindle microtubules가 kinetochores에 연결될 수 있어요.',
+ 'Metaphase에서 chromosomes가 middle plane에 정렬해요. Anaphase에서 sister chromatids가 분리되고, telophase에는 양쪽의 chromosome sets 주위에 nuclei가 다시 형성돼요. Centromere는 chromosome 영역, kinetochore는 그 위치에서 spindle에 연결하는 protein complex예요.'],
+ ['4. Cytokinesis와 cell 구조','Cytokinesis는 cytoplasm이 나뉘는 과정이에요. Animal cells에서는 actin–myosin contractile ring이 안으로 조여 cleavage furrow를 만들어요. Plant cells에서는 vesicles가 가운데에 모여 cell plate를 형성해요.',
+ 'Plant cell은 단단한 cell wall이 있어 animal cell처럼 cleavage furrow로 설명하기 어려워요. Mitosis가 완료돼도 cytokinesis가 일어나지 않으면 nuclei 두 개가 하나의 cytoplasm에 남을 수 있어요.'],
+ ['5. 현미경 자료와 시간 추정','158개 중 16개 cell이 mitosis에 있으면 mitotic index는 16/158 × 100 ≈ 10.1%예요. 다른 그림과 비교할 때는 분자뿐 아니라 조사한 세포 총 수도 확인해요.',
+ 'Phase에 있는 cell의 비율로 그 단계에 걸리는 시간 비율을 추정하려면 population이 비동기적으로 순환하고, 표본이 대표적이며, 조건이 안정적이라는 가정이 필요해요. Phase에 갇힌 조건에서는 mitotic index가 높아도 완료되는 분열 수가 많다는 뜻이 아닐 수 있어요.']
+ ],['2n=8에서 단계 찾기','DNA 양은 두 배인데 sister chromatids가 아직 붙어 있다면 chromosome 수는 얼마인가요?','8개예요. 복제된 chromatids가 한 chromosome 단위에 속해 있으며, anaphase에서 분리되면 각각 따로 셉니다.'],[
+ ['DNA replication이 일어나는 단계는?','S phase','G₁ 전체','Metaphase','Telophase','Interphase 안의 S phase예요.'],
+ ['2n=8인 cell의 metaphase count는?','8 chromosomes, 16 chromatids','16 chromosomes, 16 chromatids','8 chromosomes, 8 chromatids','16 chromosomes, 8 chromatids','두 sisters가 붙어 있는 동안 하나의 chromosome으로 세어요.'],
+ ['S phase 종료 후 DNA content는?','4C','2C','C','8C','G₁의 2C에서 두 배가 돼요.'],
+ ['Metaphase의 구조적 특징은?','Chromosomes가 middle plane에 정렬한다.','Nuclei 두 개가 이미 형성된다.','DNA replication이 막 시작된다.','Cytoplasm이 이미 두 daughter cells로 분리됐다.','정렬 뒤에 sisters가 분리돼요.'],
+ ['Spindle microtubule attachment에 해당하는 구조는?','Kinetochore','Nucleolus','Cell plate','Chromatin 전체','Centromere 부근의 protein complex예요.'],
+ ['Plant cytokinesis의 대표 구조는?','Cell plate','Cleavage furrow','Synaptic cleft','Gap junction','가운데에서 양쪽을 분리할 구조가 자라요.'],
+ ['200 cells 중 30개가 mitosis이면 mitotic index는?','15%','30%','6.7%','85%','30/200 × 100이에요.'],
+ ['Mitotic index가 높아져도 완료 분열 수가 낮을 수 있는 경우는?','Cells가 mitosis 단계에서 오래 멈춘다.','모든 cells가 빠르게 mitosis를 끝낸다.','Cell count를 매번 두 배로 늘린다.','G₁에서 DNA가 사라진다.','Snapshot 비율과 completed divisions는 다른 지표예요.']
+ ],{
+ source:apBioChapter('The Cell Cycle','10-2-the-cell-cycle'),
+ goal:'DNA content와 chromosome 수를 단계별로 계산하고 mitotic index의 한계를 설명한다.',
+ prompt:'2n=8 cell을 가정해 metaphase의 chromosomes와 chromatids 수, cytokinesis 직후 각 daughter cell의 DNA content를 각각 쓰세요. 200개 중 30개가 mitosis일 때 mitotic index를 Calculate 하세요. Explain 높은 index가 빠른 증식을 보장하지 않는 이유를 쓰세요.',
+ answer:'Metaphase chromosomes 8(1점), chromatids 16(1점). Daughter cell DNA content 2C(1점). Mitotic index 15%(1점). Mitosis에 진입한 cells가 오래 머물거나 arrest되어 한 시점의 비율만 높을 수 있음(1점).',
+ teach:'연결된 종이띠 두 개를 chromosome 하나로 세고, anaphase에 중앙 연결을 떼어 각각을 세어 보세요. “새 DNA가 anaphase에 생겼어?”라는 질문으로 count와 DNA content를 구분해요.'
+ },apSignaling);
+
+addApLesson('cell-cycle-regulation','Regulation of Cell Cycle',
+ 'Topic 4.6. Checkpoint가 어떤 문제를 감시하는지, 그 확인이 실패하면 세포 집단에서 어떤 결과가 보일지 설명해요.',
+ '가상 세포 집단에서 초기 DNA damage 이후 관측','S-phase entry (%)',100,[
+ ['No damage','Normal 62%, weakened checkpoint 64%.',[['Normal',62],['Weakened checkpoint',64]]],
+ ['Damage detected','Normal 12%, weakened checkpoint 55%.',[['Normal',12],['Weakened checkpoint',55]]],
+ ['Later observation','Normal 39%, weakened checkpoint 58%. 일부 normal cells가 회복한 뒤 진입한 모형이에요.',[['Normal',39],['Weakened checkpoint',58]]]
+ ],[
+ ['1. Cyclins와 CDKs가 진행 타이밍을 조절해요','Cyclin-dependent kinases(CDKs)는 적절한 cyclin과 결합하고 조절 신호가 맞을 때 target proteins를 phosphorylate할 수 있어요. Cyclin availability는 단계에 따라 달라지고, cyclin이 분해되면 관련 CDK activity가 낮아질 수 있어요.',
+ 'Cyclin 양의 변화와 CDK protein 양의 변화는 구분하세요. CDK 양이 같아도 결합 파트너나 inhibitory signal에 따라 activity가 달라질 수 있어요.'],
+ ['2. 세 대표 checkpoint','G₁/S checkpoint는 cell size, nutrients, growth signaling이나 DNA damage 등 DNA 복제를 시작할 조건을 평가해요. G₂/M checkpoint는 복제가 완료됐는지와 DNA 상태 등을 확인해요.',
+ 'Spindle assembly checkpoint는 metaphase에서 kinetochores의 적절한 attachment를 감시해 sister chromatids가 너무 일찍 분리되는 것을 막아요. Checkpoint는 phase의 이름이 아니라 조건에 따라 진행을 지연시키는 조절 시스템이에요.'],
+ ['3. 외부 신호와 손상에 대한 반응','Growth factors 같은 외부 cue가 receptor와 downstream pathways를 통해 cell-cycle progression에 영향을 줘요. DNA damage가 있으면 checkpoint가 시간을 벌어 repair가 일어날 수 있어요.',
+ '일부 상황에서 damage가 심하거나 회복되지 않으면 apoptosis라는 regulated cell death로 이어질 수 있어요. Arrest, repair, apoptosis는 서로 다른 outcome이므로 동일한 readout으로 간주하지 않아요.'],
+ ['4. 조절이 실패하면 어떤 일이 생길까요?','정상적인 growth-promoting gene이 과도하게 활성화되거나, tumor suppressor가 하는 성장 억제·손상 감시 기능이 약해지면 cell-cycle control을 우회할 가능성이 커져요. Cancer는 일반적으로 여러 조절 변화가 축적되는 과정이에요.',
+ 'DNA damage 직후 normal 12%와 weakened 55%의 차이는 43 percentage points예요. 손상된 cells의 S-phase entry가 억제되는 정도는 다르지만, 이 자료만으로 이후 모든 cells가 cancer가 된다고 결론 낼 수 없어요.'],
+ ['5. Checkpoint 오류인지 어떻게 판단할까요?','초기 손상량이 비슷하고, 같은 시간 창에서 S-phase entry를 비교해야 해요. 한 집단에서 damage가 더 적었거나 cell death가 많았다면 살아남은 cells의 진입 비율만으로는 해석이 달라질 수 있어요.',
+ '별도의 damage marker와 viability, 이후 division을 함께 관찰하면 entry 감소가 repair를 위한 arrest인지 cell loss인지 구분할 수 있어요. 여러 시점에서 진행을 보면 늦어진 것과 영구히 멈춘 것도 구분할 수 있어요.']
+ ],['다른 checkpoint 찾아보기','DNA가 복제됐는데 일부 kinetochores가 붙지 않았어요. 어느 checkpoint가 anaphase를 지연하나요?','Spindle assembly checkpoint예요. 복제 완료 여부와 attachment 상태는 별개예요.'],[
+ ['Cyclin–CDK complex의 대표 작용은?','Target protein phosphorylation','DNA를 lipid로 전환','Chromosome을 membrane에 넣음','모든 phosphate 제거','Cyclin은 CDK activity 조절에 기여해요.'],
+ ['DNA 복제 시작 전 손상을 확인하는 checkpoint는?','G₁/S','Spindle assembly만','Cytokinesis 끝','Telophase만','손상 상태에서 S phase 진입을 늦출 수 있어요.'],
+ ['DNA replication이 끝났는지와 손상을 확인한 뒤 mitosis를 시작하는 checkpoint는?','G₂/M','G₀ 진입','Spindle assembly만','S phase 이전만','M phase 시작 조건을 평가해요.'],
+ ['Unattached kinetochore가 지연시키는 단계는?','Anaphase onset','G₁의 성장 시작','S phase의 DNA 합성 시작','G₀의 진입 자체','모든 chromosome sets의 분배 문제를 줄이는 조절이에요.'],
+ ['손상 직후 두 집단의 S-phase entry 차이는?','43 percentage points','43% 증가','67 percentage points','12 percentage points','55%에서 12%를 빼요.'],
+ ['Apoptosis를 설명하는 것은?','Regulated cell death','일시적 arrest와 같은 상태','DNA replication의 필수 단계','항상 외부 signal 전달 그 자체','손상 뒤 가능한 outcome 중 하나예요.'],
+ ['Checkpoint 약화와 cancer 위험의 관계를 어떻게 말할까요?','손상 cells가 계속 증식할 가능성을 키울 수 있다.','단일 수치만으로 모든 세포가 cancer라고 판정한다.','조절 변화가 위험을 항상 낮춘다.','Checkpoint는 cancer와 아무 관련이 없다.','다른 조절 변화와 이후 outcome도 중요해요.'],
+ ['낮은 S-phase entry가 arrest인지 cell loss인지 구분하려면?','Viability와 시간별 phase progression 측정','단일 시점의 entry만 같은 값으로 반복 보고','Receptor 이름만 확인','전체 생존을 기록에서 제외','서로 다른 outcome을 직접 구분할 지표가 필요해요.']
+ ],{
+ source:apBioChapter('Control of the Cell Cycle','10-3-control-of-the-cell-cycle'),
+ goal:'Cyclin–CDK와 주요 checkpoints의 역할을 손상·회복 자료에 적용한다.',
+ prompt:'Damage 직후 normal과 checkpoint-weakened 집단의 S-phase entry는 12%와 55%예요. Calculate percentage point difference. Explain 정상 반응의 이점과 약화 시 가능한 영향. Propose arrest와 cell death를 구분할 추가 비교를 제안하세요.',
+ answer:'43 percentage points(1점). G₁/S checkpoint가 손상 DNA 복제를 지연(1점). Repair할 시간을 주거나 계속 진행하는 것을 막음(1점). 약화 시 손상 DNA를 가진 cells가 S phase에 진입할 수 있음(1점). 동일 시점의 viability와 이후 phase progression 비교(1점).',
+ teach:'G₁/S, G₂/M, spindle checkpoint를 세 문으로 그려요. “DNA가 미복제 상태”, “chromosome이 spindle에 안 붙음”, “G₁에서 손상 발견” 카드를 섞고, 어떤 문에서 막힐지 학생이 근거와 함께 설명하게 해요.'
+ },apSignaling);
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (lesson.theme !== 'cell-cycle-regulation') return;
+  const panel = document.createElement('section');
+  panel.className = 'study-guided';
+  const title = document.createElement('h3');
+  title.textContent = 'Unit 4 종합 FRQ · 9 points';
+  const question = document.createElement('p');
+  question.textContent = '가상 cell population에 growth signal을 준 뒤 0, 4, 8, 12 hours의 S-phase entry를 조사했어요. Signal only는 4%, 28%, 49%, 61%이고 Signal + DNA damage는 4%, 8%, 13%, 35%예요. 두 집단의 4 h receptor activity는 거의 같았어요. (a) 두 조건의 시간 그래프를 그리세요. (b) 8 h의 entry 차이와 단위를 쓰세요. (c) receptor activity와 entry를 함께 읽고 checkpoint가 어떤 영향을 주는지 설명하세요. (d) 세포가 죽어서 entry가 낮은 경우와 살아 있지만 arrest된 경우를 구분할 측정과 안전한 해석을 제시하세요.';
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = '종합 FRQ 답안과 채점 기준 보기';
+  const answer = document.createElement('p');
+  answer.textContent = '(a) Time (hours), S-phase entry (%)와 일관된 눈금을 표시(1점). Signal only 네 점을 정확히 표시(1점). Damage 네 점과 구분할 범례를 정확히 표시(1점). (b) 49 − 13 = 36 percentage points(1점). (c) 4 h receptor activity가 비슷하므로 적어도 그 시점의 reception output은 비슷했다(1점). DNA damage checkpoint가 S-phase entry를 지연한다는 설명과 일치(1점). 다른 downstream 설명 가능성도 남아 receptor 하나로 checkpoint를 확정하지 않음(1점). (d) 같은 시각의 살아 있는 cell 비율 또는 death marker와 phase progression을 함께 비교(1점). 생존 유지와 이후 진입 회복은 가역적 arrest를, 생존 하락은 cell loss를 지지(1점).';
+  details.append(summary, answer);
+  panel.append(title, question, details);
+  document.getElementById('worksheet').append(panel);
+});
