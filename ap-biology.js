@@ -1583,3 +1583,172 @@ document.addEventListener('DOMContentLoaded', () => {
   panel.append(heading, question, details);
   document.getElementById('worksheet').append(panel);
 });
+
+const apSelection = { id:'ap-selection', title:'Unit 7 · Natural Selection', lessons:[] };
+apUnits.push(apSelection);
+
+addApLesson('introduction-natural-selection','Introduction to Natural Selection',
+ 'Topic 7.1. Heritable variation과 reproductive success를 연결해 natural selection이 성립하는 조건을 설명해요.',
+ '가상 seed-eating bird 집단에서 beak 크기별 offspring','Mean offspring per adult',6,[
+ ['Mixed seeds','Small 2.8, large 2.9. 이 조건에서는 평균 차이가 작아요.',[['Small beak',2.8],['Large beak',2.9]]],
+ ['Mostly hard seeds','Small 1.3, large 4.1. Large beak의 평균이 더 높아요.',[['Small beak',1.3],['Large beak',4.1]]],
+ ['Mostly soft seeds','Small 4.2, large 2.5. 환경을 바꾸면 순서가 뒤집혀요.',[['Small beak',4.2],['Large beak',2.5]]]
+ ],[
+ ['1. 개체의 특징과 집단의 변화를 구분해요','한 population의 개체들은 같은 종이지만 서로 다른 phenotypes를 가질 수 있어요. 예를 들어 한 bird 집단에서 beak 크기가 다양하고, 그 차이 일부가 부모에게서 자손에게 전달될 수 있어요.',
+ 'Natural selection에서 환경은 이미 존재하는 variation의 survival과 reproduction에 차이를 만들 수 있어요. 어느 individual이 자기 생애 동안 beak를 키웠다는 설명과, 여러 세대 뒤 큰 beak를 가진 개체의 비율이 늘었다는 설명은 다른 관측을 요구해요.'],
+ ['2. 조건을 인과 순서로 쓰기','먼저 variation을 관측하고, 차이가 heritable한지 확인하고, 특정 조건에서 phenotype에 따라 살아남는 자손 수나 다음 세대에 기여하는 정도가 달라지는지 봐요.',
+ 'Hard seed 환경에서 큰 beak가 먹이를 얻는 데 도움이 되고 그 특징이 heritable하다면, 큰 beak와 관련된 alleles나 trait values가 다음 세대에서 더 흔해질 수 있어요. 같은 개체가 환경에 맞춰 유전자를 의도적으로 바꾸는 과정은 아니에요.'],
+ ['3. Fitness는 환경을 붙여 말해요','Evolutionary fitness는 population의 다른 개체들과 비교해 다음 세대에 얼마나 기여하는가와 관련돼요. 오래 살아도 자손을 남기지 못하면 긴 수명만으로 fitness를 판단할 수 없어요.',
+ 'Hard seed에서 large beak는 평균 offspring 4.1, small beak는 1.3이지만 soft seed에서는 2.5와 4.2로 순서가 바뀌어요. “더 fit하다”는 말 뒤에 어느 집단과 어느 환경에서 어떤 결과를 측정했는지 붙여요.'],
+ ['4. Heritability를 따로 확인하는 이유','Hard seed를 먹는 동안 근육 사용이 늘어 beak 측정치가 일시적으로 달라지는 환경 효과가 있을 수 있어요. 그것만으로 다음 세대에 같은 차이가 전달된다고 할 수 없어요.',
+ '부모와 offspring을 비슷한 환경에서 비교하면 환경 차이와 전달되는 차이를 나눠 볼 단서가 생겨요. Selection을 주장할 때 phenotype 차이뿐 아니라 generation별 trait distribution이나 allele frequency 자료도 봐요.']
+ ],['조건이 빠진 설명','Large beak가 hard seed에서 더 많은 offspring을 남겼다는 자료만으로 다음 세대의 beak가 커질 거라고 확정할 수 있나요?','Trait variation이 heritable한지 확인해야 해요. 환경이 바뀌거나 다른 요인이 개입할 가능성도 비교 조건에 포함해요.'],[
+ ['Natural selection에 필요한 variation의 조건은?','차이 일부가 heritable하다.','모든 개체가 정확히 같은 phenotype이다.','모든 acquired changes가 자동 유전된다.','환경이 언제나 일정해야 한다.','전달되는 차이가 있어야 다음 세대에 누적될 수 있어요.'],
+ ['Evolutionary fitness에 가장 직접적인 관측은?','다음 세대에 기여한 자손 수','가장 긴 beak 길이','한 시점의 몸무게','오랫동안 생존했는지만','Survival이 reproduction에 어떻게 연결되는지 봐요.'],
+ ['Hard seed에서 두 평균의 차이는?','2.8 offspring','5.4 offspring','4.1 offspring','1.3 offspring','4.1−1.3이에요.'],
+ ['Soft seed에서 높은 평균을 보인 집단은?','Small beak','Large beak','같은 평균','둘 다 offspring을 남기지 않음','4.2는 2.5보다 커요.'],
+ ['Heritable large beak가 더 많은 offspring과 관련되면 예측은?','다음 세대에 large beak 관련 변이가 늘 수 있다.','모든 adult가 생애 중 large beak를 획득한다.','필요한 allele이 모든 개체에 자동 생성된다.','Population의 variation이 즉시 사라진다.','선택은 세대 사이 frequency를 바꿀 수 있어요.'],
+ ['환경에 따라 fitness 순위가 바뀔 수 있는 이유는?','같은 trait의 이점과 비용이 조건에 따라 다르다.','좋은 trait은 어느 조건에서도 항상 최고다.','Fitness는 신체 크기만 뜻한다.','환경은 reproduction과 관계없다.','같은 trait을 다른 환경에서 비교해요.'],
+ ['Hard seed 환경 후 phenotype 평균 변화만으로 모르는 것은?','그 변화가 다음 세대에 전달되는 genetic 차이인지','변화가 관측됐는지','측정한 trait 이름','두 평균의 차이','환경 효과와 유전 효과를 분리해야 해요.'],
+ ['“새가 필요해서 새 allele을 얻었다”를 고치면?','기존 variation에서 일부가 더 많은 offspring을 남겼을 수 있다.','자손이 필요를 예측해 allele을 만들었다.','환경이 모든 loci를 같은 방향으로 바꿨다.','Adult가 원하면 변이가 그대로 전달된다.','Variation의 발생과 differential reproduction은 별개예요.']
+ ],{
+ source:apBioChapter('Understanding Evolution','18-1-understanding-evolution'),
+ goal:'Heritable variation, 환경과 differential reproductive success를 연결해 selection을 설명한다.',
+ prompt:'Hard seed에서 두 beak 유형의 평균이 1.3과 4.1이고 soft seed에서는 4.2와 2.5예요. Hard seed의 차이를 계산하고 두 환경에서 fitness 순위를 비교하세요. Hard seed에서 다음 세대에 예상되는 변화와 그 조건을 설명하세요.',
+ answer:'2.8 offspring(1점). Hard seed에서 large가 높음(1점), soft seed에서 small이 높음(1점). Large beak 관련 trait 또는 alleles가 더 흔해질 수 있음(1점). 차이가 heritable하고 높은 reproduction과 연결돼야 함(1점).',
+ teach:'학생이 “새가 환경에 맞춰 진화했다”고 하면 동일한 개체를 추적한 그림과 여러 세대의 population 그림을 나란히 놓고, 어느 그림에서 frequency가 바뀌는지 설명하게 해요.'
+ },apSelection);
+
+addApLesson('natural-selection-patterns','Natural Selection',
+ 'Topic 7.2. Directional, stabilizing, disruptive selection이 trait distribution에 남기는 서로 다른 패턴을 해석해요.',
+ '한 환경에서 phenotype별 relative fitness 비교','Relative offspring (%)',100,[
+ ['Directional','Small 25, intermediate 60, large 95. 한쪽 extreme이 유리해요.',[['Small',25],['Intermediate',60],['Large',95]]],
+ ['Stabilizing','Small 38, intermediate 94, large 40. 중간 phenotype이 유리해요.',[['Small',38],['Intermediate',94],['Large',40]]],
+ ['Disruptive','Small 92, intermediate 45, large 88. 두 extremes가 중간보다 유리해요.',[['Small',92],['Intermediate',45],['Large',88]]]
+ ],[
+ ['1. 입력 분포와 fitness 분포를 구분해요','이 그래프는 처음에 각 phenotype을 가진 개체가 몇 마리였는지 보여주지 않아요. 각 phenotype이 다음 세대에 기여하는 상대적인 정도를 보여줘요.',
+ '처음에 흔한 phenotype과 가장 높은 fitness를 갖는 phenotype은 다를 수 있어요. 어떤 trait이 흔해지는지 예측하려면 시작 frequency와 trait의 heritability도 알아야 해요.'],
+ ['2. Directional selection','Trait의 한쪽 extreme이 더 높은 fitness를 보이면 같은 환경이 유지될 때 distribution의 평균이 그 방향으로 이동할 수 있어요. Large beak가 hard seed를 여는 데 유리한 경우를 떠올려요.',
+ '평균이 올라갔다고 항상 directional selection이 원인인 것은 아니에요. 새 집단과 유입, 환경에 따른 발달 차이 등도 평균을 바꿀 수 있어요. Phenotype별 reproductive data가 원인 판단에 필요해요.'],
+ ['3. Stabilizing과 disruptive selection','Stabilizing selection에서는 intermediate phenotype의 fitness가 양 끝보다 높아요. 평균이 거의 그대로인 상태에서 extremes가 줄어 variance가 작아질 수 있어요.',
+ 'Disruptive selection에서는 서로 다른 두 extreme phenotype의 fitness가 intermediate보다 높아요. 예를 들어 작은 씨와 큰 씨가 풍부하지만 중간 크기 beak는 어느 쪽에도 효율적이지 않은 가상 환경을 생각해요. Variation이 늘 수 있지만 이것만으로 새 species가 생겼다는 뜻은 아니에요.'],
+ ['4. Reproduction까지 들어가는 trait','Mate 선택이나 경쟁에서 Advantage가 생기면 sexual selection이 작용할 수 있어요. 눈에 띄는 trait이 mating success를 높이는 동시에 survival에 비용을 줄 수 있어요.',
+ 'Trait의 최종 효과를 보려면 mating 성과와 생존을 함께 추적해야 해요. Survival이 낮은 trait도 surviving individuals가 훨씬 더 많은 offspring을 남기면 다음 세대에서 늘 수 있어요.'],
+ ['5. 자료로 주장할 수 있는 범위','Disruptive 그래프에서 92와 88은 모두 45보다 높아요. 이 값으로 두 extremes에서 relative fitness가 높다는 주장을 할 수 있어요.',
+ '새 세대의 distribution을 그릴 때 초기 개체 수가 각 범주에서 같다는 가정을 명시해요. 중간 범주가 처음에 압도적으로 많다면 한 세대 뒤에도 절대 개체 수는 중간 쪽이 가장 많을 수 있어요.']
+ ],['평균만 보면 놓치는 것','양쪽 extreme이 함께 늘고 평균이 유지되면 어떤 분포 변화를 함께 봐야 하나요?','Variance나 histogram의 모양을 봐요. 평균만으로 두 extreme의 증가를 확인하기 어려워요.'],[
+ ['한쪽 extreme의 fitness가 가장 높으면?','Directional','Stabilizing','Disruptive','Random mating','Trait 평균이 한 방향으로 치우칠 수 있어요.'],
+ ['Intermediate가 두 extreme보다 높은 것은?','Stabilizing','Directional','Disruptive','Founder effect','중간 phenotype 쪽이 유리해요.'],
+ ['두 extremes가 중간보다 높은 것은?','Disruptive','Stabilizing','Directional만','Bottleneck','양 끝이 각각 더 많은 기여를 해요.'],
+ ['Disruptive에서 small과 intermediate의 차이는?','47 percentage points','45 percentage points','92 percentage points','137 percentage points','92−45 = 47이에요.'],
+ ['Stabilizing이 지속될 때 가능한 변화는?','Distribution의 variance가 감소한다.','중간값이 반드시 오른쪽으로 두 배 이동한다.','Two peaks가 무조건 만들어진다.','Extremes의 fitness가 반드시 같아진다.','중간은 유지되고 extremes가 줄 수 있어요.'],
+ ['Mate attraction이 좋아지지만 survival은 줄면 필요한 자료는?','최종 생존과 reproductive success','Trait 이름만','Population 면적만','Survival만 한 번 측정','비용과 번식 이점을 함께 봐요.'],
+ ['Fitness 그래프만으로 알 수 없는 것은?','처음 각 phenotype의 개체 수','어느 쪽 fitness index가 더 큰지','중간 phenotype의 상대 값','세 fitness 값의 순서','Initial frequency는 별도 자료예요.'],
+ ['Disruptive selection만 관측했을 때 적절한 주장은?','이 조건에서 extremes의 relative fitness가 더 높다.','새 species 두 개가 이미 형성됐다.','두 집단 사이 gene flow가 0이다.','중간 phenotype이 모두 사라졌다.','Speciation을 주장하려면 reproductive isolation 자료가 필요해요.']
+ ],{
+ source:apBioChapter('Adaptive Evolution','19-3-adaptive-evolution'),
+ goal:'Fitness와 trait distribution을 구분하고 selection의 세 패턴을 해석한다.',
+ prompt:'Small/intermediate/large의 fitness가 92/45/88이에요. Selection 형태와 수치 근거를 쓰세요. Heritability와 환경이 유지될 때 trait distribution의 변화 하나를 예측하고, 이 자료로 speciation을 확정하기 어려운 이유를 쓰세요.',
+ answer:'Disruptive selection(1점). Small 92가 intermediate 45보다 높음(1점). Large 88도 intermediate보다 높음(1점). Extremes의 상대 빈도나 variance가 증가할 수 있음(1점). Reproductive isolation 자료가 없음(1점).',
+ teach:'학생에게 같은 평균을 가진 종 모양과 양쪽 봉우리 그림을 비교하게 해요. “평균이 같으니 아무 일도 없었다”가 왜 성립하지 않는지 variance를 짚어 설명하게 해요.'
+ },apSelection);
+
+addApLesson('artificial-selection','Artificial Selection',
+ 'Topic 7.3. 사람들이 번식에 참여할 개체를 선택할 때 heritable traits의 분포가 어떻게 달라지는지 설명해요.',
+ '가상의 식용 plants에서 큰 seeds의 비율','Large-seed plants (%)',100,[
+ ['Generation 0','Selected line 30%, comparison line 30%. 처음 분포는 같아요.',[['Selected',30],['Comparison',30]]],
+ ['Generation 2','Selected 51%, comparison 33%.',[['Selected',51],['Comparison',33]]],
+ ['Generation 4','Selected 72%, comparison 35%. 마지막 간격은 37 percentage points예요.',[['Selected',72],['Comparison',35]]]
+ ],[
+ ['1. 누가 번식 기회를 정하나요?','Artificial selection에서는 사람이 바라는 trait을 가진 개체를 번식에 더 많이 이용해요. 큰 seeds를 만드는 plants만 다음 세대 부모로 정하는 상황을 생각해요.',
+ 'Natural selection과 공통으로 variation과 differential reproduction이 필요해요. Artificial selection에서는 사람이 선호하는 기준이 어떤 individuals를 번식시키는지 직접 좌우할 수 있어요.'],
+ ['2. 선택에 대한 반응에는 heritability가 필요해요','가장 큰 seed를 가진 parents를 골라도 그 크기가 전적으로 물 공급이나 토양 차이 때문이라면, 같은 환경에서 자란 다음 세대가 더 큰 phenotype을 보인다고 기대하기 어려워요.',
+ 'Seed size에 전달되는 genetic variation이 있다면 큰 phenotype을 가진 parents가 번식에 더 기여할 때 다음 세대의 평균이나 일정 기준을 넘는 비율이 바뀔 수 있어요.'],
+ ['3. 대조군과 시작 상태','두 lines 모두 generation 0에서 30%로 시작하고 같은 환경에서 자라요. Selected line은 큰 seeds를 낸 parents를 선택하지만 comparison line은 seed size에 따라 parents를 고르지 않는 모형이에요.',
+ 'Generation 4에서 차이는 72−35 = 37 percentage points예요. 변화량을 각각 보면 selected +42 points, comparison +5 points예요. 대조군도 조금 바뀔 수 있으므로 선택한 line 하나만 추적할 때보다 비교할 정보가 많아요.'],
+ ['4. 선택과 함께 달라질 수 있는 것','원하는 trait에 영향을 주는 genes가 다른 trait에도 영향을 주거나, 두 traits에 관여하는 loci가 linked되어 있으면 다른 trait이 같이 바뀔 수 있어요. 식용 plants의 seed 크기와 발아 시기 데이터를 함께 살펴보는 이유예요.',
+ '적은 수의 parents만 계속 사용하면 genetic diversity가 감소할 수 있어요. Climate나 재배 환경이 달라졌을 때 성과가 같은지 확인하려면 새로운 조건에서도 trait과 reproduction을 비교해요.']
+ ],['선택되지 않은 line도 변화해요','Comparison line이 30%에서 35%로 바뀌면 가능한 설명은?','Random sampling, 환경에 따른 phenotype 차이 등이 가능해요. 시작과 환경을 맞춘 독립 lines를 여러 개 비교하면 선택 효과를 보기 쉬워요.'],[
+ ['Artificial selection의 구분점은?','사람이 번식에 더 많이 기여할 개체를 선택한다.','환경이 phenotype을 전혀 바꾸지 못한다.','Heritable variation이 필요 없다.','개체가 얻은 모든 특징이 유전된다.','다음 세대 부모를 선택하는 기준을 보세요.'],
+ ['두 selection 방식의 공통점은?','Heritable variation에서 reproductive contribution이 달라진다.','사람이 반드시 존재한다.','Genetic variation이 항상 즉시 증가한다.','모든 descendants가 같은 phenotype이다.','세대 사이 변화에 관한 설명이에요.'],
+ ['Generation 4의 두 lines 차이는?','37 percentage points','42 percentage points','5 percentage points','107 percentage points','72−35 = 37이에요.'],
+ ['Selected line의 시작 대비 절대 증가는?','42 percentage points','37 percentage points','30 percentage points','72 percentage points','72−30 = 42예요.'],
+ ['큰 seed가 환경 때문에만 생긴 차이라면?','같은 환경의 offspring에서 선택 반응이 약할 수 있다.','Offspring 모두가 반드시 큰 seed를 만든다.','무조건 모든 alleles가 바뀐다.','Environment와 phenotype은 무관하다.','전달되는 variation이 중요해요.'],
+ ['Comparison line 선택에서 유지할 조건은?','비슷한 환경과 시작 상태, size에 따른 parent 선택은 하지 않음','Comparison만 전혀 다른 물과 온도 사용','모든 plants를 다른 세대에서 측정','처음과 끝의 기준을 바꿈','대조는 selection 방식의 차이를 분리해요.'],
+ ['원하는 trait 이외의 trait도 달라진 이유가 될 수 있는 것은?','Linkage 또는 pleiotropy','Allele가 없어서만','모든 offspring의 환경이 반드시 동일하지 않아서만','Population이 진화할 수 없어서','관련 traits가 함께 달라질 수 있어요.'],
+ ['소수의 부모만 오래 선택할 때 확인할 것은?','Genetic diversity','Seeds의 색만','꽃 이름만','염기 하나의 이름만','Parent 수와 variation 보존을 살펴요.']
+ ],{
+ source:apBioChapter('Understanding Evolution','18-1-understanding-evolution'),
+ goal:'Artificial selection의 원리와 대조군을 포함한 세대 자료를 해석한다.',
+ prompt:'두 lines가 30%에서 시작해 selected 72%, comparison 35%가 됐어요. 각 변화량을 구하세요. Explain 차이가 계속 나타나려면 trait에 어떤 성질이 있어야 하는지 설명하고, comparison line의 역할과 추가 측정 하나를 쓰세요.',
+ answer:'Selected +42 points(1점), comparison +5 points(1점). Trait variation이 어느 정도 heritable(1점). 비선택 상태의 변화와 비교해 selection 효과를 평가(1점). Genetic diversity 또는 correlated trait를 세대별 측정(1점).',
+ teach:'양쪽 모형에서 같은 종의 plants를 그리고, 어느 개체에 부모 표시를 붙이는지 학생이 선택하게 해요. 부모의 큰 seed가 물 때문일 경우와 유전되는 차이일 경우를 비교해 다음 세대를 각각 예측하게 해요.'
+ },apSelection);
+
+addApLesson('population-genetics','Population Genetics',
+ 'Topic 7.4. Allele frequency를 직접 계산하고, 같은 변화가 selection, genetic drift 또는 gene flow로 어떻게 생길 수 있는지 비교해요.',
+ '같은 diploid population의 가상 변화','Allele A frequency (%)',100,[
+ ['Initial population','AA 36, Aa 48, aa 16. 120/200 = 60%.',[['A',60],['a',40]]],
+ ['After bottleneck','무작위로 남은 10개체: AA 5, Aa 5, aa 0. A 15/20 = 75%.',[['A',75],['a',25]]],
+ ['After arrivals','이후 aa 5개체가 유입되어 교배에 참여한다고 가정해요. A 15/30 = 50%.',[['A',50],['a',50]]]
+ ],[
+ ['1. Gene pool에서 allele copies 세기','Diploid population의 한 autosomal locus에서 N개체에는 2N allele copies가 있어요. A의 frequency는 (2×AA 개체 수 + Aa 개체 수)/(2N)이에요.',
+ 'AA 36, Aa 48, aa 16이면 A copies는 72+48 = 120, 전체는 200이에요. A frequency 0.60, a frequency 0.40이에요. Aa frequency 0.48이나 dominant phenotype frequency 0.84와는 다른 값이에요.'],
+ ['2. Genetic drift는 무작위 표본 효과예요','번식에 기여하는 allele copies는 매 세대 유한한 표본이에요. Neutral alleles라도 우연히 많이 또는 적게 전달될 수 있어요. Population이 작을수록 이 차이가 비율에 더 크게 나타나는 경향이 있어요.',
+ 'Bottleneck은 기존 population의 크기가 크게 줄어드는 상황, founder effect는 소수 개체가 새 population을 시작하는 상황이에요. 둘 다 원래 집단의 allele 조합을 그대로 담지 못할 수 있어요.'],
+ ['3. Gene flow와 mutation','Gene flow는 populations 사이 이동과 번식을 통해 alleles가 전달되는 일이에요. 두 populations에서 allele 비율이 다르면 이동 후 섞일 때 지역 gene pool의 비율이 달라질 수 있어요.',
+ 'Mutation은 새로운 alleles가 생기는 경로예요. Selection과 drift는 존재하는 alleles의 비율도 바꿀 수 있어요. 같은 결과를 보고 어떤 과정이 있었는지 알려면 새 allele의 발생, 이동, survival이나 reproductive data를 찾아요.'],
+ ['4. 가상 사건을 계산하고 설명하기','Bottleneck에서는 살아남은 10개체에 A 15 copies가 있어 frequency가 75%예요. A가 살아남는 데 도움을 주었다는 가정 없이도 표본에 우연히 더 많을 수 있어요.',
+ 'aa 5개체가 도착해 번식 집단에 포함되면 A copies는 15로 같지만 total copies는 20에서 30이 돼 50%예요. Frequency는 분자만 바뀌어야 변하는 값이 아니에요.'],
+ ['5. Selection을 뒷받침하려면','여러 독립 populations에서 같은 환경에 놓였을 때 같은 heritable trait이 일관되게 더 많은 offspring을 남기면 selection 설명이 강화돼요. Drift라면 변화 방향이 replicate마다 다를 수 있어요.',
+ '한 population에서 세대별 frequency만 얻었다면 한 가지 process로 단정하지 않아요. Population size, migration, 환경 차이, phenotype별 reproduction을 함께 보고 가능한 설명을 좁혀요.']
+ ],['무작위와 유리함','Bottleneck 뒤 A가 60%에서 75%로 커졌어요. 무엇이 있어야 selection 가설을 더 직접적으로 검토할 수 있나요?','A 또는 관련 heritable phenotype에 따라 정상 조건에서 survival이나 offspring 수가 체계적으로 달랐는지 봐요.'],[
+ ['AA 36, Aa 48, aa 16의 A copies는?','120','84','36','200','2×36+48이에요.'],
+ ['Initial A frequency는?','0.60','0.36','0.48','0.84','120/200이에요.'],
+ ['작은 population에서 상대적으로 강해지기 쉬운 과정은?','Genetic drift','Alleles가 전부 새로 생기는 mutation만','Gene flow가 항상 증가','All populations가 동일해지는 현상','표본 오차가 비율에서 커질 수 있어요.'],
+ ['소수 개체가 새 population을 시작하는 효과는?','Founder effect','Bottleneck만','Directional selection만','Random mating','원래 gene pool 일부가 새 집단을 형성해요.'],
+ ['Bottleneck 뒤 A 15/20의 frequency는?','75%','60%','50%','15%','15 ÷ 20이에요.'],
+ ['aa 5개체 합류 후 A의 분자와 분모는?','15/30','25/30','15/20','20/30','A는 그대로, 전체는 10 copies 늘어요.'],
+ ['Population 사이 이동과 번식으로 allele이 전달되는 것은?','Gene flow','Drift만','Mutation만','Independent assortment만','Migration 뒤 reproductive contribution을 보세요.'],
+ ['한 allele이 증가했다는 사실만으로 확정하기 어려운 것은?','Natural selection이 유일한 원인이다.','Frequency가 달라졌다는 것','분자와 분모를 세었다는 것','두 값의 차이','Selection, drift, gene flow가 모두 frequency를 바꿀 수 있어요.']
+ ],{
+ source:apBioChapter('Population Genetics','19-1-population-evolution'),
+ goal:'Genotype count에서 allele frequency를 구하고 evolution의 서로 다른 메커니즘을 비교한다.',
+ prompt:'AA 5, Aa 5, aa 0인 집단의 A frequency를 계산하세요. aa 5개체가 번식 집단에 합류하면 어떻게 달라지나요? 두 과정 중 유입과 bottleneck의 작동 원리를 구분하고, selection을 추가로 평가할 지표를 쓰세요.',
+ answer:'15/20 = 0.75(1점). 합류 후 15/30 = 0.50(1점). 유입은 gene flow(1점). Bottleneck에선 allele copies가 작은 무작위 표본에 남을 수 있음(1점). Trait별 reproduction 또는 survival을 비교(1점).',
+ teach:'흰콩과 검은콩을 섞고 눈을 감고 몇 개만 남겨요. 원래 비율과 달라도 색이 유리해서 남았다는 증거인지 학생에게 묻고, 그 다음 다른 그릇에서 콩을 넣는 gene flow와 구분해요.'
+ },apSelection);
+
+addApLesson('hardy-weinberg','Hardy–Weinberg Equilibrium',
+ 'Topic 7.5. p와 q를 genotype 비율과 구분하고, 관측 자료로 equilibrium 모형의 예측을 검토해요.',
+ '같은 allele frequency인 가상 population의 genotype 비교','Genotype frequency (%)',70,[
+ ['Expected under HWE','p=0.60, q=0.40이면 AA 36%, Aa 48%, aa 16%.',[['AA',36],['Aa',48],['aa',16]]],
+ ['Observed near expectation','200개체의 74/92/34는 37%/46%/17%. 같은 p에서 기대값에 가까운 표본이에요.',[['AA',37],['Aa',46],['aa',17]]],
+ ['Observed heterozygote deficit','200개체의 92/56/52는 46%/28%/26%. p=0.60은 같아도 Aa가 20 percentage points 적어요.',[['AA',46],['Aa',28],['aa',26]]]
+ ],[
+ ['1. 두 식은 다른 대상을 세어요','한 diploid locus의 두 alleles를 A와 a로 두고, allele frequencies를 p와 q라고 해요. 두 alleles가 전부라면 p+q=1이에요. Random mating 모형에서 zygote는 두 부모로부터 allele을 한 copy씩 받으므로 expected genotype frequencies는 p², 2pq, q²예요.',
+ 'p²+2pq+q²=1에서 p²은 AA, 2pq는 Aa, q²은 aa예요. A가 첫 부모에서 오는 경우(pq)와 둘째 부모에서 오는 경우(qp)가 둘 다 heterozygote이므로 합이 2pq예요.'],
+ ['2. 어떤 가정을 사용하는지 확인해요','세대 사이 allele frequencies가 유지되는 기본 모형은 large population(무시할 만한 drift), random mating, selection 없음, migration 없음, mutation 없음이라는 조건을 둬요.',
+ 'Nonrandom mating은 heterozygote 비율을 바꿔도 같은 시점의 allele frequency가 그대로일 수 있어요. Genotype proportions가 모형의 예상과 맞지 않는다는 주장과, 세대 사이에 allele frequency가 바뀌었다는 주장을 구분해요.'],
+ ['3. 주어진 값에 맞게 계산을 시작해요','Genotype counts가 주어지면 q=(2×aa+Aa)/(2N)로 직접 구할 수 있어요. 모형의 성립을 가정하고 recessive phenotype frequency가 0.16만 주어졌다면 q²=0.16, q=0.40, p=0.60이에요.',
+ '0.16이 “aa의 비율”인지 “a allele의 비율”인지 확인해요. Allele a가 0.16이면 이미 q를 준 것이므로 제곱근을 취하지 않아요. Recessive phenotype을 aa로 읽는 계산은 표현형이 genotype을 정확히 반영한다는 가정도 필요해요.'],
+ ['4. 관측값과 기대값을 각각 그려요','200개체에서 observed AA 92, Aa 56, aa 52이면 A copies는 2×92+56 = 240, p=240/400=0.60이에요. 따라서 expected counts는 72, 96, 32입니다.',
+ 'Observed와 expected가 다르면 표본 오차를 고려해요. χ² = Σ(O−E)²/E = 400/72 + 1600/96 + 400/32 ≈ 34.72예요. 세 범주에서 합계 제약 하나와 자료에서 추정한 p 하나를 빼면 df=1이에요. α=0.05의 기준 3.84보다 커서 이 자료에서는 HWE genotype proportions 가설을 reject해요.'],
+ ['5. Reject한 다음에도 남는 질문','Heterozygote deficit은 nonrandom mating이나 서로 allele frequencies가 다른 subpopulations를 한 표본으로 합친 상황 등과 일치할 수 있어요. 단일 시점의 genotype 자료로 원인을 확정하지 않아요.',
+ '실제 allele frequency 변화가 궁금하면 같은 locus를 여러 세대에 걸쳐 표집해 p와 q를 비교해요. HWE 가설을 reject하지 못하더라도 모든 evolutionary forces가 없었다는 증명으로 읽지 않아요.']
+ ],['같은 p, 다른 2pq','Observed에서 p=0.60인데 Aa가 28%예요. p가 같다는 것과 HWE를 만족한다는 것이 왜 다른가요?','p는 A copies의 비율이에요. HWE는 주어진 p와 q가 random mating을 할 때의 genotype 조합 비율을 추가로 예측해요.'],[
+ ['p+q=1의 두 항은 무엇인가요?','Allele frequencies','Genotype frequencies 두 개만','Phenotypes의 절대 개체 수','Reproduction rates','두 alleles인 모형의 전체 copies 합계예요.'],
+ ['p=0.60, q=0.40에서 expected Aa는?','0.48','0.24','0.36','0.16','2pq = 2×0.60×0.40이에요.'],
+ ['HWE이고 recessive phenotype이 16%이면 q는?','0.40','0.16','0.60','0.84','q²=0.16이므로 제곱근이에요.'],
+ ['92 AA, 56 Aa, 52 aa의 p는?','0.60','0.46','0.28','0.74','(184+56)/400 = 0.60이에요.'],
+ ['200개체에서 p=0.60, q=0.40일 때 expected aa 수는?','32','80','52','16','0.16×200 = 32예요.'],
+ ['Observed Aa 56, expected 96이면 관측된 heterozygotes가 몇 개 부족한가요?','40개','20개','56개','152개','96−56 = 40개예요.'],
+ ['Nonrandom mating과 allele frequency는?','Genotype proportions가 달라져도 allele frequency는 같을 수 있다.','항상 p가 즉시 0이 된다.','Genotype proportions는 바뀔 수 없다.','p와 q의 합이 반드시 2가 된다.','같은 allele copies도 다르게 짝지어질 수 있어요.'],
+ ['χ²≈34.72, 기준 3.84라면 무엇을 말할 수 있나요?','이 표본은 HWE genotype 기대값과 유의하게 다르다.','Nonrandom mating만이 유일한 원인이다.','p가 전 세대에 비해 바뀌었다는 증거가 충분하다.','Evolutionary forces가 전혀 없다.','검정은 관측과 기대의 차이를 평가해요.']
+ ],{
+ source:apBioChapter('Population Evolution','19-1-population-evolution'),
+ goal:'Allele와 genotype frequencies를 계산하고 HWE의 예측과 검정 결과를 해석한다.',
+ prompt:'200개체에 92 AA, 56 Aa, 52 aa가 있어요. Calculate p와 q, expected counts와 χ². 기준값 3.84(df=1)를 사용해 모형을 평가하고, 이 자료로 한 가지 원인을 확정할 수 없는 이유를 설명하세요.',
+ answer:'p=0.60, q=0.40(1점). Expected 72 AA, 96 Aa, 32 aa(1점). χ²≈34.72(1점). 34.72>3.84라 HWE 기대값 가설 reject(1점). Nonrandom mating 또는 population structure 등 여러 원인이 가능하고 한 시점의 관측만으로 원인을 구분할 수 없음(1점).',
+ teach:'학생에게 p, p², 2pq를 각각 “무엇을 세니?”라고 묻고 allele card와 genotype pair를 동시에 그리게 해요. 0.16을 바로 q라고 적으면 그것이 allele인지 genotype인지 먼저 표시하게 하세요.'
+ },apSelection);
