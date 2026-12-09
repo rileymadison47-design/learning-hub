@@ -1998,3 +1998,258 @@ document.addEventListener('DOMContentLoaded', () => {
   panel.append(heading, question, details);
   document.getElementById('worksheet').append(panel);
 });
+
+const apEcology = { id:'ap-ecology', title:'Unit 8 · Ecology', lessons:[] };
+apUnits.push(apEcology);
+
+addApLesson('responses-environment','Responses to the Environment',
+ 'Topic 8.1. 내부·외부 cue가 행동과 생리 반응에 미치는 영향을 구분하고, 어떤 실험이 각 설명을 시험하는지 판단해요.',
+ '가상 woodlouse choice chamber에서 habitat 선택','Animals counted (out of 20)',20,[
+ ['Both sides moist','왼쪽 10, 오른쪽 10. 밝기와 온도를 동일하게 둔 대조예요.',[['Left',10],['Right',10]]],
+ ['Moist left, dry right','왼쪽 16, 오른쪽 4. 습한 쪽에 더 많이 모였어요.',[['Left',16],['Right',4]]],
+ ['Dry left, moist right','왼쪽 5, 오른쪽 15. 습한 쪽을 바꾸자 오른쪽에 더 많이 모였어요.',[['Left',5],['Right',15]]]
+ ],[
+ ['1. Cue → response → consequence','Organism은 light, temperature, sound나 다른 개체의 signal처럼 바깥에서 오는 정보를 감지하고, hunger나 dehydration처럼 내부 상태에도 반응해요. 같은 외부 cue에서도 내부 상태에 따라 반응이 달라질 수 있어요.',
+ 'Behavioral response는 움직임, 먹이 선택, mating display처럼 관측할 수 있는 행동 변화예요. Physiological response는 metabolism, water balance, respiration rate 같은 내부 조절의 변화예요. 더운 곳을 벗어나는 행동과 체내 열 조절 반응이 동시에 나타날 수 있어요.'],
+ ['2. 방향과 활동량이 다를 수 있어요','Taxis는 stimulus 쪽으로 또는 그 반대로 향하는 방향성 이동이에요. Kinesis는 조건에 따라 speed나 turning rate가 달라지는 행동으로, 반드시 stimulus 방향을 알아내는 것은 아니에요.',
+ '습한 쪽에서 움직임이 느려진 개체는 그곳에 더 오래 남을 수 있어요. Chamber 마지막 사진만으로 방향을 찾아 움직였는지, 위치에 따라 활동량이 달라졌는지 구분할 수 없어요. 시간에 따른 개체별 이동 경로가 도움이 돼요.'],
+ ['3. Communication과 행동의 원인','Visual displays, chemical cues, sounds는 다른 개체의 foraging, courtship 또는 경계 행동에 영향을 줄 수 있어요. Cue가 들어와 행동이 바뀌는 직접 과정과, 그 행동이 환경에서 survival이나 reproduction에 미치는 결과를 따로 설명해요.',
+ 'Day length 변화에 따라 flowering이나 migration의 timing이 달라지는 예에서는 cue 자체와 이후 유리한 계절 조건을 구분하세요. Day length 효과를 시험하려면 temperature와 food 같은 조건을 비교하거나 통제해요.'],
+ ['4. Choice chamber에서 독립 변수와 대조','가상 실험에서 humidity가 독립 변수, 일정 시간이 지난 뒤 어느 쪽에 있는지의 count가 종속 변수예요. Both-moist 대조와 moist side를 뒤집은 조건은 기존의 좌우 선호 설명을 검토해요.',
+ '같은 chamber 안의 동물은 서로 영향을 줄 수 있어요. 같은 그룹의 20마리를 chamber 20개와 같은 독립 반복으로 보지 말고 여러 chamber에서 그룹을 반복하세요. 활동량, 위치와 기간을 정해 두면 결과를 비교하기 쉬워요.']
+ ],['마지막 위치와 이동 경로','습한 쪽에 동물이 더 많았을 때 positive taxis와 낮은 movement speed 중 무엇을 관측했나요?','끝 위치 자료만으로 두 설명을 구분하기 어려워요. 처음 이동 방향과 조건별 speed·turning을 각각 기록해요.'],[
+ ['외부 cue의 예는?','Day length','근육의 ATP 상태','체내 dehydration만','혈당 자체','외부 환경의 신호와 내부 상태를 구분해요.'],
+ ['더운 곳에서 그늘로 이동하는 것은?','Behavioral response','DNA replication','Population drift','Species richness 변화','이동이라는 관측 행동이에요.'],
+ ['Taxis를 직접 지지하는 자료는?','Stimulus 방향으로 일관되게 움직이는 경로','Stimulus 쪽에서 활동량만 감소','Chamber의 색만 기록','개체 수를 기록하지 않음','방향성을 직접 봐요.'],
+ ['Moist left 조건에서 왼쪽 비율은?','80%','16%','20%','60%','16/20 × 100이에요.'],
+ ['Moist side를 바꾼 목적은?','좌우 편향과 humidity 효과를 구분','온도 변화를 두 배로 함','시간을 다른 단위로 바꿈','동물의 종을 바꿈','Moist 쪽을 따라 위치가 바뀌는지 봐요.'],
+ ['Both-moist 조건의 기능은?','Humidity 차이가 없을 때 기준으로 사용한다.','모든 개체가 이동할 수 없게 한다.','측정 시간을 무한히 늘린다.','재현성을 계산할 필요를 없앤다.','Baseline side preference를 비교해요.'],
+ ['독립 반복으로 가장 적절한 것은?','새 그룹으로 여러 choice chambers를 반복한다.','한 chamber 결과를 복사한다.','한 동물을 20번 세고 20개 독립 samples라고 부른다.','오른쪽에 온 동물만 뽑는다.','그룹 내 개체의 상호작용을 고려해요.'],
+ ['행동의 evolutionary 이점을 시험하려면?','행동별 survival이나 reproductive success를 비교한다.','동작 이름만 정한다.','한 번 본 위치만 기록한다.','모든 개체를 같은 방향으로 몰아넣는다.','행동 반응과 fitness consequence를 분리해요.']
+ ],{
+ source:apBioChapter('Behavioral Biology: Proximate and Ultimate Causes of Behavior','45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior'),
+ goal:'환경 cue와 organism response를 유형별로 연결하고 대조 조건을 해석한다.',
+ prompt:'Moist left에서 16/20, moist right에서 15/20이 각 moist side에 있었어요. 두 비율을 구하고 side reversal의 목적을 설명하세요. 방향성 이동과 습한 곳에서의 활동량 감소를 구분할 측정 두 가지를 쓰세요.',
+ answer:'80%(1점), 75%(1점). 좌우 선호보다 humidity를 따라 위치가 이동하는지 검토(1점). 이동 시작 방향이나 경로 기록(1점). 각 habitat에서 speed 또는 turning rate 비교(1점).',
+ teach:'실내에서 한쪽으로 계속 걸어간 경우와, 양쪽을 오가다 특정 구역에서 오래 멈춘 경우의 그림을 학생에게 보여주세요. 마지막 위치가 같아도 행동 메커니즘이 다른지 설명하게 해요.'
+ },apEcology);
+
+addApLesson('energy-flow-ecosystems','Energy Flow Through Ecosystems',
+ 'Topic 8.2. GPP, NPP, trophic transfer efficiency를 계산하고 energy flow와 matter cycling을 구분해요.',
+ '가상 생산자의 생산량과 respiration 비교','Energy (kJ/m²/year)',1400,[
+ ['Reference','GPP 1200, producer respiration 500, NPP 700.',[['GPP',1200],['Respiration',500],['NPP',700]]],
+ ['Less light','GPP 780, respiration 420, NPP 360.',[['GPP',780],['Respiration',420],['NPP',360]]],
+ ['Warmer model','GPP 1200, respiration 740, NPP 460. 같은 GPP에서도 NPP가 감소해요.',[['GPP',1200],['Respiration',740],['NPP',460]]]
+ ],[
+ ['1. Producers와 소비자의 에너지원','Photosynthetic primary producers는 빛에너지를 organic molecules에 저장해요. 일부 ecosystems에서는 chemosynthetic producers가 inorganic compounds의 산화에서 얻는 에너지로 organic matter를 만들 수 있어요.',
+ 'Food web의 화살표는 보통 resource에서 consumer를 향해요. 화살표가 grass → rabbit → fox라면 energy와 matter가 먹이에서 먹는 개체로 전달되는 경로를 그린 거예요. Omnivore는 먹이에 따라 여러 trophic levels에 놓일 수 있어요.'],
+ ['2. GPP와 NPP를 같은 단위로 계산','Gross primary productivity(GPP)는 producers가 carbon fixation을 통해 저장한 전체 에너지 또는 carbon의 시간당 양이에요. Producers 자체의 respiration(R)을 빼면 net primary productivity(NPP)가 됩니다.',
+ 'NPP = GPP − R. Reference의 NPP는 1200−500 = 700 kJ/m²/year예요. Warmer model에는 GPP가 그대로지만 R이 740으로 커져 NPP는 460이에요. Biomass는 어느 시점의 stock이고 productivity는 시간에 따른 rate예요.'],
+ ['3. 다음 trophic level로 전달되는 비율','Producers의 NPP가 700이고 primary consumers의 생산이 84라면 transfer efficiency는 84/700 × 100 = 12%예요. 같은 단위와 기간의 production을 비교해요.',
+ '모든 biomass가 먹히거나 소화되는 것은 아니고, 소비한 에너지 일부는 respiration과 활동에 쓰여 heat로 퍼져요. 한 단계의 약 10%라는 값은 교과서의 근사치이고 모든 ecosystem의 고정 법칙은 아니에요.'],
+ ['4. Decomposers와 matter cycling','Detritus와 waste에는 여전히 chemical energy와 nutrients가 있어요. Decomposers가 이를 이용하면 nutrients가 다른 형태로 돌아와 producers가 다시 사용할 수 있어요.',
+ 'Energy가 ecosystem으로 들어와 여러 과정을 지나 heat로 나가는 방향과 carbon이나 nitrogen이 여러 reservoirs를 오가는 방향을 따로 그려요. 분해자가 nutrient를 돌려주더라도 이미 환경에 퍼진 heat를 primary productivity로 그대로 되돌리는 것은 아니에요.'],
+ ['5. 식품망의 간접 효과','Producer의 NPP가 줄면 consumers에 제공되는 biomass 생산도 줄 수 있어요. 하지만 다른 food sources, immigration이나 feeding efficiency 등이 있으면 일부 consumers가 바로 감소하지 않을 수 있어요.',
+ '같은 GPP에서 respiration만 높아질 때 NPP가 줄어드는 원리와, 그 감소가 특정 species까지 전달되려면 어떤 food web 연결이 필요한지 단계별로 적어 보세요.']
+ ],['Stock과 rate','어느 날 biomass가 높은 숲 A가 같은 해 NPP도 더 높다고 말할 수 있나요?','Biomass는 쌓여 있는 양이고 NPP는 기간당 새 생산이에요. 성장과 respiration 또는 biomass 변화율 자료를 따로 봐요.'],[
+ ['NPP의 식은?','GPP − producer respiration','GPP + producer respiration','Respiration − GPP','Consumer biomass ÷ GPP','Producers가 저장한 양에서 자신의 사용량을 빼요.'],
+ ['Reference NPP는?','700 kJ/m²/year','1200 kJ/m²/year','500 kJ/m²/year','1700 kJ/m²/year','1200−500 = 700이에요.'],
+ ['Warmer model의 NPP 감소량은?','240 kJ/m²/year','460 kJ/m²/year','740 kJ/m²/year','280 kJ/m²/year','700−460 = 240이에요.'],
+ ['Consumer production 84, producer NPP 700의 efficiency는?','12%','10%','16%','84%','84/700 × 100이에요.'],
+ ['Food web에서 화살표 방향의 일반적 뜻은?','먹이 → 소비자','포식자 → 반드시 먹이 방향','항상 오른쪽으로만','공통 조상 방향','에너지와 물질이 이동하는 방향이에요.'],
+ ['Matter와 energy에 관한 옳은 설명은?','Nutrients는 순환할 수 있고 energy 일부는 heat로 퍼진다.','Energy와 nutrients가 완전히 같은 방식으로 되돌아온다.','Heat는 모두 producers가 그대로 다시 쓴다.','Decomposers는 nutrients를 사용할 수 없다.','원소의 흐름과 에너지의 흐름을 따로 봐요.'],
+ ['Biomass가 큰데 productivity가 낮을 수 있는 이유는?','Stock과 단위 시간당 rate는 다르다.','두 지표는 정의가 같다.','Biomass는 언제나 0이다.','Rate는 시간을 포함하지 않는다.','축의 단위를 먼저 확인해요.'],
+ ['10% transfer rule의 해석은?','조건에 따라 달라지는 근사 예다.','어떤 ecosystem에서도 정확히 10% 고정','분해자는 항상 100%의 에너지를 되돌림','비율은 trophic levels 사이에 계산할 수 없다.','실제 자료로 efficiency를 계산해요.']
+ ],{
+ source:apBioChapter('Energy Flow through Ecosystems','46-2-energy-flow-through-ecosystems'),
+ goal:'NPP와 trophic transfer efficiency를 계산하고 food web에서 에너지와 물질을 설명한다.',
+ prompt:'두 조건 GPP는 모두 1200, producer respiration은 500과 740이에요. 두 NPP를 계산하고 차이의 원인을 설명하세요. 첫 조건 consumer production이 84라면 efficiency를 구하고 나머지 에너지의 경로 한 가지를 제시하세요.',
+ answer:'700(1점), 460 kJ/m²/year(1점). 같은 GPP에서 producer respiration이 더 큼(1점). 84/700×100=12%(1점). Respiration에서 heat로 퍼짐, 먹히지 않은 biomass 또는 waste로 detrital pathway에 들어감 중 하나(1점).',
+ teach:'700개의 생산량 단위 중 84개만 consumer biomass가 된다고 표시해요. 남은 부분을 “사라짐”으로 표시하면, 학생에게 heat·unused biomass·waste라는 다른 화살표를 추가하도록 해요.'
+ },apEcology);
+
+addApLesson('population-ecology','Population Ecology',
+ 'Topic 8.3. Birth, death, immigration과 emigration으로 population size 변화를 계산하고, population을 어떻게 세는지 알아봐요.',
+ '한 해 동안 가상 population의 유입과 유출','Individuals per year',70,[
+ ['Growing year','Births 48, deaths 22, immigration 9, emigration 5. Net +30.',[['Births',48],['Deaths',22],['Immigration',9],['Emigration',5]]],
+ ['Balanced year','Births 30, deaths 28, immigration 7, emigration 9. Net 0.',[['Births',30],['Deaths',28],['Immigration',7],['Emigration',9]]],
+ ['Declining year','Births 26, deaths 40, immigration 4, emigration 11. Net −21.',[['Births',26],['Deaths',40],['Immigration',4],['Emigration',11]]]
+ ],[
+ ['1. Population과 측정 범위','Population은 같은 species가 특정 공간과 시간에 이루는 집단이에요. Population size(N)는 개체 수, density는 단위 면적이나 부피당 개체 수예요. 60개체가 3 ha에 있으면 20 individuals/ha예요.',
+ 'Dispersion은 개체가 공간에 어떻게 배치됐는지예요. 물가에 모이면 clumped, territory 간 간격이 비슷하면 uniform, 독립적인 위치라면 random에 가까울 수 있어요. 평균 density가 같아도 배치는 다를 수 있어요.'],
+ ['2. Births와 이동을 포함한 수지','한 기간의 ΔN = births − deaths + immigration − emigration이에요. Growing year에는 48−22+9−5 = +30이고, N이 처음 200이면 끝은 230이에요. Balanced year에도 births나 movement가 멈춘 것이 아니라 net 변화가 0이에요.',
+ 'Per capita change와 total change를 구분해요. 시작 N이 200이고 연간 +30이면 시작 개체당 연간 순증가율은 0.15/year예요. 같은 +30이라도 시작 N이 100인 경우 상대 변화가 더 커요.'],
+ ['3. 다 세기 힘들면 표본을 사용해요','고정된 plants에는 quadrats를 여러 위치에 배치해 단위 면적당 평균을 추정할 수 있어요. Cluster가 강한 species라면 접근하기 쉬운 한 지점만 세는 표본이 편향될 수 있어요.',
+ '이동하는 animals의 표본에는 mark–recapture의 개념을 써요. 처음 marked M, 두 번째 sample C, 그 안에서 previously marked R이면 N≈MC/R. R이 작아지면 marked 개체의 비율이 낮으므로 집단 추정값은 커져요.'],
+ ['4. Mark–recapture의 가정과 오류','M=40, C=50, R=10이라면 N≈200이에요. Mark가 유지되고, 첫 표식 집단이 잘 섞이며, marked와 unmarked animals의 포획 가능성이 비슷하고, 두 관측 사이에 큰 유입이나 유출이 없다고 가정해요.',
+ '표시가 사라지면 R을 실제보다 낮게 세고 N을 과대추정할 수 있어요. 반대로 marked animals가 다시 쉽게 잡히면 R이 커져 N을 과소추정할 수 있어요. 공식 앞에 어떤 과정이 표본을 왜곡했는지 설명해요.'],
+ ['5. Life history와 시점','Age structure에서 아직 번식하지 않는 cohort가 많으면 해당 cohort가 성숙할 때 population이 더 성장할 수 있어요. 현재의 단기 birth rate 하나로 미래를 단정하지 않아요.',
+ 'Survivorship curve는 cohort 중 나이에 따라 남아 있는 비율을 보여줘요. 어린 시기에 사망이 집중된 경우와 나이가 들수록 급감하는 경우는 같은 평균 개체 수를 보더라도 관리나 population 예측의 근거가 달라요.']
+ ],['작은 R의 영향','조건이 그대로인데 marks가 일부 사라져 R을 10 대신 5로 읽으면 추정값은 어떻게 달라지나요?','40×50/5 = 400으로 커져요. 표식 종류가 분모에 들어간다는 점과 과대추정 방향을 함께 설명해요.'],[
+ ['60 individuals가 3 ha에 있으면 density는?','20 individuals/ha','180 individuals/ha','60 individuals/ha','3 individuals/ha','개체 수를 면적으로 나눠요.'],
+ ['Resource 주변에 개체가 몰린 dispersion은?','Clumped','Uniform','Random만','Exponential','공간적인 배치를 나타내요.'],
+ ['Growing year의 net change는?','+30','+26','+31','+84','48−22+9−5 = 30이에요.'],
+ ['Declining year의 net change는?','−21','+21','−14','−29','26−40+4−11이에요.'],
+ ['M=40, C=50, R=10일 때 estimate는?','200','20','90','400','MC/R을 적용해요.'],
+ ['Marks가 사라지면 보통 어떤 방향의 편향이 생기나요?','R이 작아져 N을 과대추정','R이 커져 N을 과소추정','R이 작아져 N도 작아짐','어떤 값도 변하지 않음','Marked fraction이 낮은 것으로 잘못 읽어요.'],
+ ['식물 population의 대표성 높은 표집은?','여러 공간의 quadrats를 대표성 있게 배치','가장 조밀한 한 곳만 사용','Path 옆만 항상 선택','0개체인 quadrats를 제외','표본 위치가 결과에 영향을 줄 수 있어요.'],
+ ['Balanced year ΔN=0의 뜻은?','Births와 immigration의 합이 deaths와 emigration의 합과 같다.','모든 births와 deaths가 0이다.','Population size가 0이다.','Immigration이 금지됐다.','Net change와 individual flows를 분리해요.']
+ ],{
+ source:apBioChapter('Population Demography','45-1-population-demography'),
+ goal:'Population size 변화와 sampling estimates를 계산하고 가정의 위반 효과를 설명한다.',
+ prompt:'처음 200개체, 연간 births 48, deaths 22, immigration 9, emigration 5일 때 ΔN과 끝 N을 구하세요. M=40/C=50/R=10인 추정값을 계산하세요. Mark loss가 R과 estimate에 미치는 영향을 각각 쓰세요.',
+ answer:'ΔN +30(1점), 끝 N 230(1점). Estimate 200(1점). Mark loss는 R을 낮게 셈(1점). 분모가 작아져 N을 과대추정(1점).',
+ teach:'시작 개체 20개를 카드로 놓고 들어오는 카드와 빠지는 카드를 실제로 옮기게 해요. “순변화 0”이라는 결과가 이동이나 출생이 없었다는 뜻인지 학생에게 물어요.'
+ },apEcology);
+
+addApLesson('density-populations','Effect of Density on Populations',
+ 'Topic 8.4. Exponential과 logistic growth를 수치로 비교하고 density가 커질 때 어떤 feedback이 작동하는지 설명해요.',
+ 'r=0.40/year, K=500인 가상 집단의 성장','Population growth (individuals/year)',210,[
+ ['N = 100','Exponential 40, logistic 32.',[['Exponential',40],['Logistic',32]]],
+ ['N = 250','Exponential 100, logistic 50. 이 logistic 모형에서 성장량이 가장 큰 N이에요.',[['Exponential',100],['Logistic',50]]],
+ ['N = 450','Exponential 180, logistic 18. N이 K에 가까워져 logistic growth가 감소해요.',[['Exponential',180],['Logistic',18]]]
+ ],[
+ ['1. Exponential growth: 같은 per-capita rate','자원이 충분하고 제한이 약한 단순 모델에서 dN/dt=rN이에요. r은 per capita growth rate, dN/dt는 population 전체가 시간당 늘어나는 양이에요.',
+ 'r=0.40/year에서 N이 100이면 40/year, 250이면 100/year예요. r이 같아도 번식에 참여하는 개체가 많으면 전체 변화량이 커져요. J-shaped curve는 이런 모델이 지속될 때의 모양이에요.'],
+ ['2. Logistic growth와 carrying capacity','Logistic model은 dN/dt=rN(1−N/K)예요. K는 주어진 조건에서 환경이 장기적으로 지탱할 수 있는 규모를 나타내는 모형의 parameter예요. N이 작을 때는 보정항이 1에 가깝고, N이 K에 가까워지면 0에 가까워요.',
+ 'N=250, K=500에서 0.40×250×(1−0.5)=50/year예요. N=450에서는 180×0.1=18/year예요. N=K에서는 net growth 0, N>K이면 이 단순 모형의 net growth는 음수예요.'],
+ ['3. Absolute rate의 최고점과 K','Logistic 모형에서 absolute dN/dt가 최대인 곳은 N=K/2예요. 아주 작은 N에서는 resources가 충분해도 증가에 기여하는 개체 수가 적고, 큰 N에서는 density limitation이 강해요.',
+ 'Per capita rate r(1−N/K)는 N이 커질수록 낮아져요. Absolute rate가 K/2에서 최대라는 결론과 per capita rate가 어디에서 높은지 구분하세요. Graph의 x축이 time인지 N인지도 확인해요.'],
+ ['4. Density-dependent와 density-independent','Crowding으로 자원 경쟁이 커지거나 disease가 더 잘 전파되는 상황은 density-dependent factor의 예예요. 이런 요인으로 N이 클 때 개체당 births가 줄거나 deaths가 늘면 negative feedback이 될 수 있어요.',
+ 'Storm이나 sudden freeze는 개체 밀도에 비교적 직접 의존하지 않는 요인의 예예요. 실제 영향은 shelter와 밀도가 함께 좌우하기도 하므로 같은 disturbance가 다른 densities에서 개체당 영향을 어떻게 바꾸는지 비교해요.'],
+ ['5. 실제 K는 달라질 수 있어요','Rainfall과 habitat 면적이 변하면 자원 공급이 달라져 K 또한 바뀔 수 있어요. Breeding season의 지연이나 시간차가 있으면 population이 K를 잠시 넘었다가 내려가거나 진동할 수 있어요.',
+ 'S-shaped logistic curve는 특정 가정을 둔 모델이에요. 실제 자료에서 plateau가 보이면 자원, 이동, 계절과 관측 기간을 함께 확인하고 단 한 시점의 count를 정확한 K로 고정하지 않아요.']
+ ],['K와 최고 성장량','K가 500이면 logistic model의 absolute growth peak는 어느 N이고, N=K에서는 어떤 일이 일어나나요?','N=250에서 maximum, N=500에서는 net growth 0이에요. 0은 births와 deaths가 모두 멈췄다는 뜻이 아니에요.'],[
+ ['Exponential growth equation은?','dN/dt=rN','dN/dt=r/N','dN/dt=K−r','dN/dt=N/K','Per capita growth rate에 N을 곱해요.'],
+ ['Logistic 보정항은?','1−N/K','1+N/K','r+K','N²만','N이 K에 접근하면 낮아져요.'],
+ ['N=250, K=500, r=.4의 logistic growth는?','50/year','100/year','25/year','200/year','.4×250×.5예요.'],
+ ['N=450에서 logistic과 exponential의 차이는?','162/year','198/year','180/year','18/year','180−18 = 162예요.'],
+ ['단순 logistic 모형에서 N=K이면?','Net growth 0','Maximum absolute growth','Birth와 death 둘 다 반드시 0','성장률이 r의 두 배','보정항이 0이 돼요.'],
+ ['N이 늘 때 per capita logistic rate는?','감소','항상 증가','무조건 일정','K/2에서만 0','r(1−N/K)를 봐요.'],
+ ['Density-dependent factor의 예는?','Crowding에 따른 food competition','밀도와 무관한 급작스러운 폭풍만','날짜의 숫자','구역 이름','개체당 효과가 density에 따라 변해요.'],
+ ['K가 시간에 따라 달라질 수 있는 원인은?','Rainfall과 resources 변화','K는 측정한 종의 고정 이름','Population은 자원 영향 없음','K는 DNA sequence 그 자체','환경이 제공하는 지탱 능력이 달라질 수 있어요.']
+ ],{
+ source:apBioChapter('Environmental Limits to Population Growth','45-3-environmental-limits-to-population-growth'),
+ goal:'Exponential·logistic growth를 계산하고 density-dependent regulation을 해석한다.',
+ prompt:'r=.4/year, K=500에서 N=450의 exponential와 logistic dN/dt를 구하세요. 두 값이 다른 이유와 logistic absolute growth가 최대인 N을 쓰세요. 자원 감소가 K를 어떻게 바꿀지 예측하세요.',
+ answer:'180/year(1점), 18/year(1점). Logistic의 1−N/K=0.1이 density limitation을 반영(1점). Maximum N=K/2=250(1점). 자원 감소 시 다른 조건이 같으면 K가 낮아질 수 있음(1점).',
+ teach:'N을 x축에 놓고 total rate와 per capita rate를 각각 그려 보여 주세요. “인구가 가장 많을 때 가장 빨리 늘어난다”는 말이 어느 모델에서는 맞고 어느 모델에서는 틀리는지 근거를 붙여 설명하게 해요.'
+ },apEcology);
+
+addApLesson('community-ecology','Community Ecology',
+ 'Topic 8.5. Species interactions의 부호와 trophic cascade의 간접 효과를 자료를 읽으며 구분해요.',
+ '가상 연안 food web에서 predator와 kelp 비교','Relative abundance (model index)',100,[
+ ['Reference','Predator 46, grazer 48, kelp 62.',[['Predator',46],['Grazer',48],['Kelp',62]]],
+ ['Fewer predators','Predator 14, grazer 82, kelp 29.',[['Predator',14],['Grazer',82],['Kelp',29]]],
+ ['Predator recovery','Predator 61, grazer 32, kelp 79. Grazer가 감소하고 kelp가 증가해요.',[['Predator',61],['Grazer',32],['Kelp',79]]]
+ ],[
+ ['1. Community에서는 다른 species가 만나요','Community는 한 곳에 있는 여러 populations와 그 상호작용을 봐요. Ecosystem은 여기에 light, nutrients, climate처럼 abiotic 환경과 그 사이 물질·에너지 흐름도 포함해요.',
+ '두 species 상호작용의 +/− 표시는 survival 또는 reproduction 같은 생물학적 성과의 상대 효과를 말해요. 각 sign을 사용할 때 무엇을 비교했고 어느 시점에 기록했는지 적어 두면 해석이 정확해져요.'],
+ ['2. 상호작용의 부호','Interspecific competition은 제한된 자원을 함께 쓰는 두 species에 −/− 효과를 줄 수 있어요. Predation, herbivory, parasitism은 한쪽 +, 다른 쪽 −로 나타낼 수 있고 지속 시간과 방식이 달라요.',
+ 'Mutualism은 +/+, commensalism은 +/0이에요. +/0의 0은 측정 가능한 영향이 관찰되지 않았다는 설명이어서 환경이나 평가 지표가 바뀌면 다른 결과가 나올 수 있어요.'],
+ ['3. Competition과 niche','Fundamental niche는 다른 생물과의 제한적 상호작용을 제외하고 이용할 수 있는 조건·자원 범위예요. Realized niche는 실제 생물 관계와 환경에서 사용하는 범위를 나타내요.',
+ '같은 제한 자원을 같은 방식으로 계속 요구하면 competitive exclusion이 일어날 수 있어요. Resource partitioning으로 먹이 크기, 서식 높이, 활동 시간을 다르게 사용하면 경쟁을 줄이며 공존할 수 있어요.'],
+ ['4. Trophic cascade: 효과를 두 링크로 나누기','Predator가 grazers를 먹으면 grazer 수가 낮아질 수 있어요. Grazer가 kelp를 먹는 관계가 있으므로 grazer 감소는 kelp에서 grazing pressure를 줄일 수 있어요. Predator가 kelp를 직접 돕지 않아도 전체 효과는 양수일 수 있어요.',
+ '가상 자료에서 predator 14→61, grazer 82→32, kelp 29→79예요. 이 패턴은 top-down cascade와 일치하지만 온도, nutrients 같은 변화까지 평가해야 해요. Nutrient availability가 먼저 producer에 영향을 주고 위쪽으로 전달되는 bottom-up 경로도 가능해요.'],
+ ['5. Keystone species와 데이터의 한계','Keystone species는 abundance에 비해 community의 구조에 큰 영향을 주는 species예요. Abundance가 가장 큰 producer가 자동으로 keystone인 것은 아니에요.',
+ '여러 비교 site에서 해당 species 유무에 따른 변화의 크기와 다른 conditions의 차이를 확인해요. 단일 시점 상관뿐 아니라 여러 시점에서 효과 방향이 예측과 일치하는지를 살펴봐요.']
+ ],['화살표 두 개 곱하기','Predator가 grazer를 감소시키고 grazer가 kelp를 감소시켜요. Predator가 kelp에 미치는 간접 효과는?','두 번의 음의 효과를 연결하면 kelp에는 양의 간접 효과가 가능해요.'],[
+ ['Community에 해당하는 것은?','같은 지역의 여러 종 populations와 그 상호작용','한 종의 개체만','모든 abiotic 요소만','특정 chromosome의 alleles','Ecosystem에는 abiotic 환경까지 포함해요.'],
+ ['Competition의 일반적 부호는?','−/−','+/+','+/0','+/−','제한 자원을 함께 써 각자의 성과가 줄 수 있어요.'],
+ ['Mutualism의 부호는?','+/+','−/−','+/0','+/−','두 species 모두 이점을 얻는 관계예요.'],
+ ['Realized niche가 줄어드는 이유가 될 수 있는 것은?','경쟁자가 일부 자원을 더 많이 사용한다.','대상 species의 분류 이름 길이가 바뀐다.','모든 species가 항상 같은 자원을 쓴다.','Density가 절대로 영향 없음','실제 이용 범위는 interactions의 영향을 받아요.'],
+ ['Predator recovery에서 grazer의 감소량은?','50 index units','32 index units','82 index units','114 index units','82−32 = 50이에요.'],
+ ['Predator recovery와 함께 kelp가 증가한 가설은?','Grazer 감소로 grazing pressure가 낮아졌다.','Kelp가 predator를 직접 먹었다.','Grazer가 더 강하게 kelp를 먹었다.','Kelp의 nutrients가 반드시 0이 됐다.','Predator의 간접 효과를 두 단계로 그려요.'],
+ ['Keystone species를 찾는 기준은?','Abundance에 비해 community 효과가 크다.','Count가 언제나 가장 크다.','모든 species와 직접 먹이 관계가 있다.','생태계에서 가장 작은 조직을 가진다.','상대적인 기능적 영향이 기준이에요.'],
+ ['Bottom-up 설명의 예는?','Nutrients 증가가 producers를 늘리고 consumers에 영향을 준다.','Predator가 늘어 herbivores가 감소한다.','특정 predator 제거 시 cascade만 일어난다.','생물들이 항상 서로 독립적이다.','자원에서 위 trophic levels로 전달돼요.']
+ ],{
+ source:apBioChapter('Community Ecology','45-6-community-ecology'),
+ goal:'Species interactions의 부호를 설명하고 trophic cascade 자료를 해석한다.',
+ prompt:'Predator가 14에서 61, grazer가 82에서 32, kelp가 29에서 79가 됐어요. Grazer와 kelp의 change를 계산하고 가능한 cascade를 설명하세요. 이 자료를 해석할 때 함께 확인할 abiotic 변수 하나를 쓰세요.',
+ answer:'Grazer −50 index units(1점), kelp +50(1점). Predator 증가가 grazer를 감소시킴(1점). Grazing 감소가 kelp 증가에 기여할 수 있음(1점). Nutrients, temperature 또는 light 등 적절한 변수 하나(1점).',
+ teach:'그림에 predator→grazer−, grazer→kelp−를 각각 붙이고 둘을 직접 이어서 읽게 해요. 다음에는 nutrient→kelp+를 추가해 같은 kelp 변화의 대안 원인을 설명하게 해요.'
+ },apEcology);
+
+addApLesson('biodiversity','Biodiversity',
+ 'Topic 8.6. Richness와 evenness를 분리하고 Simpson diversity index로 같은 종 수의 두 community를 비교해요.',
+ 'Species 수는 같은 가상 community의 Simpson diversity','Simpson diversity (%)',100,[
+ ['Even community','4종이 각각 25/25/25/25. D = 0.75.',[['D × 100',75]]],
+ ['Moderately uneven','Counts 50/20/20/10. D = 0.66.',[['D × 100',66]]],
+ ['Dominated community','Counts 70/10/10/10. D = 0.48. Richness는 여전히 4예요.',[['D × 100',48]]]
+ ],[
+ ['1. Biodiversity의 세 수준','Genetic diversity는 population 또는 species 내부의 variation, species diversity는 community 안의 species 구성, ecosystem diversity는 한 지역의 habitat과 ecological systems의 다양성을 봐요.',
+ 'Species richness는 서로 다른 종의 개수예요. Evenness는 각 종의 개체 수가 얼마나 고르게 분포하는지예요. 두 지점에서 같은 네 종을 보더라도 한 종이 대부분이면 다른 다양성 값을 얻을 수 있어요.'],
+ ['2. Simpson diversity index 계산','여기서는 D = 1−Σ(nᵢ/N)²를 사용해요. nᵢ는 species i의 count, N은 총 개체 수예요. 네 종이 25개체씩이면 D=1−4×(0.25)²=0.75예요.',
+ '70/10/10/10이면 D=1−(0.70²+3×0.10²)=0.48이에요. 이 공식의 비율은 복원추출 모형에서 무작위 두 개체가 다른 종일 확률로 읽을 수 있어요. 책마다 Simpson index를 다른 방식으로 표기하기도 하므로 식과 해석을 함께 확인해요.'],
+ ['3. Diversity가 기능에 기여할 때','한 species가 disturbance에 영향을 받아도 비슷한 ecological function을 수행하는 다른 species가 그 역할을 일부 유지할 수 있어요. Species의 환경 반응이 서로 다르면 한 곳의 기능이 동시에 크게 줄 가능성이 낮아질 수 있어요.',
+ '높은 richness가 모든 상황의 높은 resistance나 resilience를 보장하지 않아요. Resistance는 perturbation 직후 변화가 작다는 것, resilience는 변화 뒤 돌아오는 정도나 속도예요. 시간 자료에서 두 성질을 따로 판단해요.'],
+ ['4. 표본 크기와 검출 가능성','이 모델은 각 community에서 개체 100개를 센 조건이에요. 조사 면적이나 조사 시간이 다르면 드문 종의 발견 여부가 달라져 richness 비교가 불공정해질 수 있어요.',
+ '비슷한 크기의 quadrats와 관측 시간을 여러 위치에서 사용하고, 발견하기 어려운 species를 놓칠 가능성을 고려해요. Diversity index 하나로 특정 rare species가 보존됐는지나 community 기능이 유지됐는지 곧바로 알 수는 없어요.']
+ ],['Richness와 evenness 분리','두 지역에 4종씩 있고 D가 .75와 .48이라면 어느 지표가 차이를 설명하나요?','Richness가 같으므로 modeled counts의 evenness 차이가 D의 차이에 기여해요.'],[
+ ['Species richness의 정의는?','서로 다른 species 수','전체 개체 수만','Salinity 수준','Genome length','종 수와 개체 수를 따로 세어요.'],
+ ['70/10/10/10과 25/25/25/25의 richness는?','둘 다 4','앞은 1, 뒤는 4','앞은 70, 뒤는 25','둘 다 100','개체 수의 분포는 달라요.'],
+ ['Balanced 25/25/25/25의 D는?','0.75','0.25','1.00','0.50','1−4×.25²예요.'],
+ ['Dominated community의 D는?','0.48','0.52','0.70','0.10','1−(.49+.03)=.48이에요.'],
+ ['Moderately uneven과 dominated의 index 차이는?','0.18','0.27','0.12','1.14','.66−.48 = .18이에요.'],
+ ['Resistance를 확인하는 자료는?','Disturbance 직후 기능이 얼마나 변했는지','장기 회복 시간만','종의 이름 목록만','기후 지역의 이름','직후 변화와 이후 회복을 구분해요.'],
+ ['조사 면적이 다를 때 richness 비교의 위험은?','더 큰 면적에서 rare species를 더 많이 발견할 수 있다.','면적은 종 검출과 관련이 없다.','조사 면적이 큰 곳의 richness가 항상 낮다.','Simpson 값이 모든 곳에서 동일해진다.','Sampling effort를 맞춰야 해요.'],
+ ['Community의 기능 유지에 관한 타당한 설명은?','Species들이 뜻이 비슷한 역할을 하고 disturbance에 다르게 반응하면 일부 기능이 유지될 수 있다.','높은 richness는 모든 기능 유지의 보장이다.','Species 한 종만 없어지면 항상 모든 기능이 0이다.','Species identity는 언제나 완전히 무의미하다.','다양성의 크기와 어떤 역할을 하는지 모두 봐요.']
+ ],{
+ source:apBioChapter('Community Ecology','45-6-community-ecology'),
+ goal:'Richness와 evenness를 구분하고 Simpson diversity를 다양한 표본에서 해석한다.',
+ prompt:'지역 A의 counts는 25/25/25/25, B는 70/10/10/10이에요. 두 D를 계산하고 richness와 evenness 중 어느 것이 다르게 나타나는지 설명하세요. 교란 뒤 recovery를 평가할 자료를 하나 제안하세요.',
+ answer:'A D=.75(1점), B D=.48(1점). 두 지역 richness 4로 같음(1점). A가 더 even(1점). Disturbance 전후 여러 시점의 biomass·productivity 등 기능이 회복되는 속도 또는 크기 측정(1점).',
+ teach:'네 가지 색 카드 100개를 고르게 나눈 묶음과 한 색에 집중한 묶음을 만들어요. 학생이 눈을 감고 두 장을 뽑기 전에, 어느 묶음에서 다른 색 조합이 더 자주 나올지 설명하도록 해요.'
+ },apEcology);
+
+addApLesson('ecosystem-disruptions','Disruptions in Ecosystems',
+ 'Topic 8.7. Disturbance 전후 자료와 reference sites를 비교해 ecosystem이 왜 바뀌었는지, 어떻게 회복했는지 설명해요.',
+ '가상 연못에서 큰비 이후 dissolved oxygen 비교','Dissolved oxygen (mg/L)',12,[
+ ['Before storm','Runoff pond 8.0, reference pond 8.2.',[['Runoff pond',8],['Reference pond',8.2]]],
+ ['After bloom','Runoff pond 3.0, reference pond 7.6. 두 연못의 차이는 4.6 mg/L.',[['Runoff pond',3],['Reference pond',7.6]]],
+ ['Later','Runoff pond 6.1, reference pond 7.9. Runoff pond의 oxygen이 3.1 mg/L 회복됐지만 시작보다 낮아요.',[['Runoff pond',6.1],['Reference pond',7.9]]]
+ ],[
+ ['1. Disturbance의 크기와 기간','Storm, wildfire, drought, 해안 침수 같은 환경 사건과 land-use change나 nutrient runoff는 ecosystem의 물리적 조건과 species interactions를 바꿀 수 있어요.',
+ '짧은 pulse disturbance와 오래 지속되는 press disturbance는 시간 구조가 달라요. 하나의 폭풍이 지나간 뒤 회복이 시작될 수 있지만, 입력이 매년 반복되면 회복 추세와 계속된 압력을 구분해야 해요.'],
+ ['2. Eutrophication: nutrients → bloom → oxygen','Excess nutrients가 aquatic system에 들어오면 algae가 증가할 수 있어요. Algal biomass가 죽고 분해되면 microbial respiration이 dissolved O₂를 소비해 hypoxia가 생길 수 있어요.',
+ 'Algae는 낮에 photosynthesis로 oxygen을 만들 수도 있어요. 밤의 respiration과 뒤이은 분해에서 oxygen 감소가 두드러질 수 있으므로 같은 시각의 관측을 비교하고, temperature나 mixing도 함께 봐요. Warm water는 일반적으로 O₂의 용해도가 낮아요.'],
+ ['3. Introduced species와 extinction 가능성','다른 지역에서 들어온 introduced species 모두가 invasive인 것은 아니에요. 특정 종이 빠르게 확산하고 native species 또는 생태 기능에 피해를 줄 때 invasive로 분류할 수 있어요.',
+ '경쟁, predation 또는 habitat 변경은 native populations를 줄일 수 있어요. 특정 지역에서 사라지는 local extirpation과 전 지구적으로 사라지는 extinction을 구분해요. 하나의 species 변화는 food web 여러 경로로 전파될 수 있어요.'],
+ ['4. Succession과 recovery','Primary succession은 soil이 거의 없는 새 기질에서 시작하는 경우, secondary succession은 큰 교란 뒤에도 soil과 일부 biological legacies가 남는 경우예요.',
+ 'Recovery는 disturbance 이전의 모든 species가 그대로 돌아왔는지만으로 보지 않아요. Vegetation cover, nutrient cycling, species composition이 서로 다른 속도로 회복할 수 있고 초기 조건과 climate에 따라 다른 상태로 갈 수 있어요.'],
+ ['5. Before–after와 reference를 함께 보기','Runoff pond는 8.0→3.0, reference pond는 8.2→7.6 mg/L예요. 변화량은 각각 −5.0, −0.6이고 두 변화의 차이는 −4.4 mg/L예요.',
+ 'After bloom 시점 두 연못의 단순 간격은 4.6 mg/L이고, 변화량의 차이는 4.4 mg/L로 달라요. 여러 runoff 및 reference sites, 충분한 초기 기간, nutrients와 algal biomass 기록을 함께 사용하면 공통된 weather 변화와 runoff 관련 효과를 구분하는 데 도움이 돼요.']
+ ],['회복량과 원래 상태','Runoff pond의 O₂가 3.0에서 6.1로 회복됐어요. 처음 상태까지 돌아갔나요?','3.1 mg/L 올라갔지만 시작의 8.0보다 1.9 mg/L 낮아요. Recovery와 완전한 복귀를 구별해요.'],[
+ ['Eutrophication 뒤 O₂ 감소의 직접적인 경로는?','Microbial decomposition과 respiration으로 dissolved O₂가 소비된다.','Nutrients가 O₂의 단위로 변한다.','모든 algae가 oxygen을 만드는 것을 즉시 멈춘다.','O₂가 DNA로 바뀐다.','Bloom 뒤 biomass 분해와 소비를 연결해요.'],
+ ['After bloom 시점의 두 O₂ 값 차이는?','4.6 mg/L','4.4 mg/L','5.0 mg/L','0.6 mg/L','7.6−3.0이에요.'],
+ ['Before 대비 각 감소량 차이의 크기는?','4.4 mg/L','4.6 mg/L','1.9 mg/L','0.2 mg/L','5.0−0.6이에요.'],
+ ['Later runoff pond가 시작보다 얼마나 낮나요?','1.9 mg/L','3.1 mg/L','1.8 mg/L','5.0 mg/L','8.0−6.1 = 1.9예요.'],
+ ['큰 불 뒤 soil이 남은 숲의 succession은?','Secondary succession','Primary succession만','No succession 가능성뿐','Speciation','Soil과 biological legacies가 남을 수 있어요.'],
+ ['Introduced species가 invasive인지 판단하는 근거는?','확산과 native species·생태 기능의 피해 자료','처음 발견됐다는 사실만','크기가 작다는 사실만','Species 이름이 바뀌었다는 사실','외래 유입과 생태 영향의 증거를 나눠요.'],
+ ['Local extirpation에 해당하는 것은?','어느 지역에서는 사라졌지만 다른 지역에 남아 있음','전 세계에서 마지막 개체가 사라짐','Richness가 항상 커짐','Growth rate가 양수임','지역 범위를 확인해요.'],
+ ['Runoff 가설을 평가하기 위한 추가 자료는?','여러 유입·reference 연못의 nutrients와 algal biomass 시간 자료','한 연못의 이름만','나중 값만 비교하고 처음 값을 제거','O₂와 관계없는 변수만 기록','인과 경로의 중간 단계와 대조를 관측해요.']
+ ],{
+ source:apBioChapter('Preserving Biodiversity','47-4-preserving-biodiversity'),
+ goal:'Disturbance 결과를 시간 자료와 대조군으로 해석하고 회복 과정을 설명한다.',
+ prompt:'Runoff pond에서 O₂가 8.0→3.0, reference에서는 8.2→7.6 mg/L가 됐어요. 각 변화량과 차이의 크기를 구하세요. Eutrophication이 O₂를 낮추는 경로와, 그 설명을 검토할 추가 자료 하나를 제안하세요.',
+ answer:'Runoff −5.0 mg/L(1점). Reference −0.6 mg/L(1점). 변화량의 차이 크기 4.4 mg/L(1점). Nutrients 증가 → bloom → biomass decomposition과 respiration으로 O₂ 소비(1점). Nutrients 또는 algae biomass의 반복 시간 자료, 혹은 temperature·mixing 대안 비교(1점).',
+ teach:'학생에게 before와 after의 두 사진만 주고 일단 가설을 세우게 해요. 그 후 reference와 later 측정값을 하나씩 추가해, 어느 문장을 더 강하게 말할 수 있고 어느 문장은 조건을 붙여야 하는지 수정하게 해요.'
+ },apEcology);
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (lesson.theme !== 'ecosystem-disruptions') return;
+  const panel = document.createElement('section');
+  panel.className = 'study-guided';
+  const heading = document.createElement('h3');
+  heading.textContent = 'Unit 8 종합 FRQ · 9 points';
+  const question = document.createElement('p');
+  question.textContent = '가상 연못 연구에서 큰비 전·2일 후·10일 후에 dissolved O₂를 기록했어요. Runoff pond 8.0/3.0/6.1 mg/L, reference pond 8.2/7.6/7.9 mg/L예요. 2일 후 각각의 조사지점에서 무척추동물 네 종의 counts는 runoff 70/10/10/10, reference 25/25/25/25예요. (a) 두 곳의 O₂ 시간 그래프를 그리세요. (b) 시작→2일의 O₂ 변화량 차이의 크기와 두 곳의 Simpson D를 구하세요. (c) Eutrophication으로 낮은 O₂가 나타날 수 있는 경로와, 낮은 O₂가 community의 evenness에 영향을 줄 이유를 설명하세요. (d) Runoff가 원인이라는 주장을 평가할 대조 또는 추가 측정을 제안하세요.';
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = '종합 FRQ 답안과 채점 기준 보기';
+  const answer = document.createElement('p');
+  answer.textContent = '(a) x축 Time (days), y축 dissolved O₂ (mg/L)와 일관된 눈금(1점). Runoff (0, 8.0)/(2, 3.0)/(10, 6.1) 표시(1점). Reference 세 점을 표시하고 선의 범례를 구분(1점). (b) 변화 −5.0과 −0.6의 차이 크기 4.4 mg/L(1점). Runoff D=0.48, reference D=0.75(1점). (c) Nutrient runoff → bloom → decomposition과 respiration으로 O₂ 소비(1점). Low O₂에 민감한 species가 더 많이 감소해 일부 tolerant species의 상대 비율이 커질 수 있음(1점). (d) 독립적인 runoff·reference ponds에서 여러 시점에 nutrients 또는 algae와 O₂를 함께 측정(1점). Temperature·mixing 또는 초기 차이를 비교해 대안 원인을 평가(1점).';
+  details.append(summary, answer);
+  panel.append(heading, question, details);
+  document.getElementById('worksheet').append(panel);
+});
