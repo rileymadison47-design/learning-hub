@@ -5,7 +5,7 @@ const anatomyPage = location.pathname.endsWith('/anatomy.html');
 const apBiologyPage = location.pathname.endsWith('/ap-biology.html');
 const atmosphericPhysicsPage = location.pathname.endsWith('/atmospheric-physics.html');
 const astronomyPage = location.pathname.endsWith('/astronomy.html');
-const pageLessons = astronomyPage ? astronomyLessons : atmosphericPhysicsPage ? physicsUnits.flatMap(unit => unit.lessons) : apBiologyPage ? apUnits.flatMap(unit => unit.lessons) : anatomyPage ? anatomyUnits.flatMap(unit => unit.lessons) : volleyballPage ? [...volleyballLessons, ...volleyballTactics, ...servePlanLessons, ...rotationAttackLessons, ...volleyballMetricsLessons, ...volleyballScoutingLessons] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons, ...regionalLessons, ...tropicalLessons, ...observingLessons, ...airQualityLessons, ...cloudParticleLessons, ...cityWeatherLessons, ...watershedLessons, ...severeStormLessons, ...marineLessons, ...finalForecastLessons];
+const pageLessons = astronomyPage ? astronomyUnits.flatMap(unit => unit.lessons) : atmosphericPhysicsPage ? physicsUnits.flatMap(unit => unit.lessons) : apBiologyPage ? apUnits.flatMap(unit => unit.lessons) : anatomyPage ? anatomyUnits.flatMap(unit => unit.lessons) : volleyballPage ? [...volleyballLessons, ...volleyballTactics, ...servePlanLessons, ...rotationAttackLessons, ...volleyballMetricsLessons, ...volleyballScoutingLessons] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons, ...regionalLessons, ...tropicalLessons, ...observingLessons, ...airQualityLessons, ...cloudParticleLessons, ...cityWeatherLessons, ...watershedLessons, ...severeStormLessons, ...marineLessons, ...finalForecastLessons];
 const lesson = pageLessons.find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || pageLessons[0];
 
 {
@@ -17,7 +17,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   ];
   const lessonLinks = (lessons, page = 'weather.html') => lessons.map(item => ({ ...item, url: page + '?lesson=' + item.theme }));
   const units = astronomyPage
-    ? [{ id: 'ast-101-sky', title: '1단원 · 하늘의 하루와 달의 한 달', lessons: lessonLinks(astronomyLessons, 'astronomy.html') }]
+    ? astronomyUnits.map(unit => ({ ...unit, lessons: lessonLinks(unit.lessons, 'astronomy.html') }))
     : atmosphericPhysicsPage
     ? physicsUnits.map(unit => ({ ...unit, lessons: lessonLinks(unit.lessons, 'atmospheric-physics.html') }))
     : apBiologyPage
