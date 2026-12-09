@@ -447,3 +447,217 @@ addApLesson('membrane-permeability', 'Membrane Permeability',
  answer:'63 units(1점). Na⁺의 charge와 hydrophobic core를 연결(1점). Channel이 Na⁺에 막을 가로지르는 경로를 제공함을 설명(1점). Channel 유무 두 조건에서 glucose 초기 flux 비교(1점). Glucose gradient, 면적 또는 온도를 통제하고 독립 반복을 실시(1점).',
  teach:'O₂, glucose, Na⁺ 카드를 같은 막 그림 앞에 놓고 어떤 카드를 직접 보낼지 고르게 해요. “Na⁺가 glucose보다 작아도 왜 더 쉽게 통과한다고 할 수 없지?”라고 물으면 size만으로 예측하는 오개념을 드러낼 수 있어요.'
  }, apCells);
+
+addApLesson('membrane-transport','Membrane Transport',
+ 'Topic 2.5. 물질의 이동 방향과 에너지원, 이동 경로를 각각 표시해 passive transport와 active transport를 구분해요.',
+ 'ATP 공급을 바꾼 가상 membrane model','Initial transport rate (model units)',100,[
+ ['Before','ATP 공급 중: O₂ 36, glucose 52, pump 70.',[['O₂',36],['Glucose',52],['Pump',70]]],
+ ['ATP low','기존 gradients가 아직 유지되는 짧은 시간: O₂ 36, glucose 52, pump 20.',[['O₂',36],['Glucose',52],['Pump',20]]],
+ ['Partial recovery','ATP 공급을 일부 복구한 조건에서 pump는 55로 올라와요.',[['O₂',36],['Glucose',52],['Pump',55]]]
+ ],[
+ ['1. 화살표에 방향과 이유 적기','Diffusion은 분자의 무작위 운동으로 일어나요. 한쪽에 입자가 많으면 같은 시간에 그쪽에서 반대편으로 넘어가는 입자가 평균적으로 더 많아져요. 두 쪽의 이동을 빼면 net movement가 나옵니다.',
+ 'Concentration이 같을 때 두 방향의 이동은 계속되고 평균 net movement는 0이에요. Neutral solute라면 concentration gradient, ion이라면 concentration과 charge에 작용하는 전기적 힘을 함께 봐요.'],
+ ['2. Passive transport의 두 경로','O₂는 bilayer를 직접 지날 수 있어요. Glucose는 특정 carrier를 거쳐 내려갈 수 있어요. 두 경로 모두 solute의 gradient가 net movement를 이끌고, 옮기는 단계에서 ATP hydrolysis를 필요로 하지 않아요.',
+ '예를 들어 glucose가 밖에 더 많으면 적절한 carrier가 있는 세포로 net entry가 일어나요. 안쪽에 더 많아지면 같은 종류의 수동 경로를 통한 net movement는 반대로 바뀔 수 있어요.'],
+ ['3. Active transport는 gradient를 유지할 수 있어요','Primary active transport는 ATP hydrolysis 같은 에너지원을 수송 단계와 직접 연결할 수 있어요. Secondary active transport는 다른 물질이 자신의 electrochemical gradient를 따라 움직일 때 나오는 에너지를 이용합니다.',
+ 'ATP 공급을 끊어도 기존 ion gradient가 잠시 남으면 secondary transport가 계속될 수 있어요. 시간이 지나 gradient가 사라지면 secondary transport도 감소할 수 있어서 어느 시점에 속도를 잰 것인지가 중요해요.'],
+ ['4. 실험에서 직접 효과와 간접 효과 나누기','ATP low에서 O₂와 glucose는 시작 조건이 같은 짧은 시간 동안 유지되고 pump만 낮아져요. 이 차이는 pump가 ATP 공급에 더 직접적으로 의존한다는 설명과 일치해요.',
+ '장시간 모든 속도가 줄어들 수도 있어요. ATP가 낮으면 세포 상태나 gradients가 달라지기 때문이에요. ATP 상태, membrane integrity, 시작 gradient를 기록하고 대조군과 같은 시간에 측정하세요.']
+ ],['왜 초기 속도를 재나요?','ATP를 낮춘 뒤 30초와 30분의 결과가 다르면 무엇을 추가로 확인하나요?','각 시점의 ATP와 ion gradient, membrane integrity를 비교해 직접 반응과 뒤따른 변화를 구분해요.'],[
+ ['Equilibrium에서 입자는?', '두 방향으로 움직이고 net flux는 0이다.','전부 정지한다.','한 방향으로만 움직인다.','ATP를 써야 움직인다.','두 방향 속도가 평균적으로 같아요.'],
+ ['Neutral solute의 수동 이동을 이끄는 것은?','Concentration gradient','Ribosome 수','ATP의 직접 결합','Cell wall 두께만','입자 농도 차이가 방향을 정해요.'],
+ ['Gradient를 따라 움직이는 glucose가 carrier를 쓸 때는?','Facilitated diffusion','Primary active transport','Exocytosis','Endocytosis','경로에 protein이 있어도 에너지원은 gradient예요.'],
+ ['ATP low의 pump 감소량은?','50 units','20 units','70 units','90 units','70−20 = 50이에요.'],
+ ['Pump의 감소율은 처음 대비 약 얼마인가요?','71%','29%','50%','200%','50/70 × 100이에요.'],
+ ['같은 pump를 재시험할 때 일정하게 둘 조건은?','초기 gradient와 membrane 면적','ATP 공급','측정 결과','Pump 속도 자체','ATP 공급을 바꾸고 비교 조건을 고정해요.'],
+ ['Secondary transport가 ATP 감소 직후 잠시 계속되는 이유는?','이미 형성된 ion gradient가 남아 있다.','농도 차이는 순간적으로 항상 사라진다.','수송은 세포 밖에서 일어나지 않는다.','모든 carrier가 ATP를 직접 분해한다.','저장된 gradient 에너지를 쓸 수 있어요.'],
+ ['Ion에는 concentration 외에 무엇이 필요할까요?','Membrane potential','DNA 길이','Cell wall 색','Ribosome 크기','전기적 힘도 방향에 영향을 줘요.']
+ ],{
+ source:apBioChapter('Active Transport','5-3-active-transport'),
+ goal:'이동 경로, gradient 방향, 에너지원을 근거로 transport를 분류한다.',
+ prompt:'ATP low에서 pump의 percent decrease를 Calculate 하세요. Identify 어떤 물질이 membrane을 직접 지나는지 쓰세요. Explain glucose가 계속 이동할 수 있는 이유와, ATP 감소의 간접 효과를 구분할 측정 하나를 제안하세요.',
+ answer:'약 71.4%(1점). O₂(1점). Glucose가 gradient를 따라 이동(1점). Carrier가 경로를 제공하고 직접 ATP가 필요하지 않음(1점). 동일 시간대에 gradient나 membrane integrity를 측정(1점).',
+ teach:'학생이 “protein을 쓰니까 active transport”라고 말하면 O₂, glucose carrier, ATP pump에 이동 화살표를 그려요. 각 화살표 옆에 에너지원만 따로 쓰게 하세요.'
+ },apCells);
+
+addApLesson('facilitated-diffusion','Facilitated Diffusion',
+ 'Topic 2.6. Channel과 carrier를 비교하고, 농도를 높였을 때 transport rate가 왜 계속 같은 비율로 늘지 않는지 설명해요.',
+ '안쪽 농도를 고정하고 바깥쪽 glucose 증가','Initial glucose influx (model units)',100,[
+ ['1 mM','표준 carrier 18, 두 배 carrier 36.',[['Standard',18],['Double carrier',36]]],
+ ['5 mM','표준 carrier 39, 두 배 carrier 78.',[['Standard',39],['Double carrier',78]]],
+ ['15 mM','표준 carrier 46, 두 배 carrier 92. 표준 조건에서 5 → 15 mM의 증가는 7 units예요.',[['Standard',46],['Double carrier',92]]]
+ ],[
+ ['1. 선택적 경로가 생긴다는 뜻','Channel은 특정 크기와 charge를 가진 입자가 지날 수 있는 수용성 경로를 만들어요. Gated channel은 신호나 membrane voltage 등에 따라 열린 상태와 닫힌 상태 사이를 오갈 수 있어요.',
+ 'Carrier는 solute를 결합하고 결합 부위가 반대쪽을 향하도록 conformation을 바꿔요. 이 단계에는 시간이 걸려요. Facilitated diffusion에서는 다른 에너지원으로 solute를 uphill로 밀어 올리는 과정이 없어요.'],
+ ['2. Saturation을 그래프에서 찾기','낮은 glucose에서 concentration을 높이면 더 많은 carriers가 glucose를 만나 속도가 빨라져요. 높은 concentration에서는 많은 carriers가 이미 수송 중이라 추가 glucose가 있어도 속도 증가가 작아져요.',
+ '그래프의 1 → 5 mM에서 표준 조건의 증가는 21 units, 5 → 15 mM에서는 7 units예요. 15 mM에서 carrier를 두 배로 두면 46에서 92로 늘어요. 각 구간의 concentration 간격도 함께 살펴보세요.'],
+ ['3. Ion channel과 membrane potential','Ion의 electrochemical gradient는 concentration과 membrane potential을 합친 결과예요. 안쪽이 음전하인 세포에서는 양이온에 대한 전기적 힘이 안쪽을 향해요.',
+ '양이온이 안쪽에 더 많다면 concentration에 따른 경향은 바깥쪽이에요. 두 힘이 반대일 때는 각각의 크기를 고려해 방향을 판단해야 해요. Channel 개방은 경로를 바꾸고 두 힘이 방향을 정합니다.'],
+ ['4. Carrier 부족과 gradient 감소 구별','약한 influx가 보이면 gradient가 약해졌거나 carrier 수·activity가 떨어졌을 수 있어요. 시작 농도 차이, membrane 면적과 온도를 고정한 뒤 표면 carrier 양과 initial influx를 함께 기록하세요.',
+ '속도 곡선이 평평해지는 현상은 carrier capacity와 일치해요. 막 양쪽의 gradient가 흐르는 동안 감소해도 속도가 낮아질 수 있으므로, 곡선을 비교할 때는 시작 직후 같은 시간 구간이 좋아요.']
+ ],['Carrier 늘리기','15 mM에서 carrier를 두 배로 늘려도 equilibrium의 최종 glucose 분포가 바뀔까요?','이 모델에서 carrier는 도달 속도를 높여요. 다른 수송이나 반응이 없고 평형 조건이 같으면 최종 농도 차이는 바뀌지 않아요.'],[
+ ['Glucose carrier가 자주 쓰는 과정은?','Binding과 conformation change','Vesicle budding','DNA transcription','Cell wall 분해','결합 자리를 반대편으로 노출해요.'],
+ ['Channel이 열릴 때 직접 바뀌는 것은?','Ion이 지날 경로의 이용 가능성','Ion의 charge','Ion의 원자 질량','DNA sequence','이동 방향은 electrochemical gradient에 달려요.'],
+ ['15 mM에서 carrier 증가 효과는?','46 units 증가','15 units 증가','92 units 증가','변화 없음','92−46 = 46이에요.'],
+ ['표준 조건에서 5 → 15 mM의 증가는?','7 units','21 units','39 units','46 units','46−39를 계산해요.'],
+ ['높은 glucose에서 rate 증가가 작아지는 가설은?','가용 carrier가 대부분 수송 중이다.','Carrier 하나가 무한한 glucose를 동시에 옮긴다.','Glucose가 더 이상 polar하지 않다.','모든 glucose가 ATP로 변한다.','Carrier의 개수와 주기 시간이 제한돼요.'],
+ ['양이온에 작용하는 두 힘의 방향이 반대라면?','각 힘의 크기를 알아야 net 방향을 정한다.','항상 농도만 보면 된다.','항상 전압만 보면 된다.','무조건 ATP를 쓴다.','Electrochemical gradient를 함께 봐요.'],
+ ['Carrier가 equilibrium에 주는 효과는?','같은 조건이면 도달 시간을 바꿀 수 있다.','새로운 에너지원을 스스로 생성한다.','최종 equilibrium을 항상 uphill로 바꾼다.','농도 차이를 영구적으로 유지한다.','Passive carrier는 equilibrium을 앞당길 수 있어요.'],
+ ['Carrier 수의 효과를 검증하려면?','같은 초기 농도차에서 carrier 수만 바꾼다.','온도와 농도차를 모두 바꾼다.','결과가 같은 시료만 선택한다.','서로 다른 시간에만 측정한다.','독립 변수를 분리해요.']
+ ],{
+ source:apBioChapter('Passive Transport','5-2-passive-transport'),
+ goal:'Facilitated diffusion에서 선택성, saturation, electrochemical gradient를 설명한다.',
+ prompt:'15 mM 두 조건의 rate 차이를 Calculate 하세요. Explain 표준 carrier의 rate 증가폭이 고농도에서 작아지는 이유를 쓰세요. Predict 밖과 안의 glucose 농도를 뒤집으면 carrier의 net transport가 어떻게 되는지 설명하세요.',
+ answer:'46 units(1점). 높은 농도에서 많은 carriers가 substrate에 결합 또는 수송 중(1점). Carrier의 처리 속도가 제한됨(1점). Net 방향 반전(1점). Neutral glucose의 concentration gradient가 반대로 바뀜(1점).',
+ teach:'학생 두 명에게 하나는 통로, 다른 하나는 회전문 역할을 맡겨요. 높은 농도에서 회전문 앞 줄이 늘어도 통과 속도가 같은 비율로 늘지 않는 이유를 직접 말하게 해요.'
+ },apCells);
+
+addApLesson('tonicity-osmoregulation','Tonicity and Osmoregulation',
+ 'Topic 2.7. Water potential을 계산하고, 감자 조직의 질량 자료를 그래프로 그려 osmosis를 설명해요.',
+ 'Sucrose 농도와 감자 조직의 mass change','Final mass (% of initial)',125,[
+ ['0.00 M','110%. 처음 5.00 g이면 5.50 g, mass change +10%.',[['Final mass',110]]],
+ ['0.20 M','103%. 처음 5.00 g이면 5.15 g, mass change +3%.',[['Final mass',103]]],
+ ['0.40 M','91%. 처음 5.00 g이면 4.55 g, mass change −9%.',[['Final mass',91]]]
+ ],[
+ ['1. Osmosis와 tonicity','Osmosis는 selectively permeable membrane을 통한 water의 net movement예요. 물은 높은 water potential에서 낮은 water potential로 이동해요. 물 분자는 양쪽 방향으로 움직이므로 net 방향만 표시합니다.',
+ 'Tonicity는 특정 세포의 volume에 대한 용액의 효과예요. Membrane을 거의 통과하지 않는 solutes에 특히 좌우돼요. Solute가 막을 쉽게 통과하는지에 따라 같은 총 농도의 두 용액이 다른 장기 효과를 보일 수 있어요.'],
+ ['2. Water potential 계산하기','Ψ = Ψs + Ψp예요. Ψs는 solute potential, Ψp는 pressure potential이에요. 열린 용기에서 대기압을 기준으로 Ψp = 0으로 두고, 순수한 물은 표준 조건에서 Ψ = 0으로 봐요.',
+ 'Ψs = −iCRT. Sucrose의 i = 1, C = 0.20 mol/L, R = 0.0831 L·bar/(mol·K), T = 298 K이면 Ψs ≈ −4.95 bar예요. 같은 cell의 Ψ가 −6 bar라면 처음에는 밖(−4.95)에서 안(−6)으로 물이 이동해요.'],
+ ['3. Animal cell과 plant cell 비교','Animal cell에서 외부 용액이 hypotonic이면 물이 들어와 cell이 팽창할 수 있어요. Hypertonic이면 물이 나가 cell이 수축해요. Isotonic 조건에서는 통과가 계속돼도 장기적으로 평균 net movement가 없고 volume이 유지돼요.',
+ 'Plant cell에는 cell wall이 있어 팽창을 제한해요. 물이 들어와 turgor가 커지면 Ψp가 증가해 물의 유입을 줄여요. Hypertonic 조건에서 물을 잃으면 turgor가 감소하고, 심하면 plasma membrane이 wall에서 떨어지는 plasmolysis가 나타나요.'],
+ ['4. 조직 데이터로 교차점 찾기','Percent mass change = (final − initial)/initial × 100이에요. 연속적인 sucrose concentration(M)을 x축, percent mass change(%)를 y축에 표시하고 0% 기준선을 그려요. 세 점을 찍으면 0.20 M의 +3%에서 0.40 M의 −9% 사이에 교차점이 있어요.',
+ '두 점 사이가 직선이라고 가정하면 0.20 + [3/(3+9)] × 0.20 = 0.25 M예요. 이 조건에서 조직의 평균 net mass change가 0인 용액을 추정한 값이에요. 조직 내부 sucrose concentration을 직접 측정한 값은 아니에요.'],
+ ['5. 다른 환경에서 물 균형 유지하기','Freshwater protist의 contractile vacuole은 세포로 유입된 과잉 물을 모아 밖으로 내보낼 수 있어요. Water가 들어오는 과정과 water를 배출하는 세포 활동을 서로 다른 화살표로 그려요.',
+ '감자 모델을 반복한다면 같은 조직에서 크기가 비슷한 절편을 쓰고, 담그는 시간과 온도, 겉의 용액을 닦는 방식을 맞춰요. 여러 독립 시료로 평균과 variability를 기록하면 교차점을 더 잘 평가할 수 있어요.']
+ ],['Pressure도 더하기','Cell의 Ψs가 −8 bar, Ψp가 +3 bar이고 밖의 Ψ가 −6 bar이면 물의 net 방향은?','Cell Ψ는 −5 bar예요. −5가 −6보다 높으므로 net water movement는 밖으로 향해요.'],[
+ ['Water가 net 이동하는 방향은?','높은 Ψ → 낮은 Ψ','낮은 Ψ → 높은 Ψ','높은 pressure → 낮은 pressure만','항상 cell 안으로','Solute와 pressure를 모두 반영해요.'],
+ ['Tonicity를 예측할 때 중요한 solutes는?','해당 membrane을 잘 통과하지 않는 solutes','모든 solutes가 언제나 똑같이 중요하다.','물 분자만','항상 sucrose만','용액이 cell volume을 어떻게 바꾸는지 봐요.'],
+ ['Cell Ψs −8, Ψp +3일 때 Ψ는?','−5 bar','−11 bar','+5 bar','+11 bar','두 항을 합해요.'],
+ ['Hypertonic 용액의 plant cell 예측은?','Water가 빠지고 turgor가 감소한다.','Water가 계속 들어와 turgor가 증가한다.','Cell wall이 녹는다.','Solute potential이 항상 0이 된다.','외부의 낮은 water potential에 물이 이동해요.'],
+ ['5.00 g에서 4.55 g이 되면 percent mass change는?','−9%','+9%','−0.45%','91%','(4.55−5.00)/5.00 × 100이에요.'],
+ ['선형 보간으로 추정한 0% 교차점은?','0.25 M','0.30 M','0.40 M','0.15 M','+3%에서 −9%까지 전체 변화의 1/4 지점이에요.'],
+ ['이 실험에서 x축에 무엇을 표시하나요?','Sucrose concentration (M)','Percent mass change (%)','Water potential과 mass를 동시에','반복 수만','연구자가 조작한 독립 변수를 x축에 둬요.'],
+ ['Freshwater protist의 과잉 물 배출 예는?','Contractile vacuole','Ribosome','Thylakoid','Nucleolus','Water 유입과 배출의 메커니즘을 구분해요.']
+ ],{
+ source:apBioChapter('Passive Transport and Osmosis','5-2-passive-transport'),
+ goal:'Water potential, tonicity, 실험 그래프를 연결해 물 이동을 예측한다.',
+ prompt:'0.00, 0.20, 0.40 M에서 mass change가 +10%, +3%, −9%예요. Construct 세 점을 포함한 그래프를 그리세요. Estimate 0% 교차점을 구하세요. Explain 0.40 M에서 물이 이동한 방향과 이유를 쓰세요.',
+ answer:'x축 Sucrose concentration (M)과 y축 Mass change (%)를 적절한 눈금으로 표시(1점). 세 좌표를 정확히 그림(1점). 0% 교차점 약 0.25 M(1점). 물이 조직 밖으로 net 이동해 질량 감소(1점). 외부 water potential이 초기에 더 낮았다고 설명(1점).',
+ teach:'“물이 solute를 따라간다”는 설명에 압력을 추가해 보세요. 두 쪽 Ψs를 같게 두고 한쪽에 압력을 가하는 그림을 그려, 어느 쪽 Ψ가 높아지는지 학생이 설명하게 해요.'
+ },apCells);
+
+addApLesson('transport-mechanisms','Mechanisms of Transport',
+ 'Topic 2.8. Na⁺/K⁺ pump, cotransport, vesicle transport를 연결해 membrane을 건너는 세 가지 방식을 비교해요.',
+ 'Pump와 cotransport의 연쇄 효과','Initial transport rate (model units)',100,[
+ ['Reference','Pump 80, Na⁺-coupled uptake 60, passive O₂ 35.',[['Pump',80],['Coupled',60],['O₂',35]]],
+ ['Immediately after pump inhibition','Pump 5, coupled uptake 52, passive O₂ 35. Na⁺ gradient 일부가 남아 있어요.',[['Pump',5],['Coupled',52],['O₂',35]]],
+ ['After gradient decreases','Pump 5, coupled uptake 12, O₂ 35. Coupled uptake가 60에서 12로 감소했어요.',[['Pump',5],['Coupled',12],['O₂',35]]]
+ ],[
+ ['1. Na⁺/K⁺ ATPase의 한 cycle','Cytosolic 쪽에서 Na⁺ 3개가 결합하면 ATP hydrolysis와 연결된 phosphorylation이 pump의 conformation을 바꿔 Na⁺를 밖에 방출해요. 바깥에서 K⁺ 2개가 결합하고 phosphate가 떨어지면 pump가 돌아와 K⁺를 안에 내놓아요.',
+ '한 cycle당 양전하 1개가 net으로 나가므로 pump는 electrogenic이에요. Pump가 만든 gradients와 K⁺ leak channels 등 여러 요소가 resting membrane potential에 함께 기여해요.'],
+ ['2. Cotransport에서 에너지는 어디서 오나요?','Na⁺–glucose symporter는 Na⁺가 electrochemical gradient를 따라 들어올 때의 에너지를 glucose uptake와 연결할 수 있어요. 두 물질이 같은 방향이면 symport, 반대 방향이면 antiport예요.',
+ 'Na⁺/K⁺ ATPase와 Na⁺–glucose symporter를 다른 모양으로 그리세요. ATP 아이콘은 pump에 붙이고, symporter에는 Na⁺의 downhill 화살표와 glucose의 uphill 화살표를 붙이면 에너지 연결이 보입니다.'],
+ ['3. 큰 cargo는 vesicle로 옮겨요','Endocytosis는 plasma membrane의 일부가 안쪽으로 휘어 vesicle을 형성하는 과정이에요. Phagocytosis는 큰 입자, pinocytosis는 주변 fluid, receptor-mediated endocytosis는 receptor가 인식한 cargo를 들여오는 예예요.',
+ 'Exocytosis에서는 vesicle membrane이 plasma membrane에 합쳐져 lumen의 cargo가 밖으로 전달될 수 있어요. Cargo가 bilayer의 hydrophobic core를 직접 뚫고 지나는 과정으로 그리지 않아요.'],
+ ['4. 시간차는 단계의 단서예요','가상 자료에서 pump inhibition 직후 pump는 80에서 5로 줄지만 coupled uptake는 60에서 52로 줄어요. 한참 뒤 Na⁺ gradient가 작아지면 coupled uptake가 12로 내려가요.',
+ '시간차는 기존 gradient가 cotransport를 잠시 유지했다는 설명과 일치해요. Na⁺ gradient를 직접 측정하거나 동일한 막에서 gradient만 복구한 뒤 uptake가 돌아오는지 비교하면 설명을 더 직접적으로 확인할 수 있어요.']
+ ],['두 protein 비교','Pump가 줄었지만 Na⁺ gradient를 바깥에서 유지한 모델에서 coupled uptake는 어떻게 될까요?','Symporter가 정상이고 Na⁺의 inward electrochemical gradient가 유지되면 glucose uptake가 계속될 수 있어요.'],[
+ ['Na⁺/K⁺ pump 한 cycle의 이동은?','3 Na⁺ 밖, 2 K⁺ 안','2 Na⁺ 밖, 3 K⁺ 안','3 Na⁺ 안, 2 K⁺ 밖','둘 다 밖으로 3개씩','ATP로 서로 다른 ion을 반대 방향으로 옮겨요.'],
+ ['Pump 한 cycle의 net charge는?','양전하 1개가 밖으로','양전하 1개가 안으로','양전하 5개가 밖으로','항상 0','세 개 나가고 두 개 들어와요.'],
+ ['Glucose symport를 직접 이끄는 에너지는?','Na⁺의 electrochemical gradient','Symporter에 의한 ATP hydrolysis','Cell wall의 탄성','Ribosome 작동','Pump가 간접적으로 gradient를 유지해요.'],
+ ['Pump 80 → 5의 절대 감소는?','75 units','85 units','5 units','80 units','80−5 = 75예요.'],
+ ['Coupled uptake가 60 → 12로 감소한 비율은?','80%','20%','48%','72%','(60−12)/60 × 100이에요.'],
+ ['Receptor-mediated endocytosis의 특징은?','Receptor가 특정 cargo를 인식한다.','O₂가 core에 녹아 막을 직접 건넌다.','Na⁺가 ion channel을 지난다.','Vesicle의 cargo가 밖으로 방출된다.','Cargo를 선택해 들여올 수 있어요.'],
+ ['Exocytosis로 수용성 cargo가 방출되면 vesicle 막은?','Plasma membrane에 합쳐진다.','Cargo와 함께 통째로 extracellular fluid에 녹는다.','Nucleus로 자동 이동한다.','새 cell wall로 변한다.','Membrane fusion과 cargo 방출을 구분해요.'],
+ ['Pump와 symporter 사이 연결을 검증하는 비교는?','Pump 억제 후 Na⁺ gradient만 유지했을 때 uptake를 비교한다.','온도와 solute를 동시에 바꾼다.','ATP만 한번 측정하고 uptake는 재지 않는다.','제일 낮은 수치 한 개만 선택한다.','중간 단계인 gradient를 분리해 시험해요.']
+ ],{
+ source:apBioChapter('Bulk Transport','5-4-bulk-transport'),
+ goal:'Primary active, secondary active, vesicle transport의 과정과 에너지 연결을 설명한다.',
+ prompt:'Calculate 장시간 후 coupled uptake의 감소율을 구하세요. Explain pump가 정지한 직후 coupled uptake가 0이 되지 않는 이유를 쓰세요. Predict pump 억제 중 Na⁺ gradient를 복구하면 어떤 변화가 생길까요?',
+ answer:'80% 감소(1점). 기존 Na⁺ gradient가 잠시 남음(1점). 이 gradient가 glucose symport의 에너지원(1점). Coupled uptake가 증가할 것으로 예측(1점). Symporter 자체가 손상되지 않았다는 조건 명시(1점).',
+ teach:'학생에게 Na⁺/K⁺ pump와 glucose symporter를 각각 그리게 하고, “ATP를 쓰는 곳은 어디야? Glucose가 uphill로 갈 수 있게 해 주는 바로 앞 단계는 뭐야?”라고 물어요.'
+ },apCells);
+
+addApLesson('cell-compartmentalization','Cell Compartmentalization',
+ 'Topic 2.9. 같은 cell 안에서 서로 다른 조건이 유지되어야 하는 이유를 enzyme activity와 reaction surface로 설명해요.',
+ 'Acidic compartment와 cytosol의 가상 효소 반응','Relative enzyme activity (model units)',100,[
+ ['Separate compartments','산성 compartment의 enzyme A 88, cytosol의 enzyme B 80.',[['A',88],['B',80]]],
+ ['Compartment pH rises','Compartment만 중성에 가까워지면 A 24, B 80.',[['A',24],['B',80]]],
+ ['Mixed at intermediate pH','막이 구획을 나누지 못하고 균일한 pH 6이라고 가정하면 A 43, B 48.',[['A',43],['B',48]]]
+ ],[
+ ['1. Membrane은 다른 조건을 유지할 수 있게 해요','Compartment는 cell 안의 특정 공간이에요. Membrane과 transport proteins가 ions, solutes, proteins의 출입을 조절하면 compartment마다 pH와 solute concentration을 다르게 유지할 수 있어요.',
+ '예를 들어 lysosome은 내부의 acidic pH에서 잘 작동하는 hydrolytic enzymes로 macromolecules를 분해해요. Cytosol과 pH·enzyme을 구분하면 다른 곳에서 일어나는 반응과 경쟁하거나 불필요한 접촉을 줄일 수 있어요.'],
+ ['2. Enzyme과 substrate의 만남을 조절해요','관련 enzymes와 substrates가 같은 공간에 모이면 연속된 반응에서 intermediate가 다음 enzyme에 도달하기 쉬울 수 있어요. 서로 영향을 줄 수 있는 반응은 다른 공간에 배치할 수 있어요.',
+ 'Compartment가 분리돼도 필요한 물질은 들어오고 products는 나가야 해요. Vesicle, pores, transporters 등의 경로를 함께 그려서 구획만 있고 연결이 없는 그림을 피하세요.'],
+ ['3. 내부 membrane은 반응 표면이기도 해요','Cristae는 mitochondrion inner membrane의 면적을 늘려요. 동일한 면적당 protein 수라는 조건에서 넓은 면적은 electron transport와 ATP synthase를 배치할 자리를 더 많이 제공해요.',
+ 'Inner membrane은 양쪽의 proton gradient 유지에도 필요해요. Thylakoid에서도 membrane에 빛에너지를 이용하는 복합체가 있고, lumen과 stroma 사이의 proton gradient가 ATP synthesis와 연결돼요.'],
+ ['4. 막의 서로 다른 기능을 실험으로 구분하기','모델에서 pH를 바꾸는 조건과 membrane을 섞는 조건을 나눠 보세요. A만 줄어드는 경우 compartment의 pH가 바뀌는 설명과 일치하고, 둘 다 줄면 각 enzyme의 적정 환경이 달라졌을 가능성을 살펴봐요.',
+ 'Membrane disruption이 단백질 자체를 손상했을 수도 있어요. 처리 후 enzyme A를 적정 pH에 두었을 때 activity가 돌아오는지, 같은 양의 enzyme이 남았는지 확인하면 가능한 설명을 구분할 수 있어요.']
+ ],['두 역할 분리','Cristae의 면적은 같지만 membrane이 H⁺를 새게 하면 어떤 변화가 예상되나요?','효소가 놓일 자리가 같아도 proton gradient가 약해져 ATP synthesis가 줄 수 있어요.'],[
+ ['Compartment가 enzyme activity에 기여하는 방식은?','해당 enzyme에 맞는 local pH를 유지한다.','모든 enzyme의 최적 pH를 동일하게 만든다.','Transport를 완전히 없앤다.','모든 반응에 동일한 substrate만 준다.','구획마다 환경이 달라질 수 있어요.'],
+ ['Compartment pH 상승 시 A의 감소량은?','64 units','24 units','88 units','112 units','88−24 = 64예요.'],
+ ['Mixed 조건에서 B activity는?','48 units','43 units','80 units','24 units','같은 조건에서 두 enzyme 값을 따로 읽어요.'],
+ ['Membrane이 반응 표면인 예는?','Cristae에 위치한 ATP synthase','Cytosol의 free ribosome','Nuclear DNA 복제 지점만','Cell wall에 저장되는 rRNA','반응 복합체가 membrane에 자리해요.'],
+ ['Cristae 면적이 줄고 단위 면적당 protein 수가 같다면?','Membrane complexes를 배치할 총 자리가 감소한다.','Protein 수가 자동으로 증가한다.','Cell의 부피가 반드시 반으로 줄어든다.','모든 pH가 7로 고정된다.','Area와 density를 함께 봐요.'],
+ ['Enzyme A의 손상과 pH 효과를 구분할 방법은?','같은 양의 enzyme을 적정 pH에 두고 activity가 회복되는지 확인','pH와 양을 동시에 바꿈','처리군 결과만 하나 기록','Enzyme A 대신 B만 측정','적정 환경을 복구해 activity가 돌아오는지 보세요.'],
+ ['Compartment 사이의 기능적 연결 예는?','Vesicle이 ER에서 Golgi로 cargo를 옮긴다.','Membrane이 모든 solute를 항상 막는다.','모든 enzymes가 항상 같은 곳에 있다.','Nuclear envelope에 출입 경로가 없다.','구획 분리와 선택적 연결이 함께 필요해요.'],
+ ['H⁺ leak이 커지면 바로 약해질 수 있는 것은?','Proton gradient','DNA의 염기쌍 수','Ribosome의 rRNA 길이','Cell wall의 cellulose monomer 수','Barrier 역할이 약해져요.']
+ ],{
+ source:apBioChapter('Eukaryotic Cells','4-3-eukaryotic-cells'),
+ goal:'구획이 반응 조건을 분리하고 membrane surface를 제공하는 두 역할을 설명한다.',
+ prompt:'Compartment pH가 상승하면 A가 88에서 24로 감소해요. Calculate 감소량을 구하세요. Explain B가 80으로 유지될 수 있는 이유를 쓰세요. Propose A의 감소가 pH 때문인지 enzyme 손상 때문인지 분리할 비교를 설계하세요.',
+ answer:'64 units 감소(1점). pH 변화가 A의 compartment에 제한됨(1점). B는 별도 환경에 있어 조건을 유지(1점). A를 원래 pH로 되돌린 처리군과 대조군을 비교(1점). 같은 enzyme 양에서 activity를 재며, 회복은 pH 효과를 지지한다고 설명(1점).',
+ teach:'“막은 반응을 갈라놓기만 한다”는 말을 들으면 두 방의 pH 그림과 cristae에 enzyme을 놓은 그림을 나란히 그려요. 각 그림에서 막을 없앴을 때 무엇이 먼저 바뀔지 학생이 예측하게 하세요.'
+ },apCells);
+
+addApLesson('origins-compartmentalization','Origins of Cell Compartmentalization',
+ 'Topic 2.10. Mitochondria와 chloroplasts의 endosymbiotic origin을 여러 독립적인 관측으로 설명해요.',
+ '서로 다른 관측으로 organelle ancestry 비교','Illustrative support count',5,[
+ ['Structure','가상 분류에서 두 organelles의 double membrane을 첫 관측으로 기록해요.',[['Mitochondrion',1],['Chloroplast',1]]],
+ ['Genetics','별도의 organelle DNA와 bacterial-type ribosomes를 각각 두 관측으로 기록해요.',[['Mitochondrion',2],['Chloroplast',2]]],
+ ['Multiple observations','구조와 유전 자료를 합친 항목 수는 각각 4. 항목 개수는 통계적 신뢰도와 달라요.',[['Mitochondrion',4],['Chloroplast',4]]]
+ ],[
+ ['1. 두 cell type의 공통점과 차이','Prokaryotic과 eukaryotic cells에는 모두 plasma membrane, cytosol, DNA, ribosomes가 있어요. Prokaryotes의 DNA는 membrane으로 둘러싸인 nucleus 안에 있지 않고 주로 nucleoid에 모여요.',
+ 'Prokaryotes도 내부 조직화가 있어요. 일부에는 specialized membrane regions나 protein-based compartments가 있고, eukaryotic cells에는 nucleus와 다양한 membrane-bound organelles가 있어요.'],
+ ['2. Endosymbiosis 모델','한 세포가 다른 세포 안에서 장기간 살며, 세대를 거치면서 두 계통이 기능적으로 통합될 수 있어요. Mitochondria의 조상은 bacterial lineage와, chloroplasts의 조상은 cyanobacterial lineage와 연결돼요.',
+ '두 organelles는 각각 다른 ancestry를 가진다는 점을 계통 그림에 표시하세요. 사진에서 소기관이 둘러싸인 모습만으로 ER, Golgi, nucleus의 기원까지 같은 방식으로 설명할 수는 없어요.'],
+ ['3. 구조와 분자 자료 함께 보기','Mitochondria와 chloroplasts는 double membranes를 가지며 이미 존재하는 organelles에서 division으로 늘어날 수 있어요. 별개의 genomes와 bacterial ancestry를 반영하는 translation machinery도 있어요.',
+ 'Organelle genes의 sequence를 여러 계통과 비교하면 어떤 bacterial lineage와 더 가까운지 시험할 수 있어요. 크기가 비슷한 것은 독립적으로 생길 수도 있지만, 여러 genes에서 일관된 sequence pattern은 공통 조상의 설명을 더 강하게 지지해요.'],
+ ['4. 왜 organelle은 혼자 살 수 없나요?','진화 과정에서 일부 ancestral genes는 사라지거나 host nuclear genome으로 이동했어요. 오늘날 많은 organelle proteins는 nuclear genes에서 만들어져 organelle로 수입돼요.',
+ '따라서 자체 DNA와 ribosomes가 있다는 사실은 organelle이 모든 proteins를 자체적으로 만든다는 뜻과 달라요. 어떤 기능이 남았고 무엇을 host에 의존하는지 나눠 설명해요.'],
+ ['5. Evidence의 강도 말하기','모형의 막 두 겹, 크기, 자체 DNA, ribosomes는 서로 다른 종류의 관측이에요. 항목 네 개를 찾았다고 신뢰도가 4점이라고 결론 내리지 않아요. 각 관측이 어떤 대안과도 일치할 수 있는지 따져요.',
+ '서로 다른 여러 organelle genes가 특정 bacteria와 가까운 계통을 반복해서 보이면 shared ancestry에 대한 근거가 됩니다. 여러 genes와 여러 비교 종을 포함하고, 단일 관측의 예외를 설명할 수 있는지 검토해요.']
+ ],['어느 증거가 더 직접적일까요?','비슷한 크기와 여러 유전자의 일관된 sequence 유사성 중 어느 쪽이 lineage 판단에 더 도움이 되나요?','여러 genes의 계통 패턴이 상대적으로 직접적이에요. 크기는 관련이 없는 구조에서도 비슷해질 수 있어요.'],[
+ ['Prokaryotic과 eukaryotic cells 모두에 있는 것은?','Ribosomes','Membrane-bound nucleus','Mitochondria','Golgi','두 유형 모두 protein을 합성해요.'],
+ ['Prokaryotic DNA가 주로 모인 영역은?','Nucleoid','Lysosome','Golgi lumen','Thylakoid lumen','Membrane-bound nucleus와 구분해요.'],
+ ['Chloroplast ancestry와 관련된 bacterial lineage는?','Cyanobacteria','모든 bacteria가 같은 정도','Fungi','Animal cells','빛에너지를 쓰는 bacterial lineage와 연결돼요.'],
+ ['Endosymbiosis에 더 직접적인 evidence는?','여러 organelle genes가 특정 bacterial lineage와 가까운 계통 패턴','Organelle이 둥글다.','식물 세포가 크다.','세포에 물이 많다.','계통 예측을 분자 자료로 검토해요.'],
+ ['Organelle의 자체 DNA에서 직접 결론 낼 수 있는 것은?','Organelle이 자체 genome을 가진다.','모든 단백질을 스스로 만든다.','Host 없이 독립 생존한다.','Nuclear genes가 없다.','많은 proteins가 host에서 수입돼요.'],
+ ['미토콘드리아의 double membrane 하나로 무엇을 말할 수 있나요?','Endosymbiosis와 일치하는 구조적 근거 중 하나다.','정확한 bacterial 종이 확정된다.','모든 다른 설명을 배제한다.','모든 organelles가 같은 기원이다.','다른 관측과 함께 비교해요.'],
+ ['모형의 항목 수 4를 해석하면?','선택한 관측 종류를 네 개 기록했다.','조상 모델의 확률이 40%다.','통계적 유의성이 4다.','DNA가 네 염기로만 이루어져서다.','Evidence count와 통계적 강도는 별개예요.'],
+ ['대안 계통을 비교할 때 더 좋은 표본은?','여러 organelle genes와 여러 bacterial lineages','비슷한 크기의 organelle 사진 한 장','Host의 cell 크기 하나','특정 관계를 지지하는 gene 하나만','여러 비교를 하면 한 gene의 예외에 덜 의존해요.']
+ ],{
+ source:apBioChapter('Eukaryotic Origins','23-1-eukaryotic-origins'),
+ goal:'Cell types를 비교하고 structural evidence와 sequence evidence를 endosymbiosis claim에 연결한다.',
+ prompt:'Claim. Chloroplast의 기원에 대한 가설을 쓰세요. Support. 구조 증거 하나와 유전 증거 하나를 각각 제시하고 유전 증거가 왜 ancestry와 관련되는지 설명하세요. Explain 오늘날 chloroplast가 host에 의존하는 이유 하나를 쓰세요.',
+ answer:'Cyanobacterial ancestor가 host 안에서 통합되었다는 claim(1점). Double membrane 또는 기존 organelle의 division(1점). 여러 genes에서 cyanobacteria와 가까운 sequence 패턴(1점). 상속되는 sequence의 유사성을 common ancestry와 연결(1점). Nuclear genes가 부호화한 proteins를 수입한다는 근거(1점).',
+ teach:'학생에게 bacterial ancestor, host, 현대 chloroplast를 세 컷으로 그리게 해요. 마지막에 nuclear genome에서 온 protein 화살표를 추가하고, “자체 DNA가 있는데 왜 이 화살표가 필요하지?”라고 물어요.'
+ },apCells);
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (lesson.theme !== 'origins-compartmentalization') return;
+  const panel = document.createElement('section');
+  panel.className = 'study-guided';
+  const title = document.createElement('h3');
+  title.textContent = 'Unit 2 종합 FRQ · 9 points';
+  const question = document.createElement('p');
+  question.textContent = '가상 실험. 동일한 plant tissue를 같은 시간 동안 0.10, 0.20, 0.30, 0.40 M sucrose에 담갔어요. 평균 mass change는 각각 +9%, +4%, −2%, −8%였어요. (a) Construct 농도에 따른 % mass change 그래프를 그리세요. (b) Estimate 0% 교차점을 구하고 의미를 해석하세요. (c) Explain 0.40 M에서 water의 net 방향과 turgor 변화를 설명하세요. (d) Predict 같은 membrane에서 aquaporin conductance만 낮추면 짧은 시간의 mass change와 최종 교차점이 각각 어떻게 달라질지, water의 경로만 달라진다는 가정에서 설명하세요.';
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = '종합 FRQ 답안과 채점 기준 보기';
+  const answer = document.createElement('p');
+  answer.textContent = '(a) x축 sucrose concentration (M), y축 mass change (%)와 단위 표시(1점). 일관된 눈금과 0%가 보이는 범위(1점). 네 점 정확히 표시(1점). (b) 0.20 + (4/6) × 0.10 ≈ 0.27 M(1점). 모델에서 평균 net mass change가 0이 되는 농도(1점). (c) 물은 외부의 낮은 Ψ 쪽으로 net 이동(1점). 세포가 물을 잃어 turgor가 감소(1점). (d) 짧은 시간에는 막을 통과하는 물의 속도가 낮아져 질량 감소의 절댓값이 작아짐(1점). 충분히 기다리면 permeability만의 변화로 equilibrium water potential이 달라지지 않아 교차점은 같다고 예측(1점).';
+  details.append(summary, answer);
+  panel.append(title, question, details);
+  document.getElementById('worksheet').append(panel);
+});
