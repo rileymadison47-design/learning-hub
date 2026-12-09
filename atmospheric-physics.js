@@ -1,12 +1,13 @@
 'use strict';
 
-const physicsUnits = [{ id: 'met-201-foundations', title: '1단원 · 단위·벡터·대기 상태방정식', lessons: [] }];
+const hydrostaticUnit = { id: 'met-201-hydrostatic', title: '2단원 · 높이와 기압', lessons: [] };
+const physicsUnits = [{ id: 'met-201-foundations', title: '1단원 · 단위·벡터·대기 상태방정식', lessons: [] }, hydrostaticUnit];
 const airDensitySource = ['NOAA National Weather Service · Air Density', 'https://www.weather.gov/media/zhu/ZHU_Training_Page/winds/pressure_winds/Temp_Density_Pressure.pdf#page=6'];
 
-function addPhysicsLesson({theme, title, intro, labTitle, axis, max, states, goal, chapters, guided, questions, source = airDensitySource}) {
+function addPhysicsLesson({theme, title, intro, labTitle, axis, max, states, goal, chapters, guided, questions, source = airDensitySource, unit = physicsUnits[0], foundation = true}) {
   const id = 'met-201-' + theme;
-  physicsUnits[0].lessons.push({
-    id, theme, title, heading: title, intro, opening: '', notes: [],
+  unit.lessons.push({
+    id, theme, title, heading: title, intro, opening: foundation ? '가볍게 읽으려면 아래의 한눈에 보기부터 보세요. 공식, 단위 변환, 워크시트는 필요할 때 연습해도 돼요.' : '', notes: [],
     labTitle, axis, max, states: states.map(([label, detail, values]) => ({label, detail, values})),
     instructions: '먼저 예상값과 단위를 적고, 조건을 바꿔 계산값과 비교하세요.',
     caption: '학습용 모형. 표시된 조건과 가정을 기준으로 비교하세요.',
@@ -121,12 +122,22 @@ addPhysicsLesson({
  ]
 });
 
+const physicsQuickReads = {
+  'units-scale': '산 위 공기의 상태를 알려면 해면까지 환산한 기압보다 관측소에서 잰 실제 기압을 봐요. hPa는 기압, kt는 바람 속력에 붙는 단위예요.',
+  'wind-vectors': '서풍은 서쪽에서 와서 동쪽으로 불어요. 북풍과 남풍이 번갈아 불면 평균 이동이 거의 없어도 두 시간 모두 바람은 불었을 수 있어요.',
+  'air-state-equation': '기압이 같을 때 따뜻한 공기는 덜 조밀해요. 기압과 온도가 모두 같으면 습한 공기는 건조한 공기보다 조금 더 가벼워요.'
+};
+
+for (const item of physicsUnits[0].lessons) {
+  item.notes.push(['한눈에 보기', physicsQuickReads[item.theme]]);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   if (lesson.theme !== 'air-state-equation') return;
   const panel = document.createElement('section');
   panel.className = 'study-guided';
   const heading = document.createElement('h3');
-  heading.textContent = '1단원 계산 실습 · 8점';
+  heading.textContent = '선택 연습 · 1단원 계산 실습 (8점)';
   const prompt = document.createElement('p');
   prompt.textContent = '산 정상 관측소의 실제 기압은 850 hPa, 온도는 12°C, 풍향은 225°, 속력은 20 kt예요. 건조 공기를 가정해 (a) 기압·온도·속력을 SI 단위로 바꾸고 밀도를 계산하세요. (b) u와 v를 각각 구하세요. (c) 바람이 10분 유지되면 변위의 크기를 구하세요. (d) 같은 p·T에서 수증기가 포함되면 실제 밀도가 건조 근사보다 어떤 방향으로 달라지는지 설명하세요.';
   const details = document.createElement('details');
@@ -137,4 +148,38 @@ document.addEventListener('DOMContentLoaded', () => {
   details.append(summary, answer);
   panel.append(heading, prompt, details);
   document.getElementById('worksheet').append(panel);
+});
+
+addPhysicsLesson({
+ unit:hydrostaticUnit, foundation:false,
+ theme:'pressure-height', title:'왜 높은 곳은 기압이 낮을까?',
+ intro:'산 위에서는 왜 기압이 낮고, 일기도에서는 왜 기압을 해수면 높이로 맞춰 비교할까요? 계산 없이 두 가지 그림으로 이해해요.',
+ labTitle:'같은 날, 높이가 다른 세 지점', axis:'해당 높이의 실제 기압 (hPa)', max:1100,
+ states:[
+  ['해수면 부근','가상 관측 1010 hPa. 위에 놓인 공기 기둥이 가장 길어요.',[['실제 기압',1010]]],
+  ['낮은 산','가상 관측 900 hPa. 산 아래 공기는 머리 위에 있지 않아요.',[['실제 기압',900]]],
+  ['더 높은 산','가상 관측 800 hPa. 이 수치는 예시이며 고도별 실제 기압은 날씨에 따라 달라요.',[['실제 기압',800]]]
+ ],
+ goal:'공기 기둥의 무게로 고도에 따른 기압 차이를 설명하고 지도에서 실제 기압과 해면기압을 구별한다.',
+ chapters:[
+  ['1. 공기에도 무게가 있어요','같은 면적 위로 공기가 쌓인다고 생각해 보세요. 해수면에선 많은 공기가 위에 있고, 높은 산에선 이미 공기 기둥의 중간까지 올라온 상태라 머리 위의 공기가 적어요.',
+   '대기가 평형에 가깝다면 기압 차이가 공기의 무게를 받쳐 줘요. 이 균형을 정역학(hydrostatic balance)이라고 해요. 기압 자체는 아래쪽으로만 누르는 힘이 아니라 모든 방향에 작용해요.'],
+  ['2. 두 도시의 값을 같은 높이에서 비교해요','산 위 도시의 관측소 기압이 해안 도시보다 낮아도, 그것만으로 산 위에 저기압이 지나간다고 볼 수 없어요. 고도가 다르기 때문이에요.',
+   '지상 일기도에서는 이를 비교하기 위해 해면기압(sea-level pressure)을 써요. 반대로 산 위에서 공기가 실제로 받는 기압이 궁금하면 관측소 기압(station pressure)을 봐요.'],
+  ['3. 기압면은 평평한 바닥이 아니에요','일기도에서 850 hPa나 500 hPa는 높이가 아니라 기압이에요. 같은 기압을 만나는 높이는 장소마다 달라요. 그 표면을 기압면(pressure surface)이라고 불러요.',
+   '지상 기압이 다르거나 중간층의 온도가 다르면 같은 기압면의 높이도 달라질 수 있어요. 산이 아주 높으면 850 hPa가 지면보다 아래에 해당하는 곳도 있어요.'],
+  ['4. 따뜻한 공기층은 두 기압면 사이가 더 두꺼워요','같은 두 기압면에 끼인 공기층을 비교하면, 평균적으로 따뜻한 층은 밀도가 낮아 같은 압력 차이를 만드는 공기의 무게가 더 넓은 높이 범위에 걸쳐 있어요.',
+   '두 기압면 사이의 높이 차이를 층의 두께(thickness)라고 해요. 차가운 곳은 얇고 따뜻한 곳은 두껍다는 그림을 기억하면, 상층 일기도의 높이선을 읽을 때 도움이 돼요.']
+ ],
+ guided:['일기도에서 어떤 숫자를 볼까요?','한 산 위 관측소가 실제 기압 900 hPa, 인근 해안이 1010 hPa라면 산쪽에 저기압이 있다고 판단할까요?','실제 기압은 고도가 다르면 크게 달라져요. 지상의 저기압인지 판단하려면 두 지점을 같은 높이 기준으로 맞춘 해면기압과 주변의 기압 분포를 봐요.'],
+ questions:[
+ ['높은 산에 올라가면 실제 기압은 보통?','낮아져요.','높아져요.','언제나 같아요.','항상 0이에요.','머리 위 공기 기둥의 무게가 작아져요.'],
+ ['산의 실제 기압이 낮다고 해서 알 수 없는 것은?','그 지역에 지상 저기압이 지나가는지','산이 높은 곳에 있는지','그곳에서 실제로 관측한 값','해안보다 낮은 값을 읽었다는 것','고도의 효과를 먼저 구분해요.'],
+ ['지상 일기도에서 다른 고도의 지역을 비교할 때 주로 쓰는 것은?','해면기압','풍속만','관측소 실제 기압만','최고기온만','기압 비교의 높이 기준을 맞춰요.'],
+ ['산 위 공기의 실제 압력이 필요하면?','관측소 기압','무조건 해면기압','850 hPa로 고정','고도 대신 시간만 봄','같은 위치의 실제 기압이에요.'],
+ ['500 hPa 지도에서 500 hPa는?','기압','고도 500 m','풍속','기온','500 hPa를 만나는 고도는 지역마다 달라요.'],
+ ['기압면을 가장 잘 설명하는 것은?','같은 기압인 지점들을 이은 표면','같은 기온인 지점만 이은 면','고도가 언제나 동일한 표면','지상의 바람 방향','높이가 지역마다 달라질 수 있어요.'],
+ ['같은 두 기압면 사이에서 공기층이 따뜻하면 대체로?','더 두꺼워요.','더 얇아요.','언제나 같아요.','두께를 뜻하지 않아요.','따뜻한 공기층은 같은 압력 차이가 더 긴 높이 범위에 걸쳐요.'],
+ ['850 hPa면이 높은 산 아래에 있을 수 있나요?','네. 그곳의 지상 기압이 850 hPa보다 낮을 수 있어요.','아니요. 850 hPa는 언제나 지상 위예요.','850 hPa는 언제나 산 정상이에요.','높은 곳일수록 지상 기압은 늘 1013 hPa예요.','같은 기압면과 지형의 높이를 비교해요.']
+ ]
 });
