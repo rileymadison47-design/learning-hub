@@ -1600,7 +1600,9 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     canvas.width = canvas.clientWidth * scale;
     canvas.height = canvas.clientHeight * scale;
     ctx.scale(canvas.width / 430, canvas.height / 280);
-    if (astronomyPage && lesson.theme === 'starlight-spectra') {
+    if (astronomyPage && lesson.theme === 'exoplanet-transit') {
+      drawTransitCurve(ctx, state.values);
+    } else if (astronomyPage && lesson.theme === 'starlight-spectra') {
       drawStarSpectrum(ctx, state.values);
     } else if (anatomyPage && lesson.max === 0 && unitId === 'bio-nervous') {
       drawNervousDiagram(lesson.theme, state.values, ctx, text, line, dot);
