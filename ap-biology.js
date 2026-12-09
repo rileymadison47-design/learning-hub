@@ -176,3 +176,135 @@ addApChemistryLesson('macromolecules','Introduction to Macromolecules',
  answer:'처음 9 bonds, 절단 3곳, free monomers 2개예요. 예를 들어 길이 2, 2, 3, 3도 총 10단위와 조각 4개지만 free monomer가 없어요. 세 계산 각 1점, 타당한 대체 모델 1점, 조각 수와 free monomer 수 차이 설명 1점.',
  teach:'학생이 “조각이 네 개니까 monomer가 네 개야”라고 말해요. 길이가 다른 두 사례를 그려 보여 준 뒤, 무엇을 세면 free monomer인지 학생이 직접 설명하게 하는 질문을 준비하세요.'
  });
+
+const apBioChapter = (title, page) => ['OpenStax · ' + title, 'https://openstax.org/books/biology-2e/pages/' + page];
+
+addApChemistryLesson('carbohydrates','Carbohydrates',
+ 'Topic 1.4. 같은 glucose로 만든 분자도 결합 방향과 가지 구조에 따라 어떻게 달라지는지 설명해요.',
+ '같은 enzyme에 노출한 가상 polymers','Soluble product (model units)',40,[
+  ['Start','세 polymer의 시작 product는 0이에요.',[['Starch',0],['Glycogen',0],['Cellulose',0]]],
+  ['Early','가상 starch 6, glycogen 12, cellulose 0이에요.',[['Starch',6],['Glycogen',12],['Cellulose',0]]],
+  ['Later','Starch 23, glycogen 28, cellulose 0이에요. 이 자료는 모든 enzyme의 결과를 나타내지 않아요.',[['Starch',23],['Glycogen',28],['Cellulose',0]]]
+ ],[
+  ['1. Glucose에서 glycosidic bond까지','Monosaccharides는 한 단위, disaccharides는 두 단위로 이루어져요. 여러 단위를 glycosidic bonds로 연결하면 polysaccharide를 만들 수 있어요.','구성 단위가 같아도 어느 carbon 위치로 이어졌는지와 결합의 방향이 다르면 구조가 달라져요. 교실에서는 먼저 glucose 단위를 원으로 그린 뒤, 원을 잇는 선에 결합 위치를 표시해 보세요.'],
+  ['2. Storage와 branching','식물은 starch에, 동물은 주로 glycogen에 glucose를 저장해요. Starch에는 가지가 적은 amylose와 가지가 있는 amylopectin이 포함됩니다. Glycogen은 가지가 많은 구조예요.','Branch points는 여러 끝을 만들어요. 끝에서 작용하는 enzyme이라면 접근 가능한 끝이 많아질 수 있지만, 모든 enzyme이 끝에서 시작하는 것은 아니에요. 그래프에 차이가 있다고 branching만의 효과로 확정하지 않아요.'],
+  ['3. Cellulose의 structure와 function','Cellulose의 glucose는 β(1→4) glycosidic bonds로 이어져 비교적 곧은 사슬을 만들어요. 여러 사슬 사이의 상호작용은 fibers와 plant cell wall의 강도에 기여합니다.','많은 starch 분해 enzymes가 인식하는 α 연결과 cellulose의 β 연결은 달라요. 같은 재료인 glucose를 보여주고 “어느 결합을 끊어야 하지?”라고 물어보면 specificity를 설명하기 쉬워요.'],
+  ['4. 자료로 claim 세우기','Early에 glycogen의 product는 12, starch는 6이에요. “이 조건에서 glycogen의 초기 product가 더 많았다”처럼 비교한 시점과 조건을 답에 포함해요.','측정값이 0이면 사용한 측정 방식과 조건에서 product가 관찰되지 않았다는 뜻이에요. 다른 enzymes, 시간, substrate의 물리적 상태까지 포함한 모든 상황의 결론은 추가 자료가 필요해요.']
+ ],['연결 방식을 설명하기','Cellulose와 starch에 모두 glucose가 들어 있는데 왜 이 모형에서 한쪽에서만 product가 보이나요?','Glycosidic bond의 방향과 enzyme specificity가 다를 수 있어요. 모형의 enzyme과 관찰 조건에 한정해 설명해요.'],[
+ ['Starch와 cellulose의 공통 monomer는?','Glucose','Glycerol','Cysteine','Adenine','같은 glucose도 배열이 달라요.'],
+ ['Cellulose의 대표 결합은?','β(1→4)','Peptide','Phosphodiester','α(1→6)만','β 배열은 긴 사슬에 기여해요.'],
+ ['동물의 대표 glucose 저장 polymer는?','Glycogen','Cellulose','Cholesterol','RNA','Glycogen은 가지가 많은 저장 polymer예요.'],
+ ['Branching이 끝에서 작용하는 enzyme에 줄 수 있는 효과는?','접근 가능한 끝이 늘 수 있다.','모든 결합이 자동으로 끊어진다.','단위가 전부 amino acids가 된다.','끝이 항상 하나 줄어든다.','가지가 끝의 수를 바꿔요.'],
+ ['Early에서 glycogen과 starch의 차이는?','6 model units','12 model units','18 model units','0','12−6이에요.'],
+ ['Cellulose의 0을 타당하게 해석하면?','이 조건에서 검출된 product가 없었다.','어떤 enzyme도 cellulose를 분해할 수 없다.','Cellulose에는 glucose가 없다.','측정값이 모든 조건에서 0이다.','결론을 시험한 조건으로 제한해요.'],
+ ['같은 enzyme으로 polymer만 비교할 때 맞출 것은?','초기 substrate 양과 반응 시간','Polymer의 종류도 모두 동일하게 함','결과의 크기','각 시료의 enzyme을 다르게 함','질문과 무관한 변수는 통제해요.'],
+ ['Plant cell wall에서 cellulose가 구조적으로 기여하는 것은?','곧은 사슬들이 모여 만든 fibers','Amino acid 저장','Hydrophobic droplets','DNA 염기 배열','사슬 배열과 상호작용이 강도에 기여해요.']
+ ],{
+ source:apBioChapter('Carbohydrates','3-2-carbohydrates'),
+ goal:'Glucose polymer의 연결과 branching을 구조 및 기능과 연결한다.',
+ prompt:'Calculate. 새 모형의 4분 product는 starch 10, glycogen 18, cellulose 0이에요. 두 저장 polymer의 차이를 구하세요. Explain 결합과 specificity를 사용해 cellulose 결과를 설명하세요. Propose branching의 효과를 분리할 비교를 제안하세요.',
+ answer:'차이는 8 units(1점). 18과 10을 근거로 비교(1점). α와 β 결합 인식으로 cellulose 결과 설명(1점). 같은 종류의 결합을 가진 분자에서 branching만 다르게 비교(1점). Substrate 양이나 enzyme 농도 등 한 조건을 통제(1점).',
+ teach:'같은 색 glucose 원으로 직선과 가지 모형을 그리고 “재료가 같으면 enzyme이 같은 자리를 인식할까?”라고 물어보세요. 학생이 구조를 근거로 답하게 하세요.'
+ });
+
+addApChemistryLesson('lipids','Lipids',
+ 'Topic 1.5. 지방산의 모양이 packing을 바꾸는 이유와 triglycerides, phospholipids, steroids의 구조를 비교해요.',
+ '같은 온도에서 tail 구성 비교','Relative mobility (model units)',100,[
+  ['Mostly saturated','같은 온도에서 대부분 곧은 tails의 Mobility가 24예요.',[['Mobility',24]]],
+  ['Mixed tails','두 종류가 섞인 막의 Mobility는 51이에요.',[['Mobility',51]]],
+  ['More cis-unsaturated','굽은 cis-unsaturated tails가 더 많은 막의 Mobility는 78이에요.',[['Mobility',78]]]
+ ],[
+  ['1. Lipids의 공통점과 차이','많은 lipids는 nonpolar 부분이 커서 water와 잘 섞이지 않아요. 그러나 같은 단위가 반복되어 하나의 polymer를 이루는 구조만 있는 것은 아니에요.','Triglyceride는 glycerol에 fatty acids 세 개가 ester bonds로 연결되고, 주요 저장 형태로 쓰일 수 있어요. Steroid는 결합된 고리 구조를 가져 triglyceride와 모양이 달라요.'],
+  ['2. Saturated와 cis-unsaturated tails','Saturated fatty acid에는 carbon–carbon double bond가 없어요. Cis double bond가 있으면 그 주변이 굽어 사슬끼리 정렬하기 어려워질 수 있어요.','동일한 온도와 tail length를 가정한 모델에서는 cis-unsaturated tails 비율이 높을 때 서로 촘촘히 배열되기 어려워 mobility가 높아질 수 있어요. 모든 double bond가 같은 굽음을 만든다고 일반화하지 않아요.'],
+  ['3. Phospholipid에서 bilayer까지','전형적인 phospholipid는 hydrophilic head와 hydrophobic tails를 함께 가진 amphipathic molecule이에요. Water 속에서는 heads가 물과 맞닿고 tails가 안쪽으로 모인 bilayer가 형성될 수 있어요.','Bilayer는 모두 고정된 판이 아니에요. 많은 lipids가 옆으로 이동할 수 있고, 얼마나 잘 움직이는지는 조성, 온도, 다른 구성 요소에 따라 달라질 수 있습니다.'],
+  ['4. Mobility와 permeability를 구분','Mobility는 분자가 막 안에서 움직이는 정도를 나타낼 수 있어요. 특정 solute가 막을 얼마나 통과하는가는 permeability이며, 이 그래프는 permeability를 직접 재지 않아요.','자료를 읽을 때 같은 온도를 썼는지 먼저 보세요. 막 조성도 바꾸고 온도도 바꾸면 어느 변화가 관찰을 설명하는지 구분하기 어려워요.']
+ ],['막을 다시 그리기','Water가 양쪽에 있는 bilayer에서 heads와 tails를 어디에 그리나요? Cis-unsaturated tails가 많아지면 packing을 어떻게 예측하나요?','Heads는 water를, tails는 막 안쪽을 향해요. 굽은 tails는 배열이 덜 촘촘해질 수 있어요.'],[
+ ['Triglyceride의 구조는?','Glycerol + fatty acids 세 개','Sugar + phosphate + base','Amino acids 두 개','Cis double bond만','세 tails가 glycerol에 연결돼요.'],
+ ['Steroid의 대표 형태는?','서로 연결된 여러 고리','한 종류의 monosaccharide 사슬','Phosphate 두 개만','모든 구조가 같은 직선','결합된 고리 구조가 특징이에요.'],
+ ['Saturated fatty acid의 carbon 사슬은?','Carbon–carbon double bond가 없다.','모든 결합이 double bond다.','Cis double bond가 반드시 하나다.','Carbon이 없다.','Saturated와 unsaturated를 구별하는 기준이에요.'],
+ ['Cis double bond가 packing에 미칠 수 있는 영향은?','굽은 형태로 촘촘한 배열을 어렵게 한다.','항상 직선만 만든다.','모든 tails를 물에 녹인다.','Head를 제거한다.','같은 조건에서 막 mobility에 영향을 줄 수 있어요.'],
+ ['Bilayer 중앙에서 주로 마주하는 부분은?','Hydrophobic tails','Phosphate heads','Amino groups만','Water와 ions만','Tails가 물에 덜 노출되도록 모여요.'],
+ ['두 극단의 mobility 차이는?','54 model units','24 model units','78 model units','102 model units','78−24예요.'],
+ ['Mobility 자료로 직접 알 수 없는 것은?','특정 solute의 permeability','막대의 차이','가장 높은 관측값','측정한 label','서로 다른 물리량이에요.'],
+ ['Packing 비교의 중요한 control은?','Temperature','결과의 막대 색','그래프 제목','유의하게 큰 값만 선택','온도 또한 lipid movement에 영향을 줘요.']
+ ],{
+ source:apBioChapter('Lipids','3-3-lipids'),
+ goal:'Lipid 구조를 그려서 storage, bilayer와 mobility의 관계를 설명한다.',
+ prompt:'Predict. 동일 온도에서 막 X는 곧은 saturated tails가 많고 Y는 cis-unsaturated tails가 많아요. 어느 쪽 mobility가 더 높을지, 그 기전과 통제 변수 하나를 쓰세요. Explain 이 결과가 ion permeability를 직접 입증하지 못하는 이유를 쓰세요.',
+ answer:'Y가 높을 가능성(1점). Cis double bond에 의한 굽음(1점)과 덜 촘촘한 packing(1점). Tail length나 temperature 등 조건 통제(1점). Mobility와 ion permeability는 별도 측정(1점).',
+ teach:'학생이 “모든 lipid는 hydrophobic이니 phospholipid도 물 쪽을 향하는 부분이 없다”고 말해요. Head와 tails를 다른 색으로 그리고 bilayer의 어느 면에 물이 있는지 학생에게 되물어요.'
+ });
+
+addApChemistryLesson('nucleic-acids','Nucleic Acids',
+ 'Topic 1.6. DNA와 RNA의 구조를 그리고 backbone의 5′→3′ 방향과 상보적 pairing을 구분해요.',
+ '표준 DNA base pairing의 가상 계수','Base count (model)',16,[
+  ['Strand A','한 가닥의 A는 9, T는 3이에요. 한 가닥에서 두 값이 같을 필요는 없어요.',[['A',9],['T',3]]],
+  ['Complement','상보적인 가닥의 A는 3, T는 9예요.',[['A',3],['T',9]]],
+  ['Duplex total','두 가닥을 합치면 A와 T가 각각 12예요.',[['A',12],['T',12]]]
+ ],[
+  ['1. Nucleotide를 세 부분으로 그리기','Nucleotide는 phosphate, five-carbon sugar와 nitrogenous base로 이루어져요. DNA는 deoxyribose를, RNA는 ribose를 사용해요.','DNA의 일반적인 bases는 A, T, G, C이고 RNA에서는 보통 T 대신 U가 쓰여요. RNA는 흔히 한 가닥으로 존재하지만, 접힌 일부가 상보적으로 짝을 이룰 수 있어요.'],
+  ['2. Backbone과 가닥 사이의 결합','한 가닥에서 nucleotides를 잇는 결합은 phosphodiester bond예요. 두 DNA strands의 상보적인 bases 사이의 hydrogen bonds와 혼동하기 쉬워요.','수업에서는 두 backbone을 실선으로 그리고 가운데 pairing을 점선으로 표시하세요. 두 가닥이 분리돼도 backbone은 그대로 남을 수 있다는 점을 학생에게 보여 주세요.'],
+  ['3. 5′와 3′ 방향','5′와 3′는 sugar의 carbon 위치에서 나온 이름이에요. 두 DNA 가닥은 antiparallel이라 대응 위치를 같은 쪽에서 보면 반대 방향으로 읽힙니다.','짧은 모형 5′–ATG–3′의 맞은편에 3′–TAC–5′를 놓으세요. 그 상보 가닥을 5′부터 쓰라는 질문에는 반대쪽부터 읽어 5′–CAT–3′로 적어요.'],
+  ['4. Pairing으로 자료 검증','완전한 표준 double-stranded DNA에서는 가닥 전체를 합쳤을 때 A와 T, G와 C가 각각 같은 수예요. 한 가닥에서는 이 비율이 맞을 필요가 없어요.','예를 들어 double-stranded DNA의 A가 30%라면 T도 30%예요. 남은 40%를 G와 C가 나눠 각각 20%예요. 먼저 한 가닥인지 두 가닥 합계인지 확인하세요.']
+ ],['방향을 손으로 표시','5′–TGA–3′의 complement를 먼저 맞은편 방향으로, 그 다음 5′→3′ 방향으로 써 보세요.','맞은편은 3′–ACT–5′이고 5′부터 다시 쓰면 5′–TCA–3′예요.'],[
+ ['Nucleotide의 구성은?','Phosphate, sugar, nitrogenous base','Glycerol과 fatty acids','Amino group만','Glucose 두 개','세 구성 요소를 그림에 표시할 수 있어요.'],
+ ['RNA의 sugar는?','Ribose','Deoxyribose','Glycogen','Cellulose','RNA는 ribose를 사용해요.'],
+ ['한 DNA 가닥의 backbone을 잇는 결합은?','Phosphodiester bond','Hydrogen bond만','Peptide bond','Glycosidic bond만','가닥의 backbone을 잇는 공유 결합이에요.'],
+ ['DNA 두 가닥의 방향 관계는?','Antiparallel','둘 다 같은 방향','양쪽에 5′ 끝만 있다.','방향이 정의되지 않는다.','두 가닥의 5′→3′ 방향이 서로 반대예요.'],
+ ['5′–ATG–3′와 짝짓는 가닥을 자체 5′→3′ 방향으로 쓰면?','CAT','TAC','ATG','GTA','위치를 맞춰 TAC를 적은 뒤 반대로 읽어요.'],
+ ['완전한 이중 가닥에서 A가 30%면 G는?','20%','30%','40%','70%','A와 T에 60%를 배정하고 나머지를 나눠요.'],
+ ['한 가닥의 A와 T는 반드시 같나요?','아니요. 표준 pairing 조건의 이중 가닥 합계에서 관계가 성립해요.','한 가닥에서도 항상 같아요.','RNA에서만 항상 같아요.','DNA에 T가 없어요.','관찰한 범위를 확인해야 해요.'],
+ ['RNA가 접힐 수 있는 이유 중 하나는?','한 RNA 안의 상보적 영역이 짝지을 수 있다.','RNA는 반드시 모두 직선이다.','Nucleotide에 bases가 없다.','모든 RNA가 지방으로 둘러싸인다.','한 가닥에서도 서로 다른 부분이 만날 수 있어요.']
+ ],{
+ source:apBioChapter('Nucleic Acids','3-5-nucleic-acids'),
+ goal:'Nucleotide와 backbone 구조를 그리고 pairing과 5′→3′ 방향을 가르친다.',
+ prompt:'Construct a model. 5′–AGC–3′와 맞은편 가닥을 방향 표시와 함께 그리세요. Identify 두 결합 유형을 표시하고, Calculate 전체 표준 DNA에서 C가 18%라면 A의 비율을 구하세요.',
+ answer:'맞은편은 3′–TCG–5′예요. 상보적인 문자(1점), 반대 방향(1점), 가닥 내 phosphodiester(1점), 가닥 사이 hydrogen bonds(1점), C와 G가 각각 18%여서 A와 T가 각각 32%(1점).',
+ teach:'학생이 “두 가닥을 벌리면 backbone이 잘려”라고 말해요. 점선만 지운 모형을 보여주고, 두 가닥의 5′와 3′ 끝이 그대로 남아 있는지 묻습니다.'
+ });
+
+addApChemistryLesson('proteins','Proteins',
+ 'Topic 1.7. Amino acid sequence와 접힌 구조를 구분하고 protein의 양과 기능을 각각 해석해요.',
+ 'Protein 양과 activity의 분리','Percent of reference',120,[
+  ['Reference','Protein 양과 activity를 각각 100%로 기준화했어요.',[['Protein',100],['Activity',100]]],
+  ['Less protein','Protein 양 50%, activity 50%예요. 양 감소와 전체 activity가 같은 비율이에요.',[['Protein',50],['Activity',50]]],
+  ['Lower activity','Protein 양 100%, activity 25%예요. 같은 양으로 환산해도 activity가 낮아요.',[['Protein',100],['Activity',25]]]
+ ],[
+  ['1. Amino acids와 peptide bonds','Amino acid에서 amino group, carboxyl group과 R group을 표시하세요. R group은 amino acid마다 달라 주변 물질과 상호작용하는 방식에 영향을 줘요.','Peptide bonds가 amino acids를 이어 polypeptide를 만들어요. N-terminus와 C-terminus를 표시하면 sequence를 읽는 방향을 구분할 수 있어요.'],
+  ['2. 네 수준의 구조','Primary는 amino acid sequence, secondary는 backbone의 hydrogen bonding으로 형성되는 α helix나 β sheet 같은 국소 패턴이에요.','Tertiary는 한 polypeptide의 전체 3차원 모양이고 quaternary는 여러 polypeptide subunits의 배열이에요. 모든 protein이 여러 subunits를 가지는 것은 아니에요.'],
+  ['3. Folding 변화와 기능','Hydrophobic interactions, ionic interactions, hydrogen bonds와 일부 disulfide bonds가 구조에 기여할 수 있어요. 변화가 결합 부위의 모양이나 전하를 바꾸면 기능이 달라질 수 있습니다.','pH나 온도가 바뀌어 denaturation이 일어나도 peptide bonds가 모두 끊어지는 것은 아니에요. Sequence가 그대로인데 activity가 낮아지는 모형을 그려 보세요.'],
+  ['4. 양과 기능을 따로 측정','100%의 protein 양과 25%의 activity라면 “protein 양이 줄어 activity가 감소했다”만으로는 설명이 어려워요. Folding, 위치나 필요한 cofactor처럼 다른 가설을 시험해요.','상대 activity를 상대 protein 양으로 나눠 비교할 수 있어요. 50/50은 기준의 100/100과 같은 비율이지만, 25/100은 기준의 1/4이에요.']
+ ],['Activity를 양으로 나누기','Less protein과 Lower activity의 상대 비율을 각각 구하고, 양만으로 설명하기 어려운 장면을 고르세요.','1과 0.25예요. Lower activity는 양이 기준과 같으므로 다른 설명이 필요해요.'],[
+ ['Protein의 primary structure는?','Amino acid sequence','여러 subunits의 배열','α helix 자체','혈액 중 전체 농도','순서가 primary structure예요.'],
+ ['Secondary structure에 중요한 것은?','Backbone의 hydrogen bonds','DNA base pairing만','Phosphate bilayer','Glycosidic branching','국소 반복 구조가 생길 수 있어요.'],
+ ['Quaternary structure가 필요한 경우는?','여러 polypeptides가 조립된다.','모든 protein이 한 가닥만 있다.','DNA 가닥을 복사한다.','Water만 모인다.','여러 subunits 사이의 배열이에요.'],
+ ['Amino acids 사이를 연결하는 결합은?','Peptide bond','Phosphodiester bond','Glycosidic bond','Lipid bilayer','Polypeptide의 backbone을 이뤄요.'],
+ ['Denaturation이 일어날 때 가능한 것은?','Sequence가 유지돼도 folding이 달라진다.','항상 peptide bonds가 모두 끊어진다.','R groups가 모두 동일해진다.','모든 protein이 DNA가 된다.','Folding과 사슬 절단을 구별해요.'],
+ ['Protein 100%, activity 25%의 상대 비율은?','0.25','4','1','0.75','25/100이에요.'],
+ ['Activity 감소의 원인이 folding인지 보려면?','구조나 결합 능력을 추가로 비교한다.','Protein 존재만으로 확정한다.','표의 단위를 지운다.','합계만 다시 계산한다.','Activity 변화에는 여러 설명이 가능해요.'],
+ ['R group의 차이가 기능에 영향을 줄 수 있는 이유는?','주변 물질과의 상호작용이 달라질 수 있다.','모든 side chains가 같아진다.','Folding과 상호작용은 무관하다.','항상 peptide bond 자체가 없어진다.','전하나 소수성 변화가 결합 및 folding에 영향을 줄 수 있어요.']
+ ],{
+ source:apBioChapter('Proteins','3-4-proteins'),
+ goal:'Protein 구조 네 수준을 비교하고 양과 기능의 차이를 자료로 설명한다.',
+ prompt:'Explain. 처리한 시료의 Protein 양은 80%, Activity는 20%예요. 양 대비 상대 activity를 계산하고, 가능한 분자 기전과 이를 시험할 측정을 제안하세요. Explain 이 값만 보고 어떤 결합이 끊어졌다고 단정할 수 없는 이유도 쓰세요.',
+ answer:'20/80 = 0.25(1점). 양 감소만으로 설명하기 어려움(1점). Folding이나 active site의 모양 변화 등 기전(1점). 구조나 substrate binding 등 관련 측정(1점). 여러 기전이 같은 activity 값을 낼 수 있으므로 특정 결합을 확정하기 어려움(1점).',
+ teach:'학생이 “열 때문에 protein이 사라졌다”고 답해요. 접힌 모양과 단위의 순서를 각각 그린 뒤, 이 주장에 답하려면 protein의 양과 activity 중 무엇을 재야 하는지 물어보세요.'
+ });
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (lesson.theme !== 'proteins') return;
+  const panel = document.createElement('section');
+  panel.className = 'study-guided';
+  const title = document.createElement('h3');
+  title.textContent = 'Unit 1 종합 FRQ · 8점';
+  const question = document.createElement('p');
+  question.textContent = '네 가상 모형에서 A는 glucose polymer인데 한 enzyme에서 product가 0이고 다른 enzyme에서는 20이에요. B는 cis-unsaturated tails가 많은 phospholipid membrane이에요. C는 표준 double-stranded DNA에서 G가 22%예요. D는 열 처리 뒤 protein 양 80%, activity 20%예요. A의 결합과 enzyme specificity를 연결하고 통제 변수 하나를 쓰세요. B의 tail 배열과 mobility를 예측하세요. C의 A 비율을 계산하고 근거를 적으세요. D의 양 대비 activity를 계산하고 구조 변화로 설명할 가설을 하나 쓰세요.';
+  const solution = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = '종합 FRQ 모범 답안과 채점 기준 보기';
+  const answer = document.createElement('p');
+  answer.textContent = 'A는 enzyme에 따라 특정 glycosidic bond를 인식하는 정도가 다를 수 있으며 substrate 양이나 반응 시간을 맞춥니다(2점). B는 굽은 tails가 촘촘한 packing을 제한하므로 같은 온도에서 mobility가 높을 수 있어요(2점). C는 G와 C 각각 22%, 남은 56%를 A와 T가 나눠 A가 28%예요(2점). D는 20/80 = 0.25이며 folding이 바뀌어 결합 부위의 모양이 달라졌을 가능성이 있어요(2점).';
+  solution.append(summary, answer);
+  panel.append(title, question, solution);
+  document.getElementById('worksheet').append(panel);
+});
