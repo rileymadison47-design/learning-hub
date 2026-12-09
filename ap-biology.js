@@ -661,3 +661,200 @@ document.addEventListener('DOMContentLoaded', () => {
   panel.append(title, question, details);
   document.getElementById('worksheet').append(panel);
 });
+
+const apEnergetics = { id: 'ap-energetics', title: 'Unit 3 · Cellular Energetics', lessons: [] };
+apUnits.push(apEnergetics);
+
+addApLesson('enzymes', 'Enzymes',
+ 'Topic 3.1. Enzyme이 반응을 빠르게 하는 이유를 energy diagram과 분자 모형으로 설명해요.',
+ '같은 반응의 activation energy 비교','Activation energy (model units)',100,[
+ ['No catalyst','Forward 70, reverse 90. Product는 reactant보다 20 units 낮아요.',[['Forward',70],['Reverse',90]]],
+ ['Working enzyme','Forward 30, reverse 50. 같은 시작점과 끝점을 잇는 낮은 경로예요.',[['Forward',30],['Reverse',50]]],
+ ['Altered active site','Forward 56, reverse 76. 모형에서 transition state 안정화 효과가 작아졌어요.',[['Forward',56],['Reverse',76]]]
+ ],[
+ ['1. 빨리 일어나는 반응과 가능한 반응','책상 위의 종이는 산소와 반응해 더 안정한 products를 만들 수 있지만, 일상 조건에서 갑자기 타지 않아요. 반응을 시작할 때 넘어야 하는 energy barrier가 있기 때문이에요. 이 장벽을 activation energy라고 해요.',
+ 'Energy diagram의 x축은 시간 대신 reaction progress예요. y축에 free energy를 표시하고 시작점 reactants, 가장 높은 transition state, 끝점 products를 그려요. 시작점에서 정상까지 높이가 forward activation energy, 끝점에서 정상까지 높이가 reverse activation energy예요.'],
+ ['2. Catalysis는 경로를 바꿔요','Enzyme은 substrate가 반응할 수 있는 경로를 제공해 activation energy를 낮춰요. 예를 들어 두 substrates를 알맞은 방향으로 배치하거나, 특정 bond를 변형시키거나, transition state의 charge를 안정화할 수 있어요.',
+ 'Catalyst가 forward 경로의 장벽을 40 units 낮추면 같은 경로를 역으로 통과할 때의 장벽도 40 units 낮아져요. Reactants와 products의 free-energy difference(ΔG)는 같은 조건에서 −20 units로 유지돼요. Equilibrium에 도달하는 시간은 달라질 수 있지만 equilibrium 자체는 그대로예요.'],
+ ['3. Active site와 induced fit','Active site는 substrate가 결합하고 반응하는 영역이에요. Substrate와 enzyme 사이에는 shape뿐 아니라 charge, polarity, hydrogen bonding 같은 상호작용이 중요해요.',
+ 'Induced fit에서는 substrate가 접근하고 결합할 때 enzyme의 conformation이 바뀔 수 있어요. 반응 뒤에는 product가 떨어져 나오고 enzyme이 다시 작동할 수 있어요. Active site에 들어간다는 사실만으로 해당 분자가 substrate라는 결론을 내릴 수는 없어요.'],
+ ['4. 단백질의 구조와 반응을 연결해요','Active site의 amino acid side chain 하나가 결합의 방향이나 charge를 조절할 수 있어요. 위치나 성질이 달라지면 substrate binding 또는 결합 후 반응 속도가 바뀔 수 있어요. 변화가 active site 바깥에 있어도 전체 conformation에 영향을 줄 수 있어요.',
+ 'Enzyme activity가 낮다는 관측만 보고 substrate가 약하게 결합한다고 결론 내리기 어려워요. 결합량과 시간당 product 양을 따로 재면 binding이 달라졌는지, 결합한 뒤의 catalysis가 달라졌는지 구분할 수 있어요.'],
+ ['5. Enzyme을 비교하는 실험','같은 농도의 substrate와 같은 양의 enzyme을 쓰고, 초기 product-versus-time 그래프의 기울기를 비교해요. 초기에 측정하면 substrate depletion이나 product accumulation이 비교에 미치는 영향을 줄일 수 있어요.',
+ 'Enzyme이 없는 대조군으로 배경 반응을 확인해요. 예를 들어 10초에 product가 2에서 12 µmol로 늘었다면 평균 초기 속도는 (12−2)/10 = 1 µmol/s예요. 한 시간 뒤의 최종 product와 초기 속도를 별도로 해석하세요.']
+ ],['두 경로 그리기','Reactant를 100 units에 놓았을 때 catalyst가 없는 경우와 working enzyme의 꼭대기, product를 어디에 그릴까요?','Product는 둘 다 80. 꼭대기는 uncatalyzed 170, catalyzed 130이에요. 역방향 장벽도 각각 90과 50인지 확인해요.'],[
+ ['Activation energy를 나타내는 높이 차이는?','Reactants와 transition state','Reactants와 products','Products 두 종류의 농도','반응 전후 enzyme 농도','Reactants에서 장벽의 꼭대기까지예요.'],
+ ['두 정방향 장벽 70과 30의 차이는?','40 units','20 units','50 units','100 units','70−30 = 40이에요.'],
+ ['Working enzyme 조건의 반응 ΔG는?','−20 units','−40 units','+20 units','+50 units','Forward barrier − reverse barrier = 30−50이에요.'],
+ ['Induced fit을 설명하는 것은?','Substrate 결합에 따라 active site의 conformation이 달라질 수 있다.','Active site는 언제나 고정되어 있다.','Enzyme이 product로 소모된다.','Substrate가 enzyme의 DNA sequence를 바꾼다.','결합 과정에서 두 분자의 위치와 모양이 조정될 수 있어요.'],
+ ['Enzyme을 넣었을 때 예측되는 변화는?','Equilibrium에 더 빨리 도달한다.','Equilibrium에서 product 비율이 반드시 더 높다.','Reverse reaction이 불가능해진다.','모든 endergonic reaction의 ΔG가 음수가 된다.','Catalysis는 속도에 영향을 줘요.'],
+ ['결합량은 같은데 초기 product rate가 낮다면?','결합 뒤의 catalysis가 느려졌을 수 있다.','Substrate가 전혀 결합하지 않는다.','반응의 ΔG가 0이라는 증거다.','Equilibrium이 항상 달라진다.','Binding과 chemical conversion은 별도 단계예요.'],
+ ['12초 동안 product가 1에서 7 µmol로 늘면 평균 속도는?','0.50 µmol/s','2 µmol/s','6 µmol/s','0.58 µmol/s','(7−1)/12로 계산해요.'],
+ ['Enzyme 없이 비교하는 조건이 알려주는 것은?','Catalyst가 없어도 일어나는 배경 반응','Active site의 정확한 구조','Enzyme의 sequence','Equilibrium이 항상 0인지','대조군으로 baseline을 확인해요.']
+ ],{
+ source:apBioChapter('Enzymes','6-5-enzymes'),
+ goal:'Energy diagram에서 activation energy와 ΔG를 구분하고 enzyme structure를 rate에 연결한다.',
+ prompt:'Uncatalyzed와 catalyzed의 forward activation energy가 70과 30, reverse가 90과 50이에요. Calculate ΔG를 각각 구하세요. Explain rate가 바뀌는 이유를 제시하고, substrate binding이 약해졌다는 주장을 직접 확인할 측정 하나를 제안하세요.',
+ answer:'Uncatalyzed ΔG = −20(1점). Catalyzed ΔG = −20(1점). Enzyme이 transition state로 가는 낮은 장벽의 경로를 제공(1점). 시작과 끝의 free energy가 유지돼 equilibrium은 같음(1점). 동일 substrate 농도에서 enzyme에 결합한 substrate의 양을 비교(1점).',
+ teach:'같은 출발점과 도착점을 가진 높은 산길과 낮은 고갯길을 그려요. 학생에게 “낮은 길을 쓰면 도착점 높이도 달라져?”라고 묻고, 그림에 ΔG와 activation energy를 서로 다른 화살표로 표시하게 해요.'
+ }, apEnergetics);
+
+addApLesson('enzyme-environment', 'Environmental Impacts on Enzyme Function',
+ 'Topic 3.2. Temperature, pH, substrate concentration과 inhibition이 enzyme activity를 어떻게 바꾸는지 자료로 판단해요.',
+ '온도별 enzyme activity와 냉각 후 회복','Rate (model units/min)',100,[
+ ['15 °C exposure','15 °C 직접 측정 24, 35 °C 복귀 후 78.',[['During exposure',24],['At 35 °C afterward',78]]],
+ ['35 °C exposure','35 °C 직접 측정 80, 같은 온도 유지 후 79.',[['During exposure',80],['At 35 °C afterward',79]]],
+ ['65 °C exposure','65 °C 직접 측정 6, 35 °C 복귀 후 9.',[['During exposure',6],['At 35 °C afterward',9]]]
+ ],[
+ ['1. 낮은 온도와 높은 온도의 효과가 다를 수 있어요','온도가 낮으면 분자 운동이 느려지고 반응에 필요한 collision이 일어날 가능성이 줄어 activity가 낮아질 수 있어요. 따뜻한 조건으로 돌아왔을 때 activity가 회복된다면 가역적인 느려짐과 일치해요.',
+ '온도가 지나치게 높으면 folding을 유지하는 상호작용이 깨져 active site 구조가 달라질 수 있어요. 65 °C에서 6, 이후 35 °C에서 9라는 결과는 지속적인 기능 손상과 일치해요. 구조를 직접 관측한 자료는 아니므로 aggregation 등 다른 가능성도 남아요.'],
+ ['2. pH는 protonation과 구조를 바꿔요','pH가 달라지면 enzyme side chains나 substrate의 protonation과 charge가 바뀌어요. 결합력 또는 반응을 돕는 성질이 달라져 activity가 변할 수 있어요. 극단적인 pH에서는 전체 구조도 영향을 받을 수 있어요.',
+ '예를 들어 lysosome enzyme과 cytosolic enzyme의 rate-versus-pH 곡선에서 peak가 서로 다를 수 있어요. 같은 조건에서 buffer마다 다른 성분이 영향을 주는지 고려하고, 결과를 특정 enzyme과 substrate의 조합에 한정해요.'],
+ ['3. Substrate와 enzyme을 각각 바꾸기','Enzyme 농도가 일정하면 낮은 substrate 농도에서는 substrate가 증가할수록 initial rate가 빨라져요. 높은 substrate 농도에서는 많은 active sites가 사용 중이라 rate가 plateau에 가까워져요.',
+ 'Substrate가 충분한 조건에서 active enzyme 양을 늘리면 동시에 반응할 수 있는 sites가 늘어나 최대 속도가 커질 수 있어요. 같은 enzyme 양에서 substrate를 더 넣는 상황과 그래프를 나눠 그려 보세요.'],
+ ['4. Inhibition 곡선의 가능한 설명','Competitive inhibition의 단순한 모델에서는 inhibitor와 substrate가 같은 active site를 두고 경쟁해요. Substrate가 아주 많아지면 경쟁을 이길 가능성이 커져 같은 최대 속도에 접근할 수 있어요.',
+ 'Allosteric inhibitor는 다른 위치에 결합해 enzyme의 activity를 바꿀 수 있어요. 단순한 pure noncompetitive 모델에서는 최대 속도가 낮아지고 substrate를 더 넣어도 원래 plateau로 회복되지 않아요. 결합 위치만으로 모든 실험 곡선의 모양을 단정하진 않아요.'],
+ ['5. 자료를 해석하기 전에 조건 확인','온도를 바꾼 시간, 온도를 되돌린 뒤 측정할 때까지 걸린 시간, pH, enzyme과 substrate 양을 통제해요. Independent samples를 여러 번 반복하고 각 조건의 평균과 variability를 비교하세요.',
+ '회복 비교에선 35 °C를 그대로 유지한 대조군이 필요해요. 이렇게 해야 단순히 시간이 지나서 activity가 줄었는지와 온도 처리 때문에 변했는지를 구분할 수 있어요.']
+ ],['비슷한 결과, 다른 원인','15 °C와 65 °C 모두 초기 activity가 낮아요. 한 번만 측정했다면 왜 원인을 구분할 수 없나요?','낮은 값만으로 reversibility를 판단할 수 없어요. 모든 시료를 같은 35 °C로 되돌려 같은 시간에 비교해요.'],[
+ ['15 °C 노출 후 35 °C에서 속도 78의 의미는?','낮은 온도의 효과가 대부분 회복됐다는 해석과 일치한다.','Enzyme이 전부 분해됐다.','35 °C가 모든 enzymes의 최적 온도다.','Substrate가 전혀 남지 않았다.','같은 최종 온도에서 대조군 79와 비교해요.'],
+ ['65 °C 노출 후 회복 속도와 대조군 회복 속도의 차이는?','70 units/min','79 units/min','9 units/min','88 units/min','79−9 = 70이에요.'],
+ ['pH가 active site에 영향을 주는 직접적인 경로는?','Side-chain protonation과 charge를 바꾼다.','DNA 유전자 수를 항상 바꾼다.','모든 substrate의 질량을 두 배로 늘린다.','온도만 바꾼다.','Charge 변화는 binding과 반응에 영향을 줄 수 있어요.'],
+ ['Substrate를 많이 넣어도 기울기가 거의 늘지 않는 이유는?','많은 active sites가 이미 사용 중이다.','Enzyme이 무조건 전부 분해된다.','Product가 만들 수 없게 된다.','Substrate가 항상 모두 inhibitor로 바뀐다.','고정된 enzyme 양의 수용 능력에 가까워져요.'],
+ ['단순 competitive 모델에서 substrate를 높이면?','억제 없는 최대 속도에 접근할 수 있다.','최대 속도가 항상 0이 된다.','Binding site가 영구히 파괴된다.','Enzyme이 없어도 같은 rate가 된다.','Substrate가 inhibitor와 경쟁할 수 있어요.'],
+ ['단순 pure noncompetitive 모델에서 예상되는 것은?','최대 속도가 줄어든다.','원래 plateau가 항상 유지된다.','기질과 같은 자리에서만 결합한다.','모든 농도에서 rate가 증가한다.','Substrate 증가만으로 낮아진 최대치를 회복시키기 어려워요.'],
+ ['가열 처리의 효과를 분리할 조건은?','같은 enzyme 양과 pH에서 exposure temperature만 바꾼다.','높은 온도에서만 enzyme 양을 늘린다.','처리군의 substrate를 모두 다르게 한다.','시간과 온도를 동시에 바꾼다.','독립 변수 하나의 영향을 비교해요.'],
+ ['65 °C의 낮은 activity만으로 결론 낼 수 있는 것은?','해당 조건에서 관측된 rate가 낮다.','Protein의 primary sequence가 끊어졌다.','회복되지 않는다는 것이 이미 입증됐다.','Active site 구조를 직접 확인했다.','회복과 구조에는 별도 관측이 필요해요.']
+ ],{
+ source:apBioChapter('Enzymes','6-5-enzymes'),
+ goal:'조건 변화에 따른 rate와 회복 자료로 가설을 비교한다.',
+ prompt:'15 °C 노출군은 24 → 78, 65 °C 노출군은 6 → 9, 35 °C 대조군은 80 → 79예요. Calculate 두 노출군의 rate 증가량. Explain 두 패턴과 일치하는 원인. Propose 가열 시간의 영향을 분리할 비교를 제안하세요.',
+ answer:'15 °C +54(1점), 65 °C +3 units/min(1점). 15 °C 결과는 가역적인 운동·반응 속도 감소와 일치(1점). 65 °C 결과는 active site를 포함한 구조나 기능의 지속적 손상과 일치(1점). 같은 온도에서 exposure time만 바꾼 뒤 동일 35 °C에서 rate를 측정(1점).',
+ teach:'학생이 “차가운 enzyme도 망가졌다”고 하면 두 시료를 같은 온도로 돌려놓는 두 번째 측정을 그려요. 회복했다는 말에 어떤 수치가 근거인지 학생이 직접 골라 설명하게 해요.'
+ }, apEnergetics);
+
+addApLesson('cellular-energy','Cellular Energy',
+ 'Topic 3.3. ATP가 세포 일을 어떻게 돕고, electron carriers가 다음 단계로 무엇을 전달하는지 연결해요.',
+ '가상 ATP coupling의 free-energy 수지','ΔG의 크기 (model kJ/mol)',40,[
+ ['Uncoupled','합성 ΔG +18, 연결된 ATP hydrolysis 없음.',[['Required',18],['Released',0]]],
+ ['ATP coupled','합성 +18, ATP hydrolysis −32. Coupled ΔG = −14.',[['Required',18],['Released',32]]],
+ ['Higher demand','다른 합성은 +36, ATP hydrolysis −32. Coupled ΔG = +4.',[['Required',36],['Released',32]]]
+ ],[
+ ['1. Energy와 matter를 따로 추적해요','Cell은 열린 시스템이에요. 주위와 matter와 energy를 주고받으며 내부 organization을 유지해요. Chemical reaction에서 atoms는 재배열되고, energy는 전달되거나 heat로 환경에 퍼질 수 있어요.',
+ '빛을 흡수하거나 food를 분해해 얻은 에너지 일부가 cellular work에 쓰여요. 전체적으로 energy가 보존돼도 모든 energy가 다음 cell process에 그대로 사용 가능한 형태로 남지는 않아요.'],
+ ['2. ΔG는 방향, activation energy는 장벽','ΔG < 0인 exergonic reaction은 주어진 조건에서 forward로 진행하기에 thermodynamically favorable해요. ΔG > 0인 endergonic reaction은 다른 과정과 결합하면 진행에 유리해질 수 있어요.',
+ 'ΔG만 보고 속도를 알 수 없어요. 앞 레슨의 energy diagram에 별도 장벽을 그리세요. 이 레슨의 막대그래프는 ΔG 크기를 보여 주고, 부호는 설명에서 확인해요.'],
+ ['3. ATP hydrolysis와 energy coupling','ATP hydrolysis는 ATP + H₂O → ADP + Pi로 나타낼 수 있어요. Bond를 끊는 데는 energy가 들지만, 전체 반응에서 생성물이 더 안정해 hydrolysis의 ΔG는 음수예요. 세포 안의 실제 값은 ATP, ADP, Pi의 농도와 조건에 따라 달라져요.',
+ '단순히 ATP를 가까이 두기만 하면 필요한 reaction이 진행되는 건 아니에요. Enzyme이 phosphate transfer로 reactive intermediate를 만들거나, ATP cycle과 protein의 conformation change를 연결하는 등 두 과정이 물리적으로 연결돼야 해요.'],
+ ['4. ATP를 재생하는 세포','ATP는 cell work를 할 때 사용되고 ADP와 Pi로부터 계속 재생돼요. Substrate-level phosphorylation에서는 phosphorylated intermediate가 ADP에 phosphate를 전달해요.',
+ 'Chemiosmosis에서는 H⁺가 electrochemical gradient를 따라 ATP synthase를 지날 때 ATP synthesis가 일어나요. Photosynthesis와 cellular respiration 모두 이 원리를 사용하지만, gradient를 만드는 에너지원과 membrane 위치가 달라요.'],
+ ['5. Electron carrier와 ATP의 역할 구분','Oxidation은 electron을 잃는 과정이고 reduction은 electron을 얻는 과정이에요. NAD⁺가 electrons를 받아 NADH가 되면 다른 과정에 electrons를 전달할 수 있어요. NADPH는 photosynthesis의 carbon fixation 과정에 reducing power를 제공해요.',
+ 'ATP는 phosphorylation 등을 통해 여러 cell work를 돕고, NADH와 NADPH는 redox 과정에서 electrons를 운반해요. 생화학 경로를 그릴 때 phosphate 화살표와 electron 화살표를 다른 색으로 표시하세요.'],
+ ['6. 여러 단계로 나누면 무엇이 가능할까요?','Metabolic pathway는 여러 enzyme-catalyzed steps를 연결해요. 각 step의 product가 다음 step의 substrate가 될 수 있어요. 단계적으로 energy를 전달하면 ATP나 reduced carriers 같은 형태에 일부를 보존할 수 있어요.',
+ '서로 관련 없는 반응의 ΔG를 더해 음수가 된다고 자동으로 coupling이 일어나진 않아요. 힘을 전달하는 연결이 있는지, 각각의 시작 물질과 생성물이 무엇인지 확인해요.']
+ ],['ΔG와 연결을 함께 보기','합성 +36, hydrolysis −32인 경로가 접촉만으로 진행될까요? 두 ATP의 hydrolysis가 실제로 연결된다면 어떤 계산이 가능한가요?','한 ATP를 연결한 모형의 net ΔG는 +4. 두 ATP가 연결되면 +36−64 = −28이지만, 실제로 가능한 경로와 연결 메커니즘이 필요해요.'],[
+ ['Exergonic에 해당하는 조건은?','ΔG < 0','ΔG > 0','Activation energy = 0만','Enzyme이 있어야 함','Free-energy change의 부호로 구분해요.'],
+ ['+18과 −32를 실제로 coupling하면?','−14 kJ/mol','+50 kJ/mol','+14 kJ/mol','−50 kJ/mol','부호를 포함해 두 값을 더해요.'],
+ ['+36과 −32를 연결하면?','+4 kJ/mol','−4 kJ/mol','−68 kJ/mol','+68 kJ/mol','아직 forward가 유리하지 않아요.'],
+ ['ATP가 cellular work를 돕는 예는?','Phosphate transfer를 필요한 반응에 연결한다.','Bond를 끊는 행위 자체만으로 energy가 나온다.','온도를 항상 0 °C로 낮춘다.','제품의 농도를 자동으로 고정한다.','반응 전체와 연결 경로를 봐요.'],
+ ['NAD⁺가 NADH가 되는 과정은?','Reduction','Oxidation','Protein translation','Osmosis','Electron을 받아요.'],
+ ['Chemiosmosis에서 ATP synthase를 움직이는 것은?','H⁺가 electrochemical gradient를 따라 이동하는 것','O₂가 DNA로 들어가는 것','Cellulose가 자라는 것','Glucose가 nucleus 안에서 분해되는 것','Gradient가 ATP synthesis와 연결돼요.'],
+ ['Exergonic이지만 느린 반응이 가능한 이유는?','Activation energy가 클 수 있다.','ΔG가 언제나 양수다.','Energy가 보존되지 않는다.','Products가 없기 때문이다.','방향과 속도는 다른 물음이에요.'],
+ ['Substrate-level phosphorylation의 특징은?','Intermediate에서 ADP로 phosphate 전달','ATP synthase를 지나는 proton만 이용','빛이 ATP를 직접 구성','ATP를 없이 ADP를 전부 제거','Phosphate를 직접 건네요.']
+ ],{
+ source:apBioChapter('ATP: Adenosine Triphosphate','6-4-atp-adenosine-triphosphate'),
+ goal:'ATP·redox carriers·gradients의 역할을 구분하고 coupling의 ΔG를 계산한다.',
+ prompt:'합성 ΔG가 +27 kJ/mol이고 실제로 연결된 ATP hydrolysis가 −32 kJ/mol이에요. Calculate net ΔG. Explain 합성만 있을 때와 달리 진행에 유리해지는 이유. Compare ATP와 NADH가 전달하는 것의 차이. Predict 왜 ΔG를 알아도 rate를 계산하기 어려운지 설명하세요.',
+ answer:'−5 kJ/mol(1점). 연결된 hydrolysis의 음수 ΔG가 양수 ΔG를 넘어서 전체가 음수(1점). ATP는 phosphate transfer 또는 conformation change에 coupling될 수 있음(1점). NADH는 electrons를 운반함(1점). Activation energy나 enzyme activity 정보가 필요함(1점).',
+ teach:'ATP, NADH, H⁺ gradient를 세 칸에 적고, 학생에게 “무엇이 이동하고, 어디서 쓰일까?”를 각 칸에 적게 해요. ATP 한 분자가 electron carrier라는 식의 설명이 나오면 다음 과정에 전달되는 대상을 다시 확인해요.'
+ }, apEnergetics);
+
+addApLesson('photosynthesis','Photosynthesis',
+ 'Topic 3.4. Chloroplast 그림에 water, electrons, H⁺, ATP, NADPH와 carbon의 이동을 각각 표시해요.',
+ '같은 CO₂에서 light intensity를 높인 잎','O₂ exchange rate (model units)',14,[
+ ['Dark','O₂ production 0, O₂ consumption 3. Net O₂ exchange는 −3.',[['O₂ production',0],['O₂ consumption',3]]],
+ ['Low light','O₂ production 5, O₂ consumption 3. Net O₂ exchange는 +2.',[['O₂ production',5],['O₂ consumption',3]]],
+ ['High light','O₂ production 12, O₂ consumption 3. Net O₂ exchange는 +9.',[['O₂ production',12],['O₂ consumption',3]]]
+ ],[
+ ['1. Chloroplast의 공간과 두 단계','Thylakoid membrane의 light reactions는 photons의 에너지를 이용해 ATP와 NADPH를 만들어요. Stroma의 Calvin cycle은 이 둘을 사용해 CO₂를 유기물에 포함시키고 G3P를 순생산할 수 있어요.',
+ '두 단계가 서로 물질을 주고받아요. Light reactions에서 ATP와 NADPH가 stroma에 공급되고, Calvin cycle에서 ADP, Pi, NADP⁺가 다시 나와요. 이 두 단계 중 어느 쪽이 막에 있는지 먼저 그림에 표시하세요.'],
+ ['2. Electron 경로: H₂O → PSII → PSI → NADPH','Photosystem II(PSII)가 빛을 받아 reaction-center electron이 높은 에너지 상태로 이동해요. Water oxidation이 PSII에 electrons를 공급하고, 이때 O₂와 H⁺가 생겨요. 방출되는 O₂의 oxygen atoms는 물에서 와요.',
+ 'Electrons는 transport chain을 거쳐 Photosystem I(PSI)에 도달해요. PSI에서 다시 빛의 에너지를 받아 NADP⁺가 NADPH로 환원되는 데 쓰여요. 숫자 순서와 electron 이동 순서를 혼동하지 않도록 화살표를 따라가 보세요.'],
+ ['3. H⁺ 경로와 ATP synthesis','Water oxidation에서 나온 H⁺와 electron transport에 연결된 proton 이동이 thylakoid lumen의 H⁺를 높여요. H⁺가 lumen에서 stroma로 ATP synthase를 통과하면 stroma 쪽에서 ATP가 만들어져요.',
+ 'Cyclic electron flow around PSI는 electrons를 transport chain 쪽으로 되돌려 더 많은 ATP를 제공할 수 있어요. 이 경로 자체는 NADPH를 순생산하거나 water를 산화해 O₂를 방출하지 않아요.'],
+ ['4. Carbon 경로: CO₂ → G3P','Carbon fixation에서 Rubisco는 CO₂를 5-carbon RuBP에 붙여요. 불안정한 중간체가 두 3-carbon 3-PGA로 나뉩니다. Reduction 단계에서 ATP와 NADPH의 도움을 받아 G3P를 만들어요.',
+ 'CO₂ 3개를 고정하면 G3P 6개가 생기고, 보통 5개가 ATP를 이용한 RuBP regeneration에 들어가요. Net G3P는 1개이며, 전체에 ATP 9개와 NADPH 6개가 사용돼요. 직접 얻는 net product를 glucose라고 표시하지 않아요.'],
+ ['5. 빛과 CO₂는 서로 다른 조건을 조절해요','빛이 있어도 CO₂ 공급이 제한되면 Calvin cycle에서 carbon fixation이 제약될 수 있어요. CO₂가 충분해도 빛이 부족하면 ATP와 NADPH 공급이 감소할 수 있어요.',
+ 'Calvin cycle은 photons를 직접 흡수하지 않지만, 공급된 ATP와 NADPH와 light-dependent regulation의 영향을 받아요. “어두운 곳에서만 일어나는 단계”라는 뜻으로 이해하면 안 돼요.'],
+ ['6. Gross와 net O₂ exchange','잎은 빛이 있을 때도 cellular respiration을 해요. 모형의 high light에서 gross O₂ production 12에 consumption 3을 빼면 net +9예요. Dark에서 net −3이라는 관측은 이 모델에서 respiration에 따른 O₂ consumption을 나타내요.',
+ '실제 잎의 net exchange만 보고 gross rate를 추정할 때는 light와 dark의 O₂ consumption이 같다는 가정을 확인해야 해요. Light intensity를 바꿀 때 CO₂나 온도가 같이 달라지면 별도 대조가 필요해요.']
+ ],['두 화살표 방향','H⁺와 electron은 각각 어디로 가니까 ATP와 NADPH를 만들 수 있나요?','H⁺는 lumen → stroma로 ATP synthase를 지나고, electron은 PSI를 거쳐 NADP⁺를 환원하는 데 쓰여요.'],[
+ ['빛에 의해 방출되는 O₂의 출처는?','H₂O','CO₂','G3P','NADPH','PSII의 water oxidation에서 O₂가 생겨요.'],
+ ['Linear electron flow에서 먼저 작동하는 photosystem은?','PSII','PSI','둘 모두 Calvin cycle 후 작동','RuBP','Electron의 이동 순서를 따라 보세요.'],
+ ['Light reactions에서 H⁺가 ATP synthase를 지나는 방향은?','Lumen → stroma','Stroma → lumen','Cytosol → nucleus','Matrix → cytosol','H⁺는 높은 electrochemical potential 쪽에서 낮은 쪽으로 이동해요.'],
+ ['Calvin cycle에서 CO₂를 RuBP에 붙이는 enzyme은?','Rubisco','ATP synthase','Amylase','RNA polymerase','Fixation 단계예요.'],
+ ['CO₂ 세 개 고정당 net G3P는?','1개','3개','5개','6개','G3P 6개 중 5개가 RuBP regeneration에 쓰여요.'],
+ ['Cyclic electron flow around PSI의 효과는?','ATP 공급에 기여하며 NADPH를 순생산하지 않는다.','O₂와 NADPH를 같은 비율로 반드시 만든다.','CO₂를 직접 glucose로 바꾼다.','ATP synthase를 불필요하게 만든다.','Electron이 transport chain으로 돌아가요.'],
+ ['High light에서 net O₂ exchange는?','+9 units','+12 units','−3 units','+15 units','Production 12에서 consumption 3을 빼요.'],
+ ['빛은 같고 CO₂만 크게 줄이면 가장 직접적인 제한은?','Calvin cycle의 carbon fixation','PSII가 물을 산화할 때 공급하는 모든 electrons','O₂의 양성자 수','Membrane의 존재','Rubisco에 공급되는 carbon substrate가 줄어요.']
+ ],{
+ source:apBioChapter('Overview of Photosynthesis','8-1-overview-of-photosynthesis'),
+ goal:'Light reactions와 Calvin cycle을 electron, H⁺, carbon 및 ATP의 흐름으로 연결한다.',
+ prompt:'High light에서 gross O₂ production은 12, consumption은 3이에요. Calculate net exchange. Explain 방출된 O₂의 출처와 light reactions가 Calvin cycle에 주는 두 물질. Predict ATP synthase를 통과하지 않는 H⁺ leak이 늘면 ATP와 G3P 순생산에 어떤 효과가 있을까요?',
+ answer:'+9 units(1점). PSII의 water oxidation에서 O₂가 나옴(1점). ATP와 NADPH를 공급(1점). H⁺ gradient가 약해져 ATP synthesis 감소(1점). 다른 조건이 일정하고 ATP가 제한되면 G3P 순생산 감소(1점).',
+ teach:'칠판에 thylakoid와 stroma를 그리고 H₂O, CO₂, O₂ 카드의 끝점을 학생에게 붙이게 해요. “나온 O₂가 CO₂에서 왔다”는 설명이 나오면 물에서 출발하는 electron과 oxygen을 각각 따라가요.'
+ }, apEnergetics);
+
+addApLesson('cellular-respiration','Cellular Respiration',
+ 'Topic 3.5. Glucose의 carbon과 electrons가 어디로 가는지 따라가고, O₂ 부족과 proton leak이 ATP를 서로 다르게 바꾸는 이유를 설명해요.',
+ '같은 substrate에서 respiration의 제한 비교','Relative rate (model units)',100,[
+ ['O₂ available','O₂ consumption 50, oxidative ATP 80.',[['O₂ consumption',50],['Oxidative ATP',80]]],
+ ['O₂ limited','O₂ consumption 6, oxidative ATP 10.',[['O₂ consumption',6],['Oxidative ATP',10]]],
+ ['H⁺ leak','O₂ consumption 65, oxidative ATP 20. 이 모델의 ATP는 대조군보다 75% 낮아요.',[['O₂ consumption',65],['Oxidative ATP',20]]]
+ ],[
+ ['1. 전체 지도: carbon, electrons, ATP','Glucose에서 나온 carbon은 aerobic respiration이 완전히 진행되면 CO₂ 형태로 방출될 수 있어요. 이동한 electrons는 NADH나 FADH₂를 거쳐 electron transport chain(ETC)에 전달돼요.',
+ 'Aerobic ETC의 마지막 electron acceptor는 O₂이고, electrons와 H⁺를 받아 H₂O를 만들어요. CO₂를 방출하는 과정과 O₂를 소비하는 위치는 다르니 반응 전체 식을 하나의 단계로 외우지 않아요.'],
+ ['2. Glycolysis: cytosol','Glycolysis는 6-carbon glucose를 두 3-carbon pyruvate로 나눠요. Glucose당 2 ATP를 쓰고 4 ATP를 만들어 net 2 ATP이며, 2 NADH도 만들어져요. ATP를 만드는 방식은 substrate-level phosphorylation이에요.',
+ 'Glycolysis 자체는 O₂를 직접 사용하지 않아요. 하지만 NAD⁺가 계속 공급되지 않으면 electron을 받을 수 없으므로 경로가 유지되기 어려워요.'],
+ ['3. Pyruvate oxidation과 citric acid cycle','Eukaryotic cell에서 pyruvate oxidation은 주로 mitochondrial matrix에서 일어나요. Pyruvate 두 개에서 acetyl-CoA 두 개, CO₂ 두 개, NADH 두 개가 생겨요. 각 acetyl group은 2-carbon이에요.',
+ 'Citric acid cycle에서 acetyl group이 oxaloacetate와 결합하고, cycle이 한 바퀴 돌아 oxaloacetate를 재생해요. Glucose당 두 바퀴에서 CO₂ 4개, NADH 6개, FADH₂ 2개, ATP 또는 GTP 2개가 순생산돼요. 방출된 CO₂의 carbon이 첫 바퀴부터 모두 새 acetyl group에서 직접 나온다고 가정하진 않아요.'],
+ ['4. Oxidative phosphorylation','Inner mitochondrial membrane의 ETC에서 electrons가 전달될 때 방출되는 energy로 H⁺를 matrix에서 intermembrane space 쪽으로 이동시켜요. H⁺가 ATP synthase를 통해 matrix로 돌아올 때 ATP synthesis가 일어나요.',
+ 'O₂가 부족하면 electron transfers가 느려지고 NADH를 NAD⁺로 되돌리는 능력과 proton gradient가 제한될 수 있어요. 반대로 H⁺ leak은 ETC가 O₂를 소비해도 gradient를 낮춰 ATP yield를 줄일 수 있어요. 실제 ATP yield는 생리 조건에 따라 달라져요.'],
+ ['5. Fermentation은 NAD⁺를 재생해요','Lactate fermentation에서는 pyruvate가 electrons를 받아 lactate가 됩니다. Alcohol fermentation에서는 pyruvate에서 CO₂가 나오고 생성된 acetaldehyde가 electrons를 받아 ethanol이 돼요. 두 과정에서 NADH가 NAD⁺로 돌아가요.',
+ 'Fermentation이 주는 장점은 glycolysis를 지속하게 하는 거예요. 이 두 fermentation 단계가 별도 ATP를 추가로 만드는 건 아니에요. Glycolysis의 net 2 ATP와 완전한 aerobic respiration의 ATP yield 차이를 설명해 보세요.'],
+ ['6. 두 membrane에서 chemiosmosis 비교','Chloroplast에서는 thylakoid lumen에 H⁺가 쌓이고 stroma로 돌아가며, mitochondrion에서는 intermembrane space에 H⁺가 쌓이고 matrix로 돌아가요. ATP synthase는 두 경우 모두 H⁺가 gradient를 따라 지나가는 흐름을 이용해요.',
+ 'Photosynthesis에서는 빛이 electron의 에너지를 높이는 출발점이에요. Mitochondrial respiration에선 food oxidation으로 만들어진 NADH와 FADH₂가 electrons를 제공해요. 공통된 원리와 다른 입출력을 두 열에 적어 가르쳐 보세요.']
+ ],['O₂ 소비와 ATP가 반대로 움직일 때','H⁺ leak에서 O₂ consumption은 늘고 oxidative ATP는 줄었어요. 두 값이 반드시 같이 움직이지 않는 이유는?','O₂ 소비는 electron flow와 연결돼요. H⁺가 ATP synthase를 우회하면 electron flow가 있어도 proton gradient가 약해져 ATP synthesis가 줄어요.'],[
+ ['Glycolysis는 어디에서 일어나나요?','Cytosol','Thylakoid lumen','Nucleus','Intermembrane space','O₂를 직접 사용하지 않는 cytosolic pathway예요.'],
+ ['Glucose당 glycolysis의 net ATP는?','2','4','6','0','4개를 만들고 2개를 씁니다.'],
+ ['Pyruvate oxidation에서 pyruvate 하나당 나오는 것은?','Acetyl-CoA 하나, CO₂ 하나, NADH 하나','G3P 하나와 O₂ 하나','Glucose 하나와 NADPH 하나','FADH₂ 두 개와 CO₂ 네 개','탄소는 3 = 2 + 1로 추적해요.'],
+ ['ETC의 마지막 electron acceptor는?','O₂','CO₂','ATP','Lactate','O₂가 환원되어 H₂O가 형성돼요.'],
+ ['Mitochondrial ATP synthase를 통과하는 H⁺ 방향은?','Intermembrane space → matrix','Matrix → intermembrane space','Stroma → lumen','Nucleus → cytosol','H⁺가 gradient를 따라 matrix로 돌아와요.'],
+ ['H⁺ leak에서 oxidative ATP 80 → 20의 감소율은?','75%','25%','60%','300%','(80−20)/80 × 100이에요.'],
+ ['Fermentation이 glycolysis를 계속하게 해 주는 이유는?','NAD⁺를 재생한다.','O₂를 대량 만들어 ETC를 켠다.','Pyruvate로 ATP를 직접 많이 합성한다.','Glucose를 빛으로 합성한다.','Glycolysis에 필요한 oxidized electron carrier를 돌려줘요.'],
+ ['Chloroplast와 mitochondrion의 공통 원리는?','H⁺ gradient가 ATP synthesis에 연결된다.','동일한 membrane과 같은 H⁺ 저장 공간을 사용한다.','둘 다 항상 O₂를 최종 electron acceptor로 쓴다.','둘 다 CO₂를 고정해 G3P를 만든다.','Energy input과 membrane 위치는 달라요.']
+ ],{
+ source:apBioChapter('Oxidative Phosphorylation','7-4-oxidative-phosphorylation'),
+ goal:'Aerobic respiration과 fermentation에서 carbon, electrons, ATP의 흐름을 설명한다.',
+ prompt:'O₂ available에서 O₂ consumption과 ATP index가 50과 80, H⁺ leak에서 65와 20이에요. Calculate ATP index의 percent decrease. Explain O₂ consumption이 높은데 ATP가 낮을 수 있는 이유. Predict O₂가 없을 때 fermentation이 glycolysis에 주는 도움을 설명하세요.',
+ answer:'75% 감소(1점). ETC에서 O₂는 마지막 electron acceptor로 계속 소비될 수 있음(1점). H⁺가 ATP synthase를 우회하면서 gradient와 ATP synthesis 감소(1점). Fermentation이 NADH를 산화해 NAD⁺ 재생(1점). NAD⁺가 glycolysis에서 electron을 받아 net ATP 생산이 지속됨(1점).',
+ teach:'한 장에는 carbon의 출발·방출 위치를, 다른 장에는 NADH → ETC → O₂와 H⁺ 화살표를 그려요. 학생이 “O₂가 ATP가 된다”고 말하면 O₂가 받아 가는 것과 ATP synthase를 움직이는 것을 각각 답하게 해요.'
+ }, apEnergetics);
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (lesson.theme !== 'cellular-respiration') return;
+  const panel = document.createElement('section');
+  panel.className = 'study-guided';
+  const heading = document.createElement('h3');
+  heading.textContent = 'Unit 3 종합 FRQ · 9 points';
+  const prompt = document.createElement('p');
+  prompt.textContent = '가상 mitochondria 모델에서 substrate와 O₂ 공급을 동일하게 유지했어요. Control의 시간(min)은 0, 1, 2, 3이고 ATP 양(nmol)은 0, 14, 28, 42예요. H⁺ leak 조건의 ATP 양은 0, 4, 8, 12예요. O₂ consumption은 control 5, leak 6 nmol/min이에요. (a) 두 조건의 ATP-versus-time 그래프를 그리세요. (b) 두 조건의 초기 ATP rates와 leak의 percent reduction을 계산하세요. (c) O₂ consumption과 ATP의 패턴을 gradient를 사용해 설명하세요. (d) 실제 mitochondria 비교에서 결과가 H⁺ leak 때문인지 확인할 추가 측정을 제안하세요.';
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = '종합 FRQ 답안과 채점 기준 보기';
+  const answer = document.createElement('p');
+  answer.textContent = '(a) x축 Time (min), y축 ATP (nmol)와 일관된 눈금(1점). Control 좌표 4개 정확히 표시(1점). Leak 좌표 4개를 별도 선·범례로 표시(1점). (b) Rates 14와 4 nmol/min(1점). (14−4)/14 × 100 ≈ 71.4% 감소(1점). (c) O₂는 ETC 최종 electron acceptor여서 O₂ consumption 6은 electron flow가 계속된다는 설명과 일치(1점). H⁺가 ATP synthase를 우회해 gradient가 약해지고 ATP synthesis가 감소(1점). (d) 같은 시간의 membrane potential 또는 ΔpH를 대조군과 처리군에서 측정(1점). Leak 조건에서 proton-motive force의 전체 또는 측정한 성분이 낮아질 것으로 예측(1점).';
+  details.append(summary, answer);
+  panel.append(heading, prompt, details);
+  document.getElementById('worksheet').append(panel);
+});
