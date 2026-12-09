@@ -1290,3 +1290,142 @@ document.addEventListener('DOMContentLoaded', () => {
   panel.append(heading, question, details);
   document.getElementById('worksheet').append(panel);
 });
+
+const apExpression = { id:'ap-expression', title:'Unit 6 · Gene Expression and Regulation', lessons:[] };
+apUnits.push(apExpression);
+
+addApLesson('dna-rna-structure','DNA and RNA Structure',
+ 'Topic 6.1. Nucleic acid의 구조를 복습한 뒤, 방향과 염기 짝을 표시해 DNA와 여러 RNA의 기능을 설명해요.',
+ '가상 duplexes의 base composition','Base composition (%)',55,[
+ ['Duplex A','A 30%, T 30%, G 20%, C 20%. GC content 40%.',[['A',30],['T',30],['G',20],['C',20]]],
+ ['Duplex B','A 20%, T 20%, G 30%, C 30%. GC content 60%.',[['A',20],['T',20],['G',30],['C',30]]],
+ ['Duplex C','A 15%, T 15%, G 35%, C 35%. GC content 70%.',[['A',15],['T',15],['G',35],['C',35]]]
+ ],[
+ ['1. Nucleotide의 세 부분과 방향','Nucleotide에는 sugar, phosphate, nitrogenous base가 있어요. DNA에는 deoxyribose, RNA에는 ribose가 들어갑니다. RNA sugar에는 2′ carbon에 hydroxyl group이 있고, DNA sugar에서는 그 위치에 hydrogen이 있어요.',
+ 'Phosphodiester bonds가 한 nucleotide의 3′ 위치와 다음 nucleotide의 5′ phosphate 쪽을 이어 strand의 backbone을 만들어요. 5′와 3′은 글자를 어느 쪽부터 읽느냐의 약속에 그치지 않고 sugar의 실제 carbon 위치를 나타내요.'],
+ ['2. Antiparallel과 complementary를 분리해요','DNA duplex의 두 strands에 방향을 표시하면 하나가 왼쪽에서 오른쪽으로 5′ → 3′일 때 맞은편은 같은 시선에서 3′ → 5′예요. A–T와 G–C는 서로 마주 보는 염기 짝이에요.',
+ '예를 들어 5′–ACGTTA–3′의 맞은편은 3′–TGCAAT–5′예요. 맞은편을 자기 5′부터 쓰라는 문제라면 5′–TAACGT–3′로 순서를 뒤집어요. 보완 염기로 먼저 바꾸고, 요구한 방향에 맞게 읽어요.'],
+ ['3. DNA와 RNA에 적힌 정보','DNA의 base order는 정보 저장에 쓰여요. 많은 RNA는 한 strand지만, 같은 strand 내부에서 complementary bases가 만나 folding을 할 수 있어요. 일반적인 RNA에는 thymine 대신 uracil이 들어가요.',
+ 'mRNA는 protein synthesis에서 codons를 제공하고, tRNA는 anticodon으로 codon을 인식해 amino acid를 제공하며, rRNA는 ribosome 구조와 peptide bond 형성에 기여해요. RNA가 항상 단순히 DNA 복사본의 역할만 하는 것은 아니에요.'],
+ ['4. 비율로 알 수 있는 것','일반적인 완전한 double-stranded DNA에서 전체 A와 T, G와 C의 수는 각각 같아요. G가 35%라면 C도 35%이고 남은 30%를 A와 T가 나눠 각각 15%예요.',
+ '이 짝수 관계는 양쪽 strands를 함께 센 결과예요. 한 strand만 고르면 A와 T가 같은 비율일 필요는 없어요. GC content가 같아도 sequence order는 여러 가지일 수 있어요.'],
+ ['5. Structure에서 기능으로','Complementary pairing이 있으면 각 strand가 새로운 strand의 template으로 쓰일 수 있어요. Strand를 분리할 때는 두 strands 사이 상호작용을 바꾸고, strand 안의 phosphodiester backbone은 유지될 수 있어요.',
+ 'GC content, 길이, 배열과 용액 조건은 duplex 안정성에 영향을 줄 수 있어요. GC 비율만 비교하려면 길이와 조건이 비슷해야 해요. Backbone의 covalent bond와 paired bases 사이의 hydrogen bonding을 다른 선으로 그려요.']
+ ],['맞은편 strand 읽기','5′–ACGTTA–3′를 줬을 때 complementary strand를 5′에서 쓸 경우 어떻게 적나요?','5′–TAACGT–3′예요. Pairing부터 한 후 맞은편의 5′ 쪽이 어디인지 확인해요.'],[
+ ['RNA sugar에 있고 DNA sugar에서 해당 위치에 없는 것은?','2′ hydroxyl group','5′ carbon','3′ carbon','Sugar 자체','Ribose와 deoxyribose의 구조 차이예요.'],
+ ['같은 strand의 nucleotides를 잇는 결합은?','Phosphodiester bond','Hydrogen bond만','Peptide bond','Glycosidic bond만','Covalent backbone을 이뤄요.'],
+ ['Antiparallel 구조의 뜻은?','맞은편 strand의 5′→3′ 방향이 반대다.','두 strands를 같은 방향으로 읽는다.','염기 짝이 없다.','각 strand에 backbone이 두 개씩 있다.','두 방향을 같은 종이에서 비교해요.'],
+ ['5′–ACGTTA–3′의 reverse complement는?','5′–TAACGT–3′','5′–TGCAAT–3′','5′–ACGTTA–3′','5′–ATTGCA–3′','Pairing과 방향을 모두 바꿔야 해요.'],
+ ['완전한 duplex에서 G가 35%라면 T는?','15%','35%','30%','65%','G+C가 70%, 남은 30%의 절반을 T가 차지해요.'],
+ ['rRNA의 대표 기능은?','Ribosome 구조와 catalysis에 기여한다.','Amino acid를 직접 운반하는 모든 molecules다.','DNA의 모든 gene을 저장한다.','Membrane lipid를 구성한다.','tRNA와 mRNA의 역할을 구분해요.'],
+ ['같은 GC content에서 알 수 없는 것은?','정확한 nucleotide order','G+C의 합','Duplex의 두 strands가 complementary라는 모형','A+T의 합','비율과 sequence 정보는 달라요.'],
+ ['두 strands의 분리에서 유지될 수 있는 것은?','각 strand의 phosphodiester backbone','모든 interstrand hydrogen bonds','두 strands의 pairing 상태','두 strand 사이 거리','Covalent backbone을 끊는 것과 pairing 해제를 구분해요.']
+ ],{
+ source:apBioChapter('DNA Structure and Sequencing','14-2-dna-structure-and-sequencing'),
+ goal:'Nucleic acid 구조를 방향, 상보성, molecular function과 연결한다.',
+ prompt:'Duplex에서 G가 35%예요. C와 A의 비율을 계산하세요. 5′–ACGTTA–3′의 complementary strand를 자신의 5′부터 쓰세요. Explain antiparallel과 DNA strand separation에서 유지되는 결합을 각각 설명하세요.',
+ answer:'C 35%(1점), A 15%(1점). 5′–TAACGT–3′(1점). 두 strands가 반대 5′→3′ 방향(1점). Paired bases 사이 상호작용이 풀려도 각 strand의 phosphodiester backbone은 유지 가능(1점).',
+ teach:'종이띠 두 개에 5′와 3′을 표시하고 두 띠의 방향을 반대로 붙여요. 학생이 맞은편 sequence를 왼쪽부터 그대로 읽으면 그 왼쪽이 5′인지 먼저 확인하게 해요.'
+ },apExpression);
+
+addApLesson('dna-replication','DNA Replication',
+ 'Topic 6.2. Replication fork 한 장에 template 방향, leading·lagging strand, 그리고 replication의 증거를 표시해요.',
+ '가상 density experiment에서 DNA band 비율','DNA molecules (%)',100,[
+ ['Before transfer','Heavy medium에서 준비된 DNA는 heavy band 100%.',[['Heavy',100],['Hybrid',0],['Light',0]]],
+ ['One round afterward','Light medium으로 옮겨 한 번 복제하면 hybrid 100%.',[['Heavy',0],['Hybrid',100],['Light',0]]],
+ ['Two rounds afterward','두 번 복제하면 hybrid 50%, light 50%.',[['Heavy',0],['Hybrid',50],['Light',50]]]
+ ],[
+ ['1. Semiconservative라는 말의 뜻','DNA duplex의 두 parental strands가 분리되고 각 strand가 complementary daughter strand의 template이 돼요. 복제 직후 두 duplexes에는 각각 old strand 한 개와 new strand 한 개가 있어요.',
+ 'Conservative model이라면 원래 두 strands가 한 duplex에 함께 남을 거예요. Dispersive model이라면 각 strand 내부에 old·new segments가 섞인다고 예측해요. 어떤 density 자료가 각 모형과 일치하는지 비교해요.'],
+ ['2. Origin과 fork에서 역할 나누기','Replication은 origin에서 시작해 복제되는 영역이 확장돼요. Helicase가 두 strands를 벌리고, topoisomerase는 fork 앞쪽 DNA의 twisting stress를 낮춰요. Single-strand binding proteins는 분리된 strands를 안정화해요.',
+ 'Primase가 primer를 만들면 DNA polymerase가 새 strand의 3′ 끝에 nucleotides를 추가할 수 있어요. 따라서 template을 읽는 방향은 3′ → 5′, 새 DNA를 합성하는 방향은 5′ → 3′입니다.'],
+ ['3. Leading과 lagging은 합성 방향이 같아요','Leading strand는 한 fork의 진행 방향을 따라 연속적으로 만들어질 수 있어요. 반대쪽 template에서는 새 DNA가 fork 진행과 반대쪽으로 합성되어, fork가 더 열릴 때마다 새 primer가 필요해요.',
+ 'Lagging strand의 짧은 DNA 조각을 Okazaki fragments라고 해요. Primer가 제거되고 DNA로 채워진 후 ligase가 backbone의 nick을 연결해요. Ligase가 base를 읽거나 새 nucleotide를 한 줄씩 고르는 역할은 아니에요.'],
+ ['4. 복제 오류를 줄이는 과정','DNA polymerase 중 일부는 새로 추가한 염기가 잘못 짝지어진 경우 제거하는 proofreading 기능을 갖고 있어요. 복제 후에도 mismatch repair가 일부 오류를 바로잡을 수 있어요.',
+ 'Repair가 모든 변화를 없애지는 않아요. 복제 뒤 남아 안정적으로 전달되는 sequence change와, 일시적인 손상 또는 mismatch를 구분해요.'],
+ ['5. Density band로 모델 고르기','처음 heavy DNA를 light 조건에 두고 한 번 복제하면 모든 duplex가 old heavy + new light예요. 한 band가 중간 밀도에서 나타나는 것은 conservative model의 heavy·light 두 band 예측과 달라요.',
+ '두 번째 복제에서는 hybrid 50%, light 50%예요. 두 band의 분리는 매 세대 모든 strand에 old·new DNA가 고르게 섞인다는 단순한 dispersive 예측과 달라요. 세 번째 복제에서는 hybrid 25%, light 75%를 예상해요.']
+ ],['세 번째 generation','Heavy medium을 다시 공급하지 않으면 세 번째 복제 뒤 hybrid 비율은?','25%예요. 두 original heavy strands의 수는 유지되고 전체 molecules 수는 한 번 더 두 배가 돼요.'],[
+ ['Semiconservative DNA replication의 첫 결과는?','각 duplex에 old strand 하나와 new strand 하나','한 duplex는 old 두 개, 다른 하나는 new 두 개','모든 strand가 old만 포함','새 strands가 생기지 않는다.','Old strands가 서로 다른 templates가 돼요.'],
+ ['Helicase의 작용은?','두 template strands를 분리한다.','Okazaki fragments의 nick을 최종 연결한다.','mRNA codon을 읽는다.','Amino acid를 합성한다.','Fork에서 base pairing을 풀어요.'],
+ ['DNA polymerase는 어디에 nucleotide를 추가하나요?','새 strand의 3′ 끝','새 strand의 5′ 끝','Template 중간의 임의 위치','Ribosome의 P site','합성 방향은 5′→3′이에요.'],
+ ['Lagging strand가 필요한 이유는?','Template 방향과 5′→3′ 합성 제한 때문에 짧게 반복 합성한다.','DNA polymerase가 한쪽에서는 3′→5′로 합성한다.','Lagging strand는 RNA로만 완성된다.','두 template의 방향이 같다.','Fork 이동 방향과 합성 방향을 구분해요.'],
+ ['Primer 뒤 backbone의 nick을 연결하는 것은?','DNA ligase','Helicase','Primase','tRNA','Ligase가 조각 사이 covalent 연결을 완성해요.'],
+ ['한 번 복제 후 hybrid band 하나가 직접 배제하는 단순 모형은?','Conservative','Semiconservative','둘 다 가설이 아님','아무것도 배제할 수 없음','Conservative는 heavy와 light의 분리된 두 band를 예측해요.'],
+ ['두 번째 복제 후 light-only DNA 비율은?','50%','25%','75%','100%','Hybrid의 light strand를 복제하면 light-only duplex가 생겨요.'],
+ ['Proofreading과 관련된 설명은?','새 strand의 잘못 짝지어진 nucleotide를 제거할 수 있다.','모든 mutations를 영구히 막는다.','Ribosome이 proofreading으로 DNA를 연결한다.','Old templates가 항상 제거된다.','일부 enzymes가 복제 정확도를 높여요.']
+ ],{
+ source:apBioChapter('Basics of DNA Replication','14-3-basics-of-dna-replication'),
+ goal:'Replication의 방향 제약과 semiconservative 증거를 설명한다.',
+ prompt:'Heavy에서 light로 전환한 뒤 첫 복제와 두 번째 복제의 band를 각각 예측하세요. Explain 첫 복제 결과가 conservative 모형과 다른 이유와, lagging strand가 조각으로 합성되는 이유를 쓰세요.',
+ answer:'첫 회 hybrid 100%(1점). 두 회 hybrid 50%와 light 50%(1점). Conservative 모형이라면 첫 회에 heavy와 light가 분리(1점). DNA polymerase는 5′→3′로만 새 strand를 합성(1점). 반대 template에서 fork가 열리는 방향에 맞춰 반복해서 새 primer로 fragments를 시작(1점).',
+ teach:'두 가지 색으로 parental과 newly synthesized DNA를 표시하고 첫 번, 두 번째 복제를 학생이 그리게 해요. 왜 old 색이 달라지지 않는데 hybrid의 비율이 줄었는지 전체 duplex 수를 세어 답하게 해요.'
+ },apExpression);
+
+addApLesson('transcription-rna-processing','Transcription and RNA Processing',
+ 'Topic 6.3. Template, coding strand, pre-mRNA와 mature mRNA를 차례로 연결하고 RNA processing 자료를 읽어요.',
+ '가상 eukaryotic transcript 유형 비교','RNA molecules (model units)',100,[
+ ['Early','Pre-mRNA 82, mature mRNA 12.',[['Pre-mRNA',82],['Mature mRNA',12]]],
+ ['Later','Pre-mRNA 21, mature mRNA 67.',[['Pre-mRNA',21],['Mature mRNA',67]]],
+ ['Splicing reduced','같은 later 시점: pre-mRNA 73, mature mRNA 18.',[['Pre-mRNA',73],['Mature mRNA',18]]]
+ ],[
+ ['1. Replication과 transcription의 질문이 달라요','Replication은 genome의 DNA를 복사해 새로운 DNA를 만들어요. Transcription은 선택된 DNA 구간의 정보를 RNA에 복사해요. RNA polymerase는 해당 gene에 지정된 template strand를 사용해 5′→3′로 RNA를 합성합니다.',
+ '같은 duplex에서 gene에 따라 template으로 사용되는 strand가 다를 수 있어요. “왼쪽에 5′이 보이는 strand가 항상 template” 같은 규칙을 쓰지 말고, promoter 방향과 문제에서 표시한 template을 확인해요.'],
+ ['2. Template과 coding strand 읽기','Template이 3′–TAC GGA ACT–5′이면 이에 상보적인 RNA는 5′–AUG CCU UGA–3′예요. 같은 구간의 coding strand는 5′–ATG CCT TGA–3′예요. 이 간단한 모형에서는 RNA와 coding strand의 방향과 base 순서가 같고 RNA의 U가 DNA의 T에 대응해요.',
+ 'Transcription은 promoter 주변에서 시작할 준비를 하고, elongation에서 RNA를 늘리고, termination 신호에 따라 진행이 끝나요. Promoter는 transcription을 시작하는 조절 DNA이며, translation의 start codon은 mRNA에서 ribosome이 읽는 신호예요.'],
+ ['3. Pre-mRNA에서 mature mRNA로','많은 eukaryotic pre-mRNAs는 5′ cap과 3′ poly(A) tail을 얻어요. 이 변화는 RNA stability, nucleus에서의 export, translation initiation 등에 기여할 수 있어요.',
+ 'Splicing에서는 introns가 제거되고 exons가 이어져요. Exon은 mature RNA에 남는 구간이라는 뜻이에요. 일부 exon의 untranslated regions(UTRs)는 mRNA에 남아도 protein을 만드는 codons로 번역되지 않아요.'],
+ ['4. Alternative splicing과 표현의 다양성','하나의 pre-mRNA에서 exon 선택이 달라지면 서로 다른 mature RNA isoforms가 만들어질 수 있어요. 예를 들어 exon 1–2–3과 exon 1–3은 서로 다른 junction을 갖습니다.',
+ 'RNA isoforms가 달라지면 amino acid sequence가 달라질 수도 있고, 변화가 UTR에만 있을 수도 있어요. 서로 다른 splice products가 보인다는 사실만으로 변경된 protein의 기능을 직접 증명한 것은 아니에요.'],
+ ['5. 자료에서 어느 단계가 달라졌을까?','Later의 mature mRNA는 67, splicing reduced에서는 18이에요. 반대로 pre-mRNA는 21에서 73으로 높아요. Pre-mRNA가 남고 mature mRNA가 줄어드는 패턴은 processing이 느려졌다는 설명과 일치해요.',
+ 'Mature mRNA가 쉽게 분해되는 변화도 낮은 mature RNA를 만들 수 있어요. 단계별 RNA의 시간 변화와 exon junction을 조사하면 synthesis, processing 및 turnover의 설명을 구분하는 데 도움이 돼요.']
+ ],['UTR은 intron일까요?','Mature mRNA에 남았는데 protein이 되지 않는 구간이 있어요. 자동으로 intron이라고 부를 수 있나요?','아니요. UTR은 mature RNA에 남는 untranslated region이고, 일반적인 splicing에서 제거되는 intron과 역할이 달라요.'],[
+ ['Transcription의 직접적인 product는?','RNA','DNA duplex','Polypeptide','Phospholipid','DNA 정보로 RNA를 합성해요.'],
+ ['RNA polymerase가 새 RNA를 합성하는 방향은?','5′→3′','3′→5′','두 방향이 무작위','방향이 없다.','RNA의 3′ 끝이 늘어나요.'],
+ ['Template 3′–TAC–5′의 RNA는?','5′–AUG–3′','5′–UAC–3′','5′–ATG–3′','5′–GUA–3′','Template과 상보적이고 RNA에는 U가 있어요.'],
+ ['시작 부위를 구분한 설명은?','Promoter는 transcription, start codon은 translation과 관련된다.','Promoter와 start codon은 항상 같은 분자와 같은 위치다.','Start codon은 DNA 복제를 시작한다.','Promoter에서 peptide bond를 만든다.','두 과정의 신호를 나눠 표시해요.'],
+ ['Splicing 때 일반적으로 제거되는 것은?','Introns','모든 exons','모든 UTRs','5′ cap만','Exons가 이어져요.'],
+ ['Exon의 일부가 protein으로 번역되지 않는 예는?','UTR','DNA ligase','Helicase','Phosphate group','Exon은 RNA에 남는 구간이라 coding과 동일 범위가 아니에요.'],
+ ['Later와 splicing reduced의 mature mRNA 차이는?','49 units','55 units','67 units','18 units','67−18 = 49예요.'],
+ ['Alternative splicing의 직접 결과는?','같은 pre-mRNA에서 다른 mature RNA isoforms 가능','원래 DNA sequence가 반드시 변경','모든 RNA가 같은 길이','모든 proteins가 같은 기능','Exon 조합을 바꿀 수 있어요.']
+ ],{
+ source:apBioChapter('RNA Processing in Eukaryotes','15-4-rna-processing-in-eukaryotes'),
+ goal:'Template 방향을 적용해 RNA를 읽고 processing과 RNA 양의 관계를 해석한다.',
+ prompt:'3′–TAC GGA ACT–5′ template으로부터 RNA를 쓰세요. Splicing reduced에서 mature RNA의 감소량을 구하고 pre-mRNA 변화와 함께 해석하세요. Alternative splicing이 같은 DNA에서 다른 RNA를 만들 수 있는 이유를 설명하세요.',
+ answer:'5′–AUG CCU UGA–3′(1점). 49 units 감소(1점). Pre-mRNA가 21 → 73으로 증가(1점). Pre-mRNA에서 mature mRNA로의 처리 감소와 일치(1점). Exon 포함·제외가 달라져 서로 다른 isoforms 가능(1점).',
+ teach:'Exon에는 색 칠한 종이를, intron에는 무채색 종이를 붙여요. 학생이 서열을 복사한 뒤 두 종류로 접어서 splicing을 보여 주고, 원래 DNA 카드가 달라졌는지 확인하게 해요.'
+ },apExpression);
+
+addApLesson('translation','Translation',
+ 'Topic 6.4. mRNA의 reading frame에서 출발해 tRNA와 ribosome이 polypeptide를 만드는 과정을 설명해요.',
+ '같은 mRNA 양에서 가상 translation 결과 비교','Relative amount (model units)',100,[
+ ['Reference','mRNA 76, full-length protein 69.',[['mRNA',76],['Full-length protein',69]]],
+ ['Early stop','mRNA 75, full-length protein 4. 이 모형은 RNA 양을 비슷하게 유지했어요.',[['mRNA',75],['Full-length protein',4]]],
+ ['Reduced initiation','mRNA 77, full-length protein 22. 시작 빈도가 낮은 모형이에요.',[['mRNA',77],['Full-length protein',22]]]
+ ],[
+ ['1. Codon은 어느 sequence에서 읽나요?','Codon은 mRNA의 연속된 세 nucleotides예요. Ribosome은 mRNA를 5′→3′로 읽고 polypeptide는 N-terminus에서 C-terminus 쪽으로 길어져요. 일반적인 교과서 예에서 AUG가 시작을 정하고 methionine을 지정해요.',
+ '어떤 위치를 start로 잡느냐가 reading frame을 정해요. 5′–AUG CCU UGA–3′의 단순한 예는 Met–Pro 후 stop이에요. UGA, UAA, UAG는 일반적인 stop codons이며 amino acid로 세지 않아요.'],
+ ['2. tRNA는 codon과 amino acid를 연결해요','Aminoacyl-tRNA synthetases는 적절한 tRNA에 amino acid를 붙여요. tRNA의 anticodon은 mRNA codon과 complementary이고 antiparallel하게 결합할 수 있어요.',
+ '일부 codons는 같은 amino acid를 지정해 genetic code가 degenerate하다고 해요. 한 amino acid에 여러 codons가 대응할 수 있어도 주어진 일반 codon이 무작위로 여러 amino acids를 지정하는 것은 아니에요.'],
+ ['3. Initiation → elongation → termination','Initiation에서 ribosomal subunits, mRNA와 initiator tRNA가 start 주변에 모여요. Elongation에서는 새 aminoacyl-tRNA가 A site로 들어오고, P site의 tRNA가 들고 있던 chain이 새 amino acid로 옮겨져요.',
+ 'Ribosome이 한 codon 전진하면 tRNAs의 위치가 바뀌고 빈 tRNA가 E site에서 나갈 수 있어요. Stop codon에선 일반 tRNA 대신 release factor가 작용해 polypeptide가 방출돼요. rRNA는 peptide bond formation의 catalysis에 기여해요.'],
+ ['4. Polypeptide 길이와 최종 기능','Early stop이 생기면 full-length protein이 줄고 더 짧은 product가 생길 수 있어요. Start가 잘 인식되지 않으면 full-length product의 양은 낮아져도 성공적으로 시작한 산물의 길이가 꼭 바뀌는 것은 아니에요.',
+ '새 polypeptide는 접히거나 다른 subunits와 결합하고 post-translational modifications를 받을 수 있어요. Full-length band가 보인다는 사실만으로 enzyme activity, 접힌 모양이나 cellular location이 정상이라고 결론 내리지 않아요.'],
+ ['5. mRNA와 protein을 따로 보기','그래프에서 reference와 early stop의 mRNA는 76과 75인데 full-length protein은 69와 4예요. mRNA 양만으로 full-length protein을 예측하기 어려운 경우를 보여줘요.',
+ '실제 eukaryotic cell에서는 premature stop이 일부 mRNA의 turnover도 바꿀 수 있어요. 이 가상 모형은 변수를 분리하려고 RNA 양을 비슷하게 둔 경우예요. 길이별 protein signal을 비교하면 짧은 product와 initiation 감소를 구분하는 단서를 얻을 수 있어요.']
+ ],['Start와 stop의 다른 기능','AUG CCU UGA에서 codon은 3개인데 amino acids는 왜 2개인가요?','Stop codon UGA는 release factor에 의해 인식되고 amino acid를 지정하지 않아요.'],[
+ ['Ribosome이 codon을 읽는 분자는?','mRNA','DNA template 직접','Phospholipid','Peptidoglycan','Codon은 mRNA의 세 bases예요.'],
+ ['mRNA를 읽는 방향은?','5′→3′','3′→5′','양방향 동시','N-terminus→C-terminus로 mRNA를 읽음','N/C 방향은 polypeptide에 쓰는 표현이에요.'],
+ ['AUG CCU UGA의 일반 peptide는?','Met–Pro','Met–Pro–UGA','Pro–Met','Met만','Stop은 amino acid가 아니에요.'],
+ ['Amino acid를 tRNA에 붙이는 역할은?','Aminoacyl-tRNA synthetase','DNA ligase','Helicase','RNA polymerase','적절히 charged된 tRNA가 amino acid를 전달해요.'],
+ ['Termination 때 stop codon을 인식하는 것은?','Release factor','Okazaki fragment','DNA polymerase','Histone','Release factor가 peptide 방출에 관여해요.'],
+ ['Early stop에서 full-length 양의 감소는?','65 units','69 units','73 units','1 unit','69−4 = 65예요.'],
+ ['Reduced initiation이 직접 설명하는 것은?','Translation이 시작되는 빈도가 낮아질 수 있다.','모든 product 길이가 반드시 짧아진다.','mRNA가 항상 새 codons를 얻는다.','Pre-mRNA intron이 전부 복제된다.','시작 빈도와 만들어진 peptide 길이를 구분해요.'],
+ ['Full-length protein의 기능 확인에 적합한 추가 지표는?','해당 protein의 activity','mRNA 길이만','DNA가 duplex인지 확인','Stop codon의 이름만','성공적인 합성과 기능은 별개예요.']
+ ],{
+ source:apBioChapter('Ribosomes and Protein Synthesis','15-5-ribosomes-and-protein-synthesis'),
+ goal:'Codon 읽기, translation 단계, protein 양과 기능의 차이를 설명한다.',
+ prompt:'5′–AUG CCU UGA–3′의 amino acid 순서를 쓰세요. Explain stop codon에서 일어나는 일을 설명하세요. Reference와 early stop의 full-length protein 양 차이를 계산하고 mRNA 양을 함께 해석하세요. Reduced initiation과 early stop을 구분할 추가 측정 하나를 제안하세요.',
+ answer:'Met–Pro(1점). Release factor가 stop을 인식해 polypeptide 방출(1점). 65 units 감소(1점). mRNA가 비슷하므로 관측된 full-length 차이를 mRNA 양만으로 설명하기 어려움(1점). Length별 protein 신호를 재서 짧은 product의 존재를 비교(1점).',
+ teach:'학생에게 mRNA 띠, tRNA 카드, release factor 카드를 줘요. Start부터 세 글자씩 이동하게 하고 stop에는 amino acid 카드가 아니라 release factor 카드를 놓도록 해요.'
+ },apExpression);
