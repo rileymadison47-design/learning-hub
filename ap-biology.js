@@ -1077,3 +1077,216 @@ document.addEventListener('DOMContentLoaded', () => {
   panel.append(title, question, details);
   document.getElementById('worksheet').append(panel);
 });
+
+const apHeredity = { id:'ap-heredity', title:'Unit 5 · Heredity', lessons:[] };
+apUnits.push(apHeredity);
+
+addApLesson('meiosis','Meiosis',
+ 'Topic 5.1. 한 번 복제하고 두 번 나누는 과정에서 chromosome sets, DNA content, chromatid 수를 따로 추적해요.',
+ '2n=4인 모형의 단계별 개수','Number per cell',10,[
+ ['After S phase','4 chromosomes, 8 chromatids, 4C.',[['Chromosomes',4],['Chromatids',8]]],
+ ['After meiosis I','각 cell에 2 chromosomes, 4 chromatids, 2C.',[['Chromosomes',2],['Chromatids',4]]],
+ ['After meiosis II','각 product에 2 chromosomes, 2 chromatids, 1C.',[['Chromosomes',2],['Chromatids',2]]]
+ ],[
+ ['1. Homologs와 sisters 구별하기','Homologous chromosomes는 같은 loci를 가진 한 쌍이에요. 한쪽은 한 부모, 다른 쪽은 다른 부모에게서 유래하고 각 locus의 alleles는 다를 수 있어요. Sister chromatids는 복제로 생겨 같은 chromosome에 연결된 두 copies예요.',
+ '2n=4인 cell에는 homologous pairs 두 쌍이 있어요. S phase 이후 chromosome 수는 4 그대로이고 DNA 양은 2C에서 4C로 늘어요. Ploidy는 homologous sets를 세는 값이므로 복제만으로 4n이 되지 않아요.'],
+ ['2. Meiosis I — homologous chromosomes 분리','Prophase I에서 homologs가 synapsis를 이루고, nonsister chromatids 사이에 crossing over가 일어날 수 있어요. Metaphase I에는 쌍들이 정렬하고, anaphase I에는 homologs가 서로 다른 pole로 가요. Sister chromatids는 같이 이동해요.',
+ 'Meiosis I 뒤 각 cell은 pair마다 하나씩만 받았으므로 n=2이에요. 각 chromosome에는 sisters가 연결돼 있어 DNA는 2C입니다. Haploid와 DNA content 2C가 동시에 성립할 수 있어요.'],
+ ['3. Meiosis II — sisters 분리','두 division 사이에 DNA를 다시 복제하지 않아요. Metaphase II에는 chromosomes가 개별적으로 정렬하고, anaphase II에는 sister chromatids가 분리돼요.',
+ '보통 하나의 diploid precursor에서 haploid products 네 개가 생겨요. Animal oogenesis처럼 cytoplasm이 고르게 분배되지 않아 네 개 모두 기능하는 gametes가 되는 것은 아닌 사례도 있어요. Fertilization에서는 두 haploid nuclei의 chromosome sets가 합쳐져 diploid 상태가 회복돼요.'],
+ ['4. Nondisjunction 읽기','한 homologous pair가 meiosis I에서 분리되지 않으면, 이후 meiosis II가 정상일 때 모형의 네 products 중 둘은 n+1, 둘은 n−1이에요. Meiosis II에서 한 cell의 sisters만 분리되지 않으면 n+1 하나, n−1 하나, n 두 개가 나와요.',
+ '이 예측은 한 chromosome pair의 오류와 다른 단계의 정상 분리를 전제로 해요. 전체 DNA 양이 정상 범위처럼 보여도 특정 chromosome의 수가 바뀔 수 있어서 chromosome별 분포를 확인해요.']
+ ],['한 색은 한 homolog','2n=4에서 meiosis I 직후 한 cell의 chromosome set과 DNA content는?','n=2, 2C예요. 각 homologous pair 중 하나를 갖고, 두 chromosomes는 여전히 각각 두 chromatids를 가져요.'],[
+ ['Meiosis 직전 S phase의 직접 결과는?','DNA 양이 두 배가 된다.','Chromosome sets가 두 배가 된다.','Homologs가 분리된다.','Gametes가 바로 만들어진다.','Chromosome count와 DNA 양을 구분해요.'],
+ ['Crossing over가 보통 일어나는 시점은?','Prophase I','Anaphase II','S phase 이후 mitosis에서만','Fertilization 이후','Homologs가 paired 상태인 때예요.'],
+ ['Anaphase I에 분리되는 것은?','Homologous chromosomes','Sister chromatids','Nucleotides','Centrioles만','Sisters는 일반적으로 같이 이동해요.'],
+ ['2n=4에서 meiosis I 직후 각 cell은?','2 chromosomes, 4 chromatids','4 chromosomes, 4 chromatids','2 chromosomes, 2 chromatids','4 chromosomes, 8 chromatids','Homologs만 분리됐어요.'],
+ ['Meiosis I과 II 사이에 일어나지 않는 것은?','DNA replication','두 분열 사이의 전환','Spindle 재구성 가능성','Meiosis II 준비','한 번 복제 후 두 번 분열해요.'],
+ ['Meiosis II에서 한 cell의 nondisjunction이 일어날 때 정상 n products는?','2개','0개','1개','4개','다른 meiosis II cell은 정상적으로 나뉘어요.'],
+ ['수정 직후 diploid sets가 회복되는 이유는?','두 haploid sets가 합쳐진다.','각 gamete가 DNA를 두 번 복제한다.','Sister chromatids만 따로 복제된다.','Recombination이 chromosome을 새로 만든다.','각 gamete가 한 set을 제공해요.'],
+ ['Meiosis와 mitosis의 직접적인 차이 예는?','Meiosis I에는 homologs가 쌍을 이루고 분리된다.','Mitosis에는 DNA가 전혀 복제되지 않는다.','Meiosis에서는 chromosome이 이동하지 않는다.','Mitosis는 두 번 연속 분열한다.','Meiosis II와 mitosis는 sister separation이 공통이에요.']
+ ],{
+ source:apBioChapter('The Process of Meiosis','11-1-the-process-of-meiosis'),
+ goal:'Ploidy, chromosome 수와 DNA 양을 구분해 meiosis 단계와 오류를 해석한다.',
+ prompt:'2n=4인 cell에서 각 meiosis I product의 chromosome 수와 DNA content를 쓰세요. Describe anaphase I과 II에서 나뉘는 대상을 각각 쓰세요. Predict 한 homologous pair의 meiosis I nondisjunction 뒤 정상 meiosis II를 거치면 네 products의 chromosome 수를 제시하세요.',
+ answer:'Meiosis I 직후 2 chromosomes(1점), 2C(1점). Anaphase I에서 homologs 분리(1점), anaphase II에서 sisters 분리(1점). n+1인 3개짜리 두 products, n−1인 1개짜리 두 products(1점).',
+ teach:'두 색 종이띠로 homologs를 만들고 각 색을 복제해 sisters를 표시하세요. 어떤 띠를 첫 번째에, 어떤 띠를 두 번째에 옮기는지 학생에게 직접 시연하게 하세요.'
+ },apHeredity);
+
+addApLesson('meiosis-genetic-diversity','Meiosis and Genetic Diversity',
+ 'Topic 5.2. Crossing over와 independent assortment가 만드는 variation을 분리해 설명하고, fertilization까지 연결해요.',
+ 'Gamete 조합의 가능한 수를 비교하는 모형','Distinct model combinations',18,[
+ ['One chromosome pair','Crossing over를 제외하면 2¹ = 2가지.',[['Gamete combinations',2]]],
+ ['Two chromosome pairs','독립 정렬을 가정하면 2² = 4가지.',[['Gamete combinations',4]]],
+ ['Four chromosome pairs','같은 가정에서 2⁴ = 16가지. 여러 meioses에서 가능한 조합이에요.',[['Gamete combinations',16]]]
+ ],[
+ ['1. Crossing over는 한 chromosome 안을 섞어요','Prophase I에 paired homologs의 nonsister chromatids가 대응하는 DNA 구간을 교환할 수 있어요. 한쪽 homolog에 AB, 다른 쪽에 ab가 있다면 두 loci 사이의 교환으로 일부 chromatids가 Ab 또는 aB가 될 수 있어요.',
+ '새로 조합된 것은 기존 alleles의 배열이에요. 이 설명에서 새 allele 자체가 꼭 생길 필요는 없어요. 모든 chromatids가 반드시 recombinant가 되는 것도 아니에요. 한 번의 교환에는 네 chromatids 중 두 개가 관여해요.'],
+ ['2. Independent assortment는 chromosome sets를 섞어요','Metaphase I에서 서로 다른 homologous pairs의 orientation이 독립적이면, 한 pair에서 어느 쪽을 받는지가 다른 pair의 선택을 정하지 않아요. 예를 들어 pair가 두 개이면 가능한 gamete 조합은 2 × 2 = 4예요.',
+ '2ⁿ의 n은 haploid chromosome 수예요. 이 계산은 crossover를 제외하고 homologs를 구별할 수 있다는 가정을 둬요. 한 번의 meiosis가 모든 조합을 만드는 것이 아니라, 여러 meioses 전체에서 가능한 유형 수예요.'],
+ ['3. Fertilization도 variation을 더해요','각 부모가 crossover를 제외하고 네 종류의 gamete chromosome 조합을 만들 수 있다면, 무작위로 두 gametes를 선택할 때 부모별 조합은 4 × 4 = 16가지예요.',
+ '가능한 chromosome 조합 수가 distinct phenotypes의 수와 항상 같은 것은 아니에요. 같은 allele을 가진 locus, dominance, 환경과 gene interactions가 phenotype을 바꿀 수 있어요.'],
+ ['4. 같은 chromosome의 두 loci에는 별도 가정이 필요해요','가까운 loci는 같은 chromosome segment에 있어 함께 전달되기 쉬워요. 독립 정렬 법칙을 두 loci에 적용하기 전에 linkage 가능성을 확인해요. 다른 chromosomes에 있는 loci는 일반적으로 독립 정렬과 일치해요.',
+ 'Crossing over는 같은 chromosome의 loci를 재조합할 수 있지만, 관측 가능한 recombination fraction은 50%를 넘는 지표로 사용하지 않아요. 먼 loci는 여러 crossing over 때문에 관측상 독립적으로 보일 수 있어요.']
+ ],['2ⁿ의 뜻 설명','n=3이라면 crossover를 제외한 gamete 조합의 수와 한 번의 meiosis에서 나오는 products의 수는?','조합은 여러 meioses에 걸쳐 8가지가 가능해요. 한 번의 정상적인 meiosis에서는 네 products예요.'],[
+ ['Crossing over에서 교환하는 대상은?','Homologs의 nonsister chromatids','서로 다른 세포의 nuclei','Sister chromatids만','Ribosomes','Paired homologs의 대응 구간을 교환해요.'],
+ ['AB/ab에서 두 loci 사이 한 번 교환한 recombinant 조합은?','Ab와 aB','AB와 ab만','AA와 BB','A와 b만','기존 alleles의 조합이 바뀌어요.'],
+ ['Independent assortment의 핵심 시점은?','Metaphase I의 pair orientation','Telophase II의 nuclear envelope 형성','G₁ 성장 중','Fertilization 뒤 mitosis','각 pair 정렬이 다른 pair와 독립적일 수 있어요.'],
+ ['n=3의 2ⁿ 값은?','8','6','16','3','2×2×2예요.'],
+ ['두 부모가 각 4종류 gametes를 만들면 가능한 부모 조합은?','16','8','4','32','독립적으로 골라 곱해요.'],
+ ['Crossing over와 independent assortment의 차이는?','앞은 chromosome 내부 구간을, 뒤는 homologs의 조합을 바꾼다.','둘 다 DNA를 전혀 재배열하지 않는다.','둘 다 fertilization 뒤에만 일어난다.','뒤는 새 alleles를 반드시 만든다.','두 과정의 화살표가 가리키는 단위가 달라요.'],
+ ['가까이 linked된 loci의 관측 예는?','Parental combinations가 더 흔하다.','모든 offspring이 반드시 같은 phenotype이다.','Recombination fraction이 100%다.','Loci 사이에서 crossover가 항상 두 번 일어난다.','가까운 loci 사이 교환이 덜 자주 관찰돼요.'],
+ ['2ⁿ이 뜻하지 않는 것은?','한 번의 meiosis가 그 모든 조합을 만든다.','교차를 제외한 단순한 경우를 셀 수 있다.','서로 다른 pairs가 독립 정렬한다고 가정한다.','가능한 유형을 셀 수 있다.','가능한 유형 수와 실제 products 수는 달라요.']
+ ],{
+ source:apBioChapter('The Process of Meiosis','11-1-the-process-of-meiosis'),
+ goal:'Crossing over, independent assortment와 random fertilization이 각각 만드는 variation을 설명한다.',
+ prompt:'n=3인 부모 둘을 가정하고 crossover 없이 각 부모의 gamete 유형 수와 수정 시 부모 조합 수를 구하세요. Explain crossing over가 이 모델에 추가하는 variation과, 한 번의 meiosis에서 가능한 유형 전체를 얻는다고 볼 수 없는 이유를 쓰세요.',
+ answer:'부모당 8종류(1점), 수정 조합 64(1점). Nonsister chromatids가 대응 구간을 교환(1점). 한 chromosome 안의 allele 조합이 달라짐(1점). 한 meiosis는 4 products만 만들며 orientation 조합은 여러 meioses에 걸쳐 관측됨(1점).',
+ teach:'두 동전을 서로 다른 homologous pairs로 놓고 toss로 independent assortment를 보여 주세요. 동전으로는 한 chromosome 내부 crossing over를 표현하지 못하니 두 색 종이띠를 따로 교환해 보게 해요.'
+ },apHeredity);
+
+addApLesson('mendelian-genetics','Mendelian Genetics',
+ 'Topic 5.3. Gamete 확률부터 Punnett square, testcross, pedigree와 chi-square까지 근거를 한 단계씩 연결해요.',
+ 'Aa × Aa 교배의 recessive offspring 비교','Recessive offspring (%)',60,[
+ ['Expectation','Aa × Aa, complete dominance라면 aa 25%를 기대해요.',[['Recessive',25]]],
+ ['Small sample','8개 중 aa 3개: 37.5%.',[['Recessive',37.5]]],
+ ['Larger sample','160개 중 aa 43개: 26.875%. 같은 모형에서도 관측치는 달라질 수 있어요.',[['Recessive',26.875]]]
+ ],[
+ ['1. Segregation이 Punnett square에 들어가는 방식','Aa parent에서 두 alleles는 homologs가 분리되며 다른 gametes에 갈 수 있어요. 정상 segregation을 가정하면 P(A)=1/2, P(a)=1/2예요. Punnett square에 각 부모가 주는 이 두 가능성을 먼저 적어요.',
+ 'Aa × Aa의 genotype은 AA:Aa:aa = 1:2:1이에요. Complete dominance라면 phenotype은 A_:aa = 3:1이에요. Dominant allele이라는 말은 heterozygote의 phenotype에 관한 것으로, population에서 더 흔하거나 유리하다는 의미는 아니에요.'],
+ ['2. AND는 곱하고, 겹치지 않는 OR는 더하기','AaBb × AaBb에서 loci가 independently assort한다고 가정해요. P(aa 그리고 bb) = P(aa) × P(bb) = 1/16이에요. Aa를 얻는 방법은 A를 첫 부모에게서 받는 경우와 두 번째 부모에게서 받는 경우로 나뉘어 1/4 + 1/4 = 1/2예요.',
+ '조건이 “dominant phenotype인 자손 중”이라면 분모가 바뀌어요. Aa × Aa에서 A_는 AA 1칸과 Aa 2칸. 이 중 Aa의 확률은 2/3이에요. 한 자손이 aa였다는 사실이 다음 독립적인 교배 결과를 보장하지 않아요.'],
+ ['3. Testcross와 pedigree','Dominant phenotype 개체 A_를 aa와 교배해요. A_가 AA이면 모형상 모두 Aa예요. A_가 Aa이면 1:1을 기대해요. Recessive offspring 하나를 확인하면 Aa 근거가 되지만, 소수의 offspring이 모두 dominant라고 해서 AA를 확정할 수는 없어요.',
+ '완전한 표현을 가정할 때 정상 phenotype인 부모 둘에게서 aa offspring이 나온 pedigree는 autosomal recessive와 일치하고, 부모 둘은 carriers예요. Pedigree가 작으면 일부 패턴이 겹쳐 보일 수 있어, 가설이 다음 세대에 예측하는 결과를 추가로 검토해요.'],
+ ['4. Chi-square goodness-of-fit','160개 중 dominant 117, recessive 43이면 3:1 가설에서 기대값은 120, 40이에요. χ² = Σ (O−E)²/E = 9/120 + 9/40 = 0.30이에요. 미리 정해진 두 category라면 df = 2−1 = 1이에요.',
+ 'df=1에서 α=0.05의 기준값 3.84를 사용하면 0.30 < 3.84이므로 이 자료로 null hypothesis를 reject하지 못해요. 결과가 exact 3:1이라고 증명한 것은 아니에요. Category의 기대 빈도와 관측 독립성 등 검정 가정도 확인해요.']
+ ],['Phenotype이 정해졌을 때','Aa × Aa에서 자손이 dominant phenotype이라고 알려졌어요. Aa일 확률은?','2/3이에요. 전체 네 칸 중 aa는 제외하고, 세 칸 중 Aa가 두 칸이에요.'],[
+ ['Aa × Aa의 genotype ratio는?','1:2:1','3:1','9:3:3:1','1:1:1','AA, Aa, aa를 순서대로 세어요.'],
+ ['Complete dominance의 Aa × Aa에서 aa 확률은?','1/4','1/2','3/4','2/3','각 부모에서 a를 받을 확률을 곱해요.'],
+ ['독립 정렬 AaBb × AaBb에서 aabb 확률은?','1/16','1/4','1/8','3/16','1/4 × 1/4이에요.'],
+ ['Aa × Aa에서 A_ 자손이 Aa일 조건부 확률은?','2/3','1/2','1/4','3/4','A_ 세 칸으로 분모가 바뀌어요.'],
+ ['A_ × aa에서 aa offspring이 나왔다면 A_는?','Aa','AA','aa','가능성 모두 같음','A_가 a도 전달할 수 있어야 해요.'],
+ ['완전 표현을 가정할 때 비발현 부모 둘과 aa offspring이 있으면 부모는?','둘 다 Aa','둘 다 AA','한쪽은 반드시 aa','한쪽만 Aa','Offspring의 a는 각 부모에서 하나씩 왔어요.'],
+ ['117:43과 기대값 120:40의 χ²는?','0.30','3.84','0.075','6.0','9/120 + 9/40이에요.'],
+ ['χ² = 0.30, 기준 3.84이면?','3:1 null hypothesis를 reject하지 못한다.','3:1 모형을 확정했다.','3:1 가설을 reject한다.','모든 offspring이 반드시 같은 ratio를 보인다.','관측 편차가 임계값보다 작아요.']
+ ],{
+ source:apBioChapter('Laws of Inheritance','12-3-laws-of-inheritance'),
+ goal:'Segregation과 probability를 적용하고 유전 모형을 자료와 비교한다.',
+ prompt:'Aa × Aa에서 phenotype 117 dominant, 43 recessive를 얻었어요. 3:1 모형의 expected counts를 쓰고 χ²를 Calculate 하세요. df=1, 기준값 3.84를 써서 결론을 내리세요. Dominant offspring의 Aa 확률도 구하세요.',
+ answer:'기대 dominant 120(1점), recessive 40(1점). χ² = 0.30(1점). 0.30 < 3.84라 null을 reject하지 못함(1점). P(Aa | dominant) = 2/3(1점).',
+ teach:'학생이 Punnett square의 네 칸을 실제 자손 네 명으로 읽으면, 네 가지 동등한 확률을 다시 적고 동전 두 개로 여러 번 반복해요. 표본에 따라 3:1에서 벗어날 수 있음을 설명하게 해요.'
+ },apHeredity);
+
+addApLesson('non-mendelian-genetics','Non-Mendelian Genetics',
+ 'Topic 5.4. 다른 phenotype ratio가 나올 때 dominance, linkage 또는 inheritance route 중 어떤 가정이 달라졌는지 찾어요.',
+ 'AB/ab × ab/ab testcross에서 parental과 recombinant 비교','Offspring (%)',100,[
+ ['Independent model','독립 가정: 두 parental 유형 합 50%, 두 recombinant 유형 합 50%.',[['Parental',50],['Recombinant',50]]],
+ ['Linked sample A','AB 42, ab 42, Ab 8, aB 8. Recombinant는 16%.',[['Parental',84],['Recombinant',16]]],
+ ['Linked sample B','AB 47, ab 45, Ab 5, aB 3. Recombinant는 8%.',[['Parental',92],['Recombinant',8]]]
+ ],[
+ ['1. Heterozygote가 두 homozygotes 중간이거나 둘 다 표현할 때','Incomplete dominance의 예로 red와 white 사이에 pink heterozygote가 나타날 수 있어요. Pink × pink는 phenotype도 genotype처럼 1 red:2 pink:1 white예요.',
+ 'Codominance는 heterozygote에서 두 allele의 산물이 구별되어 관측되는 경우예요. ABO 예시에서 IᴬIᴮ는 A와 B antigens를 모두 보여요. Population에 multiple alleles가 있어도 diploid 개체 하나는 그 locus에서 두 allele copies를 가져요.'],
+ ['2. X-linked inheritance와 pedigree','교과서 XX/XY 모델에서 son은 X chromosome을 mother에게서, Y를 father에게서 받아요. 따라서 father의 X-linked allele은 그 son에게 직접 전달되지 않아요. X-linked recessive allele은 X 한 copy를 가진 개체에서 발현될 수 있어요.',
+ 'XᴬXᵃ × XᴬY에서는 sons를 분모로 하면 절반이 XᵃY예요. 전체 offspring을 분모로 하고 두 sex가 같은 확률이면 1/4이 XᵃY예요. 작은 pedigree의 한 패턴으로 다른 모형을 모두 제외하지 않아요.'],
+ ['3. Organelle inheritance와 gene interactions','일반적인 사람의 mitochondrial inheritance에서 mitochondrial DNA는 주로 egg를 통해 전달돼요. Mitochondrial variants가 서로 다른 비율로 섞이면(heteroplasmy) offspring의 표현 정도가 달라질 수 있어요.',
+ 'Epistasis에서는 한 locus의 genotype이 다른 locus의 phenotype 효과를 가릴 수 있어요. 예를 들어 pigment 생성이 막히면 어느 색을 내는지 결정하는 두 번째 locus가 달라도 pigment가 없어요.'],
+ ['4. Linkage는 gamete 조합의 비율을 바꿔요','AB/ab × ab/ab에서는 tester가 ab만 주므로 자손의 유형으로 heterozygote가 준 gametes를 추론할 수 있어요. Parentals는 AB와 ab, recombinants는 Ab와 aB예요. Sample A의 recombination fraction은 (8+8)/100 = 16%예요.',
+ '짧은 거리에서는 1% recombination을 약 1 map unit(cM)으로 근사해요. 여러 crossovers가 겉으로 parental 배열을 복원할 수 있어 먼 loci에서는 단순 퍼센트가 실제 map distance를 과소추정할 수 있어요.']
+ ],['Pedigree에서 분모 확인','Carrier mother와 unaffected father의 교배에서 affected son의 확률을 sons만 기준으로 쓰면?','1/2이에요. 전체 offspring 기준으로 sex가 같은 확률이라면 1/4이에요.'],[
+ ['Red × white에서 pink heterozygote가 나타나면?','Incomplete dominance','Independent assortment만','Codominance만','Mitochondrial inheritance','Heterozygote가 중간 phenotype이에요.'],
+ ['IᴬIᴮ에서 A·B antigens가 모두 관찰되면?','Codominance','Complete dominance of A','Mendelian segregation 실패','Sex linkage','두 산물이 모두 관측돼요.'],
+ ['통상적인 XX/XY 모형에서 father의 X allele을 son이 직접 받나요?','아니요, son은 father에게서 Y를 받는다.','예, 항상 X를 받는다.','절반은 father의 X만 받는다.','Son은 X가 없다.','Son의 X는 mother에게서 와요.'],
+ ['AB/ab에서 recombinant gametes는?','Ab와 aB','AB와 ab','AB와 Ab','aB와 ab','처음 homolog에 있던 결합이 바뀐 조합이에요.'],
+ ['Sample B의 recombinant fraction은?','8%','92%','5%','16%','(5+3)/100 × 100이에요.'],
+ ['AB/ab × ab/ab에서 모든 loci가 독립이면 네 유형의 예상 비율은?','1:1:1:1','9:3:3:1','1:2:1','3:1','Tester가 ab 한 종류만 줘요.'],
+ ['다른 locus의 효과가 phenotype에서 가려지는 예는?','Epistasis','Crossing over','Incomplete dominance만','Cytokinesis','Locus 간 상호작용이에요.'],
+ ['인간 mitochondrial DNA inheritance의 흔한 경로는?','Egg를 통한 전달','Father의 Y에서만 전달','X chromosome 표상의 일부','Mitochondria가 없는 gamete에서만 전달','대개 egg의 mitochondria가 전달돼요.']
+ ],{
+ source:apBioChapter('Extensions of the Laws of Inheritance','13-1-chromosomal-theory-and-genetic-linkage'),
+ goal:'Phenotype 및 testcross 자료로 non-Mendelian patterns를 비교한다.',
+ prompt:'AB/ab testcross에서 AB 47, ab 45, Ab 5, aB 3이 나왔어요. Identify parentals. Calculate recombination fraction과 가까운 loci라는 가정에서 map distance. Explain 왜 testcross offspring이 heterozygote gamete를 보여주는지 쓰세요.',
+ answer:'AB와 ab(1점). Ab와 aB를 합쳐 8/100(1점), 8%(1점), 약 8 cM(1점). Tester는 ab만 제공하기 때문에 offspring 유형 차이가 heterozygote의 gametes를 반영함(1점).',
+ teach:'학생에게 1:2:1 phenotype 카드와 parental 과잉 testcross 카드를 주고, 각각 한 locus의 dominance 관계인지 두 loci의 linkage인지 질문해요. 같은 “예상과 다른 비율”이라도 어느 가정이 달라지는지 말하게 해요.'
+ },apHeredity);
+
+addApLesson('environmental-phenotype','Environmental Effects on Phenotype',
+ 'Topic 5.5. Genotype을 고정했을 때 환경이 phenotype을 어떻게 바꾸고, 어떤 자료에서 gene–environment interaction을 볼 수 있는지 배워요.',
+ '같은 두 plant genotypes를 서로 다른 환경에서 비교','Mean leaf area (cm²)',40,[
+ ['Low light','Genotype A 10, B 12 cm².',[['A',10],['B',12]]],
+ ['Medium light','Genotype A 19, B 18 cm².',[['A',19],['B',18]]],
+ ['High light','Genotype A 32, B 22 cm². Low → high 증가량은 A +22, B +10.',[['A',32],['B',22]]]
+ ],[
+ ['1. Genotype과 phenotype은 같은 말이 아니에요','Genotype은 개체가 갖는 genetic variants를 나타내고 phenotype은 관측 가능한 성질이에요. 같은 genotype도 light, temperature나 nutrient availability에 따라 다른 phenotype을 보일 수 있어요.',
+ 'Phenotypic plasticity는 한 genotype이 환경에 따라 다른 phenotype을 만드는 성질이에요. 환경이 변할 때 발달 속도, enzyme activity나 expression이 달라질 수 있어요. 곧바로 DNA sequence가 바뀌었다는 결론을 내리지 않아요.'],
+ ['2. Reaction norm과 두 종류의 비교','Reaction norm은 한 genotype의 phenotype을 여러 환경에서 기록한 관계예요. x축에 환경, y축에 phenotype을 놓고 A와 B의 선을 따로 그려요. 같은 선 안에서 환경 효과를, 같은 x 값에서 genotypes의 차이를 읽어요.',
+ 'Low에서 high로 A는 10 → 32, B는 12 → 22예요. 증가량이 각각 22와 10으로 다르고 환경에 따라 어느 genotype의 평균이 더 큰지도 달라요. 이 모형은 genotype의 효과가 환경에 따라 달라질 수 있음을 보여줘요.'],
+ ['3. 가능한 예와 그 한계','어떤 식물의 leaf size는 빛 조건에 따라 달라질 수 있어요. 어떤 동물에서는 온도에 민감한 enzyme 때문에 몸의 부위별 pigment가 다르게 보일 수 있어요.',
+ '환경에 따라 phenotype이 바뀌는 방향은 종과 trait마다 달라요. 어떤 환경에서 leaf area가 커졌다고 해서 그 조건이 모든 plants에 좋다거나 reproduction까지 늘었다고 가정하지 않아요.'],
+ ['4. 요인 두 개를 분리할 실험','A와 B 각각을 low 및 high 조건에 나눠, 토양·물·발달 단계·측정 시각을 맞춰요. 여러 독립 plants를 쓰고 위치를 무작위 배정하면 위치에 따른 온도나 습도 차이가 한 조건에 몰리는 것을 줄일 수 있어요.',
+ 'A는 low에서만, B는 high에서만 기르면 genotype과 환경이 한꺼번에 바뀌어요. 모든 genotype × environment 조합에 관측이 있어야 어느 요인이 효과를 내는지, 그 효과가 다른 요인에 따라 달라지는지 구분할 수 있어요.']
+ ],['두 선이 평행하다면?','두 genotype 모두 빛에 따라 면적이 10 cm²씩 커지고 차이도 일정해요. 이 그림에서 어떤 효과를 읽을 수 있나요?','환경 효과와 genotype 차이는 관찰돼요. 두 환경 사이 변화량이 같으므로 이 모형에서는 interaction의 증거가 없어요.'],[
+ ['같은 genotype에서 환경에 따라 phenotype이 변하는 현상은?','Phenotypic plasticity','Nondisjunction','Crossing over','Codominance만','Trait가 환경에 따라 달라질 수 있어요.'],
+ ['Reaction norm의 일반적인 x축은?','Environment','Phenotype','Chromosome 수','Time이 반드시 유일함','환경의 조건 또는 수준을 x축에 둬요.'],
+ ['A의 low → high leaf area 증가는?','22 cm²','10 cm²','32 cm²','12 cm²','32−10 = 22예요.'],
+ ['A와 B의 증가량 차이는?','12 cm²','22 cm²','10 cm²','32 cm²','(32−10)−(22−12) = 12예요.'],
+ ['Interaction의 증거와 일치하는 것은?','환경에 따라 두 genotypes의 변화량이 다르다.','두 선이 항상 정확히 평행하다.','두 line을 한 환경에서만 조사했다.','모든 genotypes의 phenotype이 동일하다.','한 요인의 효과가 다른 요인에 따라 달라져요.'],
+ ['A는 low, B는 high에서만 키우면 문제는?','Genotype과 환경이 confounded 된다.','두 요인을 완전히 분리할 수 있다.','모든 데이터에서 p-value가 0이 된다.','Crossing over를 관측할 수 있다.','두 요인이 동시에 바뀌어요.'],
+ ['한 genotype의 phenotype이 변할 때 직접 결론 낼 수 있는 것은?','관측한 성질이 달라졌다.','DNA sequence가 반드시 바뀌었다.','변화가 다음 세대에 항상 유전된다.','모든 genotypes가 같은 방향으로 변한다.','Phenotype 관측과 sequence 증거는 별개예요.'],
+ ['독립적인 관측을 늘리는 방법은?','조건마다 여러 개의 식물을 재배하고 측정한다.','한 잎을 여러 번 재서 서로 다른 식물로 센다.','가장 큰 개체만 기록한다.','한 쪽 조건에만 여러 개체를 둔다.','같은 식물 반복 측정과 독립 생물학적 반복을 구분해요.']
+ ],{
+ source:apBioChapter('Characteristics and Traits','12-2-characteristics-and-traits'),
+ goal:'Reaction norm을 통해 환경 효과와 genotype-by-environment interaction을 설명한다.',
+ prompt:'A는 low 10, high 32 cm²이고 B는 low 12, high 22 cm²예요. Calculate 두 genotype의 증가량. Explain 어떤 패턴이 interaction의 근거인지 쓰세요. Propose 두 요인을 분리하는 조건 배치를 제시하세요.',
+ answer:'A +22 cm²(1점), B +10 cm²(1점). 같은 환경 변화에 증가량이 다름(1점). A와 B를 각각 low 및 high에 배정(1점). 물, 발달 단계 같은 조건을 맞추고 독립 반복을 포함(1점).',
+ teach:'A와 B 선을 먼저 같은 색으로 그리게 한 다음 label을 붙이세요. “A가 더 크다”라는 말을 들으면 “어느 환경에서?”라고 되물어 genotype의 효과에 조건을 붙이도록 연습해요.'
+ },apHeredity);
+
+addApLesson('chromosomal-inheritance','Chromosomal Inheritance',
+ 'Topic 5.6. Allele이 chromosome에 있다는 모형으로 segregation, linkage와 nondisjunction 예측을 연결해요.',
+ 'Chromosome 하나를 추적한 meiosis product 모형','Products (out of 4)',5,[
+ ['Normal meiosis','네 products 모두 n.',[['n−1',0],['n',4],['n+1',0]]],
+ ['Meiosis I error','Homologs가 분리되지 않아 n−1 두 개, n+1 두 개.',[['n−1',2],['n',0],['n+1',2]]],
+ ['Meiosis II error','한 daughter cell에서만 오류: n−1 1개, n 2개, n+1 1개.',[['n−1',1],['n',2],['n+1',1]]]
+ ],[
+ ['1. Mendel의 법칙을 물리적 그림으로','Chromosomal theory of inheritance는 genes가 chromosomes에 있으며 meiosis에서 이들이 이동하면서 alleles도 함께 전달된다는 설명이에요. Aa의 A와 a를 homologous pair의 같은 locus에 놓으면 homologs가 갈라질 때 segregation이 보입니다.',
+ '서로 다른 chromosome pairs가 독립적으로 정렬하면 독립 정렬을 설명할 수 있어요. 같은 chromosome에 있는 loci는 같이 이동하는 경향이 있고, recombination으로 예외가 생겨요.'],
+ ['2. Linkage 자료로 상대적 거리 추론','세 loci P, Q, R 사이에 P–Q 6%, Q–R 11%, P–R 17%의 recombination이 관측됐다고 가정해요. 짧은 거리 근사에서 6 + 11 = 17이므로 Q를 가운데 둔 P–Q–R 순서와 일치해요.',
+ '반대로 R–Q–P도 같은 map이에요. Linkage map의 간격은 recombination 기반이고 physical base-pair 거리는 달라질 수 있어요. 먼 구간은 multiple crossovers 때문에 퍼센트를 단순히 더해 정확한 물리적 거리를 얻기 어려워요.'],
+ ['3. Nondisjunction과 aneuploidy','정상 n gamete와 n+1 gamete가 만나면 zygote는 2n+1이에요. 특정 chromosome이 세 copies인 경우 trisomy라고 해요. n−1 gamete와 정상 gamete의 조합은 2n−1로 특정 chromosome의 monosomy에 해당해요.',
+ 'Aneuploidy는 개별 chromosome 수의 변화예요. Polyploidy는 chromosome sets가 통째로 추가되는 현상이에요. Karyotype의 이상을 볼 때 세트 전체가 추가됐는지, 특정 chromosome만 추가됐는지 구분해요.'],
+ ['4. 증거가 설명할 수 있는 범위','한 homologous pair만 오류를 보이는 모형에서 네 products에 정상 n이 하나도 없다면 meiosis I nondisjunction과 일치해요. 정상 n 둘과 n+1·n−1 하나씩이면 한 meiosis II cell의 오류와 일치해요.',
+ 'Zygote 하나에서 trisomy만 확인하면 언제 오류가 발생했는지 그 정보만으로 확정하기 어려워요. 부모로부터 온 chromosome의 표지나 세포 집단에서의 분포처럼 가설마다 다른 결과를 예측하는 추가 증거가 필요해요.']
+ ],['지도와 수를 따로 읽기','P–Q 6, Q–R 11, P–R 17이면 가운데 locus는?','Q예요. P–Q–R과 R–Q–P는 같은 상대 순서예요.'],[
+ ['Segregation의 chromosome 근거가 되는 것은?','Homologs가 서로 다른 products로 분리된다.','모든 alleles가 한 gamete로 간다.','S phase에서 chromosome sets가 두 배가 된다.','Fertilization에서 homologs가 소실된다.','Allele을 가진 homolog의 이동을 그려요.'],
+ ['가까운 linked loci가 같이 전달되는 설명은?','같은 chromosome 구간에 위치한다.','항상 다른 chromosome에 있다.','DNA가 복제되지 않는다.','같은 phenotype이면 모두 linked이다.','두 loci 사이 crossover가 없으면 조합이 유지돼요.'],
+ ['P–Q 6, Q–R 11, P–R 17의 가운데 locus는?','Q','P','R','모두 같음','가장 긴 interval을 두 짧은 interval로 나눠요.'],
+ ['Meiosis I 오류 모형에서 정상 n products는?','0개','1개','2개','4개','한 pair의 두 homologs가 함께 이동했어요.'],
+ ['Meiosis II 한 cell 오류에서 n−1 products는?','1개','0개','2개','4개','다른 cell의 두 products는 정상이에요.'],
+ ['n+1 gamete와 정상 n이 만나면?','2n+1','3n','2n−1','n+1','특정 chromosome 하나가 추가돼요.'],
+ ['Polyploidy의 예는?','전체 chromosome set이 추가돼 3n이 된다.','특정 chromosome 하나만 더 있어 2n+1이다.','S phase에서 DNA만 복제된다.','한 locus의 한 allele이 달라진다.','세트 단위 변화예요.'],
+ ['Zygote 하나의 trisomy에서 직접 결론 내릴 수 있는 것은?','특정 chromosome이 세 copies이다.','반드시 meiosis I에서 같은 방식으로 발생했다.','반드시 meiosis II에서만 발생했다.','모든 chromosomes가 세 copies이다.','오류의 시점에는 별도 증거가 필요해요.']
+ ],{
+ source:apBioChapter('Chromosomal Theory and Genetic Linkage','13-1-chromosomal-theory-and-genetic-linkage'),
+ goal:'Chromosome 분리와 linkage, chromosome 수 변화의 예측을 연결한다.',
+ prompt:'한 pair의 오류 뒤 네 products가 n−1, n, n, n+1이에요. Identify 일치하는 단계와 정상 product가 두 개인 이유. Predict n+1 product의 수정 결과. P–Q 6, Q–R 11, P–R 17%로 locus 순서를 추론하세요.',
+ answer:'Meiosis II의 한 cell에서 오류(1점). 다른 meiosis II cell이 정상 분리해 n 둘 생성(1점). 정상 n과 수정하면 2n+1 또는 trisomy(1점). P–Q–R 또는 역순(1점). 짧은 거리 근사에서 6+11=17로 Q를 가운데 둔다는 이유(1점).',
+ teach:'염색체 세트를 종이묶음으로 그리고 “묶음 하나 추가”와 “낱장 하나 추가”를 보여 주세요. 학생에게 3n과 2n+1을 각 그림에 붙이고, meiosis 오류 뒤 수정으로 어떤 그림이 되는지 설명하게 해요.'
+ },apHeredity);
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (lesson.theme !== 'chromosomal-inheritance') return;
+  const panel = document.createElement('section');
+  panel.className = 'study-guided';
+  const heading = document.createElement('h3');
+  heading.textContent = 'Unit 5 종합 FRQ · 9 points';
+  const question = document.createElement('p');
+  question.textContent = '가상 plant testcross AB/ab × ab/ab의 offspring 200개를 조사했어요. AB 83, ab 77, Ab 22, aB 18이에요. (a) 네 유형의 count를 bar graph로 그리세요. (b) Parental과 recombinant 유형을 지정하고 recombination fraction을 구하세요. (c) 독립 정렬 가설의 기대 count를 쓰고 χ²를 계산해 α=0.05에서 기준값 7.815(df=3)와 비교하세요. (d) 결과를 chromosome 위치와 crossing over에 연결해 설명하세요.';
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = '종합 FRQ 답안과 채점 기준 보기';
+  const answer = document.createElement('p');
+  answer.textContent = '(a) x축 offspring type, y축 count와 0부터 시작하는 일관된 눈금(1점). 막대 높이 83, 77, 22, 18 정확히 표시(1점). (b) Parental AB·ab와 recombinant Ab·aB(1점). (22+18)/200 = 20%(1점). (c) 각 50 기대(1점). χ² = (33²+27²+28²+32²)/50 = 72.52(1점). 72.52 > 7.815로 독립 정렬 가설 reject(1점). (d) Parental 과잉은 같은 chromosome에서 함께 전달되는 linkage와 일치(1점). Homologous nonsister chromatids의 crossover가 일부 recombinant 유형을 생성할 수 있음(1점).';
+  details.append(summary, answer);
+  panel.append(heading, question, details);
+  document.getElementById('worksheet').append(panel);
+});
