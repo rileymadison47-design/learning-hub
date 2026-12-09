@@ -4,18 +4,21 @@ const volleyballPage = location.pathname.endsWith('/volleyball.html');
 const anatomyPage = location.pathname.endsWith('/anatomy.html');
 const apBiologyPage = location.pathname.endsWith('/ap-biology.html');
 const atmosphericPhysicsPage = location.pathname.endsWith('/atmospheric-physics.html');
-const pageLessons = atmosphericPhysicsPage ? physicsUnits.flatMap(unit => unit.lessons) : apBiologyPage ? apUnits.flatMap(unit => unit.lessons) : anatomyPage ? anatomyUnits.flatMap(unit => unit.lessons) : volleyballPage ? [...volleyballLessons, ...volleyballTactics, ...servePlanLessons, ...rotationAttackLessons, ...volleyballMetricsLessons, ...volleyballScoutingLessons] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons, ...regionalLessons, ...tropicalLessons, ...observingLessons, ...airQualityLessons, ...cloudParticleLessons, ...cityWeatherLessons, ...watershedLessons, ...severeStormLessons, ...marineLessons, ...finalForecastLessons];
+const astronomyPage = location.pathname.endsWith('/astronomy.html');
+const pageLessons = astronomyPage ? astronomyLessons : atmosphericPhysicsPage ? physicsUnits.flatMap(unit => unit.lessons) : apBiologyPage ? apUnits.flatMap(unit => unit.lessons) : anatomyPage ? anatomyUnits.flatMap(unit => unit.lessons) : volleyballPage ? [...volleyballLessons, ...volleyballTactics, ...servePlanLessons, ...rotationAttackLessons, ...volleyballMetricsLessons, ...volleyballScoutingLessons] : [...weatherLessons, ...stormLessons, ...forecastLessons, ...synthesisLessons, ...hazardLessons, ...climateLessons, ...forecastPracticeLessons, ...forecastReviewLessons, ...regionalLessons, ...tropicalLessons, ...observingLessons, ...airQualityLessons, ...cloudParticleLessons, ...cityWeatherLessons, ...watershedLessons, ...severeStormLessons, ...marineLessons, ...finalForecastLessons];
 const lesson = pageLessons.find(item => item.theme === new URLSearchParams(location.search).get('lesson')) || pageLessons[0];
 
 {
   const element = id => document.getElementById(id);
-  const firstUnit = anatomyPage || apBiologyPage || atmosphericPhysicsPage ? [] : [
+  const firstUnit = anatomyPage || apBiologyPage || atmosphericPhysicsPage || astronomyPage ? [] : [
     { id: 'met-101-atmosphere', title: '하늘의 구조', url: 'atmosphere.html' },
     { id: 'met-101-wind', title: '기압과 바람', url: 'wind.html' },
     ...weatherLessons.map(item => ({ ...item, url: 'weather.html?lesson=' + item.theme }))
   ];
   const lessonLinks = (lessons, page = 'weather.html') => lessons.map(item => ({ ...item, url: page + '?lesson=' + item.theme }));
-  const units = atmosphericPhysicsPage
+  const units = astronomyPage
+    ? [{ id: 'ast-101-sky', title: '1단원 · 하늘의 하루와 달의 한 달', lessons: lessonLinks(astronomyLessons, 'astronomy.html') }]
+    : atmosphericPhysicsPage
     ? physicsUnits.map(unit => ({ ...unit, lessons: lessonLinks(unit.lessons, 'atmospheric-physics.html') }))
     : apBiologyPage
     ? apUnits.map(unit => ({ ...unit, lessons: lessonLinks(unit.lessons, 'ap-biology.html') }))
@@ -52,7 +55,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const unit = units[unitIndex];
   const course = unit.lessons;
   const unitId = unit.id;
-  const courseCode = atmosphericPhysicsPage ? 'MET 201' : apBiologyPage ? 'BIO 150' : anatomyPage ? 'BIO 120' : volleyballPage ? 'VBA 101' : 'MET 101';
+  const courseCode = astronomyPage ? 'AST 101' : atmosphericPhysicsPage ? 'MET 201' : apBiologyPage ? 'BIO 150' : anatomyPage ? 'BIO 120' : volleyballPage ? 'VBA 101' : 'MET 101';
   const previousLessons = units.slice(0, unitIndex).reduce((total, entry) => total + entry.lessons.length, 0);
   const position = course.findIndex(item => item.id === lesson.id);
   const storageKey = item => item.id === 'met-101-atmosphere' ? 'personal-learning-hub:v1' : 'personal-learning-hub:v1:' + item.id;
@@ -1612,7 +1615,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     } else if (anatomyPage && lesson.max === 0 && unitId === 'bio-reproductive') {
       drawReproductiveDiagram(lesson.theme, state.values, ctx, text, line, dot);
     } else if (anatomyPage && lesson.max === 0) drawAnatomyDiagram(state.values);
-    else if (anatomyPage || apBiologyPage || atmosphericPhysicsPage) drawAnatomyComparison(state.values);
+    else if (anatomyPage || apBiologyPage || atmosphericPhysicsPage || astronomyPage) drawAnatomyComparison(state.values);
     else draw[lesson.theme](state.values);
   }
   new ResizeObserver(renderScenario).observe(canvas);
@@ -1655,7 +1658,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
         const url = URL.createObjectURL(new Blob([JSON.stringify(archive, null, 2)], { type: 'application/json' }));
         const anchor = document.createElement('a');
         anchor.href = url;
-        anchor.download = atmosphericPhysicsPage || apBiologyPage || anatomyPage || volleyballPage ? 'learning-hub-' + unitId + '.json' :
+        anchor.download = astronomyPage || atmosphericPhysicsPage || apBiologyPage || anatomyPage || volleyballPage ? 'learning-hub-' + unitId + '.json' :
           'learning-hub-met-101-' + (unitId === 'surface-weather' ? 'unit' : unitId) + '.json';
         anchor.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
