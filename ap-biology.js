@@ -63,6 +63,8 @@ addStudy('bio-150-water', [
 ].map(([prompt, [answer, ...distractors], , feedback]) => [prompt, answer, distractors, feedback]));
 
 document.addEventListener('DOMContentLoaded', () => {
+  if (lesson.id !== 'bio-150-water') return;
+
   const panel = document.createElement('section');
   panel.className = 'study-guided';
   const title = document.createElement('h3');
@@ -80,3 +82,97 @@ document.addEventListener('DOMContentLoaded', () => {
   panel.append(title, prompt, details, teach);
   document.getElementById('worksheet').append(panel);
 });
+
+const apChemistrySources = apUnits[0].lessons[0].sources.slice(0, 1);
+function addApChemistryLesson(theme, title, intro, lab, axis, max, states, chapters, guided, questions, practice) {
+  const id = 'bio-150-' + theme;
+  apUnits[0].lessons.push({
+    id, theme, title, heading: title, intro, opening: '', notes: [],
+    labTitle: lab, axis, max,
+    instructions: '조건을 바꾸기 전에 결과를 예상하고, 관찰을 설명할 분자 수준의 근거를 적으세요.',
+    states: states.map(([label, detail, values]) => ({ label, detail, values })),
+    caption: '독립적인 비교를 연습하기 위한 가상 자료예요.',
+    sources: [...apChemistrySources, practice.source], takeaway: ['가르치기 목표', practice.goal], questions: []
+  });
+  addStudy(id, [practice.goal, '수치 근거와 결론의 한계를 구분한다.'], chapters, guided,
+    questions.map(([prompt, correct, a, b, c, feedback]) => [prompt, correct, [a, b, c], feedback]));
+  document.addEventListener('DOMContentLoaded', () => {
+    if (lesson.id !== id) return;
+    const panel = document.createElement('section');
+    panel.className = 'study-guided';
+    const heading = document.createElement('h3');
+    heading.textContent = 'AP-style FRQ · 5 points';
+    const prompt = document.createElement('p');
+    prompt.textContent = practice.prompt;
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = '모범 답안과 채점 기준 보기';
+    const answer = document.createElement('p');
+    answer.textContent = practice.answer;
+    details.append(summary, answer);
+    const teach = document.createElement('h3');
+    teach.textContent = 'Teach-back · 학생에게 설명하기';
+    const teachPrompt = document.createElement('p');
+    teachPrompt.textContent = practice.teach;
+    panel.append(heading, prompt, details, teach, teachPrompt);
+    document.getElementById('worksheet').append(panel);
+  });
+}
+
+addApChemistryLesson('elements-of-life','Elements of Life',
+ 'Topic 1.2. 원소 이름을 외운 뒤, 각 원소가 어떤 구조에 들어가며 공급이 달라지면 어떤 기능이 영향을 받을지 설명해요.',
+ '같은 시간 동안 nutrient 조건별 변화','Biomass increase (model mg)',32,[
+  ['Complete nutrients','모든 조건은 같은 시작 biomass에서 출발해요. Complete에서는 24 mg 증가했어요.',[['Increase',24]]],
+  ['Less available nitrogen','Nitrogen 공급만 줄인 조건에서는 8 mg 증가했어요.',[['Increase',8]]],
+  ['Less available phosphorus','Phosphorus 공급만 줄인 조건에서는 12 mg 증가했어요.',[['Increase',12]]]
+ ],[
+ ['1. 원소와 분자의 규모를 구분하기','Carbon, hydrogen, oxygen, nitrogen, phosphorus, sulfur는 여러 생체분자를 구성해요. 글자 목록에서 시작해 어떤 atom이 어떤 구조 안에 있는지 연결해요.','예를 들어 phosphorus atom은 phosphate group의 일부예요. Phosphate group은 nucleotide나 phospholipid 구조의 일부가 될 수 있어요. 원소, functional group, molecule을 서로 다른 층으로 그리세요.'],
+ ['2. Carbon backbone이 다양한 이유','Carbon은 많은 생체분자에서 네 개의 공유 결합을 만들 수 있어요. 다른 carbon atoms와 연결되어 사슬, 가지, 고리 구조를 만들고 다른 atoms와도 결합합니다.','같은 원소 조합이라도 연결 방식이 달라지면 molecule의 구조와 성질이 달라질 수 있어요. 이 생각이 carbohydrates와 lipids를 비교할 때 중요해요.'],
+ ['3. Nitrogen, phosphorus, sulfur의 위치','Nitrogen은 amino acids의 amino group과 DNA·RNA의 nitrogenous bases에서 볼 수 있어요. Phosphorus를 포함한 phosphate는 DNA와 RNA의 backbone, ATP, phospholipids에 들어갑니다.','Sulfur는 cysteine과 methionine에 들어갈 수 있어요. 두 cysteine의 sulfur가 disulfide bond를 형성하면 일부 proteins의 접힌 구조를 안정화할 수 있습니다. 모든 amino acid가 sulfur를 갖는 것은 아니에요.'],
+ ['4. 원소 공급과 성장의 연결','Biomass 변화는 여러 합성 과정이 누적된 결과예요. Nitrogen이 부족하면 amino acids나 nucleotides 공급이 제한될 수 있지만, biomass 하나로 어느 과정이 먼저 둔화됐는지 확인하기는 어려워요.','낮은 phosphorus 조건도 성장 감소를 보였다고 해서 protein의 모든 amino acid에 phosphate가 들어 있다는 뜻은 아니에요. ATP, nucleic acids, membrane components 등 가능한 연결을 분리하세요.'],
+ ['5. 교실에서 증거를 요구하기','학생이 “Nitrogen이 성장에 중요하다”고 하면 한 단계 더 구체화해 보세요. 관찰한 수치 하나, nitrogen이 들어가는 구조 하나, 생체 기능에 미칠 가능성 하나를 문장으로 이어 말하게 하세요.','마지막에 환경이 달라져도 질소 조건이 늘 가장 제한적인지 물어보세요. 가상 비교는 주어진 공급량과 시간의 결과이며, 모든 환경의 순서를 정하지는 않아요.']
+ ], ['분자에서 원소를 찾기','DNA의 backbone과 bases에 nitrogen과 phosphorus가 어디에 위치하는지 그린 뒤, protein에 nitrogen이 들어가는 이유를 말하세요.','Phosphorus는 backbone의 phosphate에, nitrogen은 nitrogenous bases에 있어요. Proteins의 구성 단위인 amino acids에는 nitrogen을 포함한 amino group이 있어요.'],[
+ ['Carbon이 다양한 backbone을 만드는 이유는?','다른 carbon과 공유 결합해 사슬·가지·고리를 만들 수 있다.','항상 하나의 결합만 만든다.','물에서만 존재한다.','모든 carbon이 free ion이다.','여러 공유 결합과 배치가 다양한 구조를 만들어요.'],
+ ['DNA backbone의 phosphorus는 어떤 group에 있나요?','Phosphate group','Amino group','Sulfhydryl group만','Methyl group','DNA backbone은 sugar와 phosphate가 연결돼요.'],
+ ['Amino acids에 nitrogen이 포함되는 대표 위치는?','Amino group','모든 side chain에만','모든 disulfide bond','Phosphate group만','Amino group에 nitrogen이 있어요.'],
+ ['Disulfide bond를 형성할 수 있는 residue는?','Cysteine','Glycine','Adenine','Glucose','Cysteine의 sulfur가 연결될 수 있어요.'],
+ ['Complete와 낮은 nitrogen의 차이는?','16 mg','8 mg','24 mg','32 mg','24−8이에요.'],
+ ['Phosphorus가 들어갈 수 있는 또 다른 분자는?','ATP','모든 triglycerides','모든 단순 sugars','모든 amino acids','ATP는 phosphate groups를 포함해요.'],
+ ['Biomass 감소만으로 확정할 수 없는 것은?','어느 합성 경로가 먼저 제한됐는지','두 막대의 차이','낮은 nitrogen의 값','사용한 단위','경로를 구분하려면 직접 측정이 필요해요.'],
+ ['Nitrogen 효과만 비교하기 위한 설계는?','다른 nutrient 공급과 시작 biomass를 맞춘다.','Phosphorus와 light도 동시에 바꾼다.','처리군만 더 오래 기른다.','Complete 조건을 없앤다.','다른 변수의 효과를 줄여요.']
+ ],{
+ source:['OpenStax · Carbon','https://openstax.org/books/biology-2e/pages/2-3-carbon'],
+ goal:'원소가 들어가는 구조를 그린 뒤, 공급 변화가 기능에 미칠 영향을 근거와 함께 설명한다.',
+ prompt:'Calculate the mean. 가상 배양에서 complete group의 증가량은 22, 24, 26 mg, low-phosphorus group은 10, 12, 14 mg예요. Explain 한 분자 수준의 가능한 이유를 설명하세요. Identify 통제할 변수 하나를 고르고, 이 자료만으로 어느 경로가 먼저 제한됐는지 판단할 수 있는지 쓰세요.',
+ answer:'Mean은 24와 12 mg이에요. Phosphorus는 nucleotides 또는 ATP 등의 phosphate에 들어가므로 그 공급을 제한하면 성장에 필요한 과정에 영향을 줄 수 있어요. 시작 biomass나 nitrogen 공급을 같게 둡니다. Biomass는 여러 경로의 합이라 어느 경로가 먼저 제한됐는지는 알 수 없어요. 두 평균 각 1점, 원소·구조 연결 1점, control 1점, 한계 1점.',
+ teach:'학생이 “Protein에 nitrogen이 있으니까 DNA에는 없어”라고 말해요. 칠판에 amino group과 nitrogenous base를 각각 그리고, DNA backbone의 phosphate와도 구분하게 할 질문을 하나 준비하세요.'
+ });
+
+addApChemistryLesson('macromolecules','Introduction to Macromolecules',
+ 'Topic 1.3. 작은 단위가 이어지거나 떨어질 때 무엇이 보존되는지 세고, 같은 구성 단위라도 배열에 따라 기능이 달라지는 이유를 설명해요.',
+ '같은 polymer에서 끊어진 결합과 남은 조각','Count (model)',12,[
+  ['Intact','Glucose 단위 8개로 이루어진 선형 polymer 하나예요. 조각 1개, 결합 7개예요.',[['Fragments',1],['Bonds',7]]],
+  ['Partial hydrolysis','결합 2개를 끊어 조각 3개가 됐어요. 기존 사슬의 결합 중 5개가 남아요.',[['Fragments',3],['Bonds',5]]],
+  ['Complete hydrolysis','결합을 모두 끊으면 단위 하나씩의 조각 8개가 남아요. 사슬을 연결하는 결합은 0개예요.',[['Fragments',8],['Bonds',0]]]
+ ],[
+ ['1. Monomer와 polymer','Monomer는 더 큰 사슬의 구성 단위예요. Polysaccharides의 구성 단위는 monosaccharides, proteins는 amino acids, nucleic acids는 nucleotides예요.','Lipids는 주요 biological macromolecules의 범주로 함께 공부하지만, triglyceride는 같은 monomer가 반복된 사슬로 설명하기 어려워요. Glycerol에 fatty acids 세 개가 연결된 구조예요.'],
+ ['2. 결합이 생길 때와 끊어질 때','간단한 dehydration synthesis 모형에서는 두 단위를 연결하면서 water가 만들어져요. Hydrolysis에서는 water가 반응에 들어가 결합이 끊어집니다.','세포에서 polymer가 만들어지는 실제 경로에는 활성화된 중간체와 enzymes가 관여할 수 있어요. 여기서 물을 그리는 모형은 결합 변화와 산물의 수지를 이해하는 데 사용해요.'],
+ ['3. 조각, 단위, 결합을 따로 세기','선형 사슬에 단위가 8개면 이를 잇는 결합은 7개예요. 결합을 두 곳에서 자르면 단위 수는 총 8개로 보존되고, 조각 수는 3개가 돼요.','조각 3개라는 값에서 free monomer 수를 자동으로 알 수는 없어요. 조각 길이가 2, 2, 4일 수도 있고 1, 3, 4일 수도 있어요. 길이 1인 조각만 이 모델에서 free monomer예요.'],
+ ['4. 같은 재료, 다른 구조','Glucose 단위를 연결하는 방향과 가지가 다르면 starch와 cellulose 같은 서로 다른 구조가 나와요. 같은 재료라는 정보만으로 enzyme이 두 구조에 똑같이 작용한다고 할 수 없어요.','Protein에서도 amino acid의 종류와 순서에 따라 접힌 모양과 상호작용이 달라질 수 있어요. 분자 종류를 비교할 때 구성 단위와 결합, 배열, 기능을 나눠 적어요.'],
+ ['5. 혼합된 시료에서 주장 만들기','Polymer의 평균 길이가 줄었다는 관찰은 결합이 끊어진 결과와 일치해요. 다만 어떤 결합이 어느 위치에서 끊겼는지는 조각의 길이나 구성 자료가 추가로 필요해요.','학생에게 계산 답을 말하기 전에 선형 사슬을 동그라미와 선으로 그리게 해 보세요. 선만 지워 보고 남은 동그라미의 총수와 묶음 수를 각각 세면, 무엇이 바뀌었는지 보여줄 수 있어요.']
+ ], ['같은 조각 수, 다른 산물','길이 2·2·4와 길이 1·3·4의 두 결과에서 원래 단위 수, 끊어진 결합 수, free monomer 수를 비교하세요.','둘 다 총 8단위이고 결합 2개를 끊었어요. 앞쪽 free monomer는 0개, 뒤쪽은 1개예요.'],[
+ ['Polysaccharide의 구성 단위는?','Monosaccharides','Amino acids','Nucleotides','Triglycerides','작은 당 단위가 이어져요.'],
+ ['Protein의 구성 단위는?','Amino acids','Fatty acids만','Nucleotides','Glucose만','Amino acids가 peptide bonds로 연결돼요.'],
+ ['Triglyceride 설명으로 알맞은 것은?','Glycerol과 fatty acids 세 개가 연결된다.','동일한 nucleotide가 무한 반복된다.','모두 peptide bonds로만 이뤄진다.','Monosaccharide가 두 개 붙는다.','모든 macromolecule을 반복 polymer로 보면 안 돼요.'],
+ ['간단한 hydrolysis 모형에서 water는?','결합이 끊기는 반응에 쓰인다.','결합 양쪽을 항상 이어 붙인다.','항상 최종 산물로만 나온다.','반응과 관계없다.','Hydrolysis에서 water가 반응물이에요.'],
+ ['8단위 선형 사슬의 처음 결합 수는?','7','8','9','4','선형 사슬의 연결은 단위 수보다 하나 적어요.'],
+ ['결합 두 곳을 끊으면 조각은?','3','2','8','6','절단 한 번당 조각이 하나 늘어요.'],
+ ['길이 1·3·4일 때 free monomer는?','1','3','4','8','길이가 1인 조각만 세요.'],
+ ['같은 glucose 단위라도 성질이 달라질 수 있는 이유는?','결합 방향과 배열이 달라질 수 있다.','같은 단위면 모든 기능이 같다.','연결 유형은 영향을 주지 않는다.','모든 사슬에 amino acid가 들어간다.','배열이 분자의 모양과 상호작용을 바꿀 수 있어요.']
+ ],{
+ source:['OpenStax · Synthesis of Biological Macromolecules','https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules'],
+ goal:'Monomer, bond, fragment를 구분하고 결합 방식이 구조와 기능에 미치는 영향을 설명한다.',
+ prompt:'Construct a model. 가상 선형 사슬의 10단위가 처리 후 길이 1, 1, 3, 5로 관찰됐어요. 처음 결합 수, 끊어진 결합 수, free monomer 수를 계산하세요. Explain 조각 수만으로 free monomer를 확정할 수 없는 이유를 다른 가능한 조각 조합과 함께 적으세요.',
+ answer:'처음 9 bonds, 절단 3곳, free monomers 2개예요. 예를 들어 길이 2, 2, 3, 3도 총 10단위와 조각 4개지만 free monomer가 없어요. 세 계산 각 1점, 타당한 대체 모델 1점, 조각 수와 free monomer 수 차이 설명 1점.',
+ teach:'학생이 “조각이 네 개니까 monomer가 네 개야”라고 말해요. 길이가 다른 두 사례를 그려 보여 준 뒤, 무엇을 세면 free monomer인지 학생이 직접 설명하게 하는 질문을 준비하세요.'
+ });
