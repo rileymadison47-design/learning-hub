@@ -83,16 +83,16 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('worksheet').append(panel);
 });
 
-const apChemistrySources = apUnits[0].lessons[0].sources.slice(0, 1);
-function addApChemistryLesson(theme, title, intro, lab, axis, max, states, chapters, guided, questions, practice) {
+const apFrameworkSources = apUnits[0].lessons[0].sources.slice(0, 1);
+function addApLesson(theme, title, intro, lab, axis, max, states, chapters, guided, questions, practice, unit = apUnits[0]) {
   const id = 'bio-150-' + theme;
-  apUnits[0].lessons.push({
+  unit.lessons.push({
     id, theme, title, heading: title, intro, opening: '', notes: [],
     labTitle: lab, axis, max,
-    instructions: '조건을 바꾸기 전에 결과를 예상하고, 관찰을 설명할 분자 수준의 근거를 적으세요.',
+    instructions: '조건을 바꾸기 전에 결과를 예상하고, 관찰을 설명할 구조나 과정의 근거를 적으세요.',
     states: states.map(([label, detail, values]) => ({ label, detail, values })),
     caption: '독립적인 비교를 연습하기 위한 가상 자료예요.',
-    sources: [...apChemistrySources, practice.source], takeaway: ['가르치기 목표', practice.goal], questions: []
+    sources: [...apFrameworkSources, practice.source], takeaway: ['가르치기 목표', practice.goal], questions: []
   });
   addStudy(id, [practice.goal, '수치 근거와 결론의 한계를 구분한다.'], chapters, guided,
     questions.map(([prompt, correct, a, b, c, feedback]) => [prompt, correct, [a, b, c], feedback]));
@@ -119,7 +119,7 @@ function addApChemistryLesson(theme, title, intro, lab, axis, max, states, chapt
   });
 }
 
-addApChemistryLesson('elements-of-life','Elements of Life',
+addApLesson('elements-of-life','Elements of Life',
  'Topic 1.2. 원소 이름을 외운 뒤, 각 원소가 어떤 구조에 들어가며 공급이 달라지면 어떤 기능이 영향을 받을지 설명해요.',
  '같은 시간 동안 nutrient 조건별 변화','Biomass increase (model mg)',32,[
   ['Complete nutrients','모든 조건은 같은 시작 biomass에서 출발해요. Complete에서는 24 mg 증가했어요.',[['Increase',24]]],
@@ -148,7 +148,7 @@ addApChemistryLesson('elements-of-life','Elements of Life',
  teach:'학생이 “Protein에 nitrogen이 있으니까 DNA에는 없어”라고 말해요. 칠판에 amino group과 nitrogenous base를 각각 그리고, DNA backbone의 phosphate와도 구분하게 할 질문을 하나 준비하세요.'
  });
 
-addApChemistryLesson('macromolecules','Introduction to Macromolecules',
+addApLesson('macromolecules','Introduction to Macromolecules',
  'Topic 1.3. 작은 단위가 이어지거나 떨어질 때 무엇이 보존되는지 세고, 같은 구성 단위라도 배열에 따라 기능이 달라지는 이유를 설명해요.',
  '같은 polymer에서 끊어진 결합과 남은 조각','Count (model)',12,[
   ['Intact','Glucose 단위 8개로 이루어진 선형 polymer 하나예요. 조각 1개, 결합 7개예요.',[['Fragments',1],['Bonds',7]]],
@@ -179,7 +179,7 @@ addApChemistryLesson('macromolecules','Introduction to Macromolecules',
 
 const apBioChapter = (title, page) => ['OpenStax · ' + title, 'https://openstax.org/books/biology-2e/pages/' + page];
 
-addApChemistryLesson('carbohydrates','Carbohydrates',
+addApLesson('carbohydrates','Carbohydrates',
  'Topic 1.4. 같은 glucose로 만든 분자도 결합 방향과 가지 구조에 따라 어떻게 달라지는지 설명해요.',
  '같은 enzyme에 노출한 가상 polymers','Soluble product (model units)',40,[
   ['Start','세 polymer의 시작 product는 0이에요.',[['Starch',0],['Glycogen',0],['Cellulose',0]]],
@@ -207,7 +207,7 @@ addApChemistryLesson('carbohydrates','Carbohydrates',
  teach:'같은 색 glucose 원으로 직선과 가지 모형을 그리고 “재료가 같으면 enzyme이 같은 자리를 인식할까?”라고 물어보세요. 학생이 구조를 근거로 답하게 하세요.'
  });
 
-addApChemistryLesson('lipids','Lipids',
+addApLesson('lipids','Lipids',
  'Topic 1.5. 지방산의 모양이 packing을 바꾸는 이유와 triglycerides, phospholipids, steroids의 구조를 비교해요.',
  '같은 온도에서 tail 구성 비교','Relative mobility (model units)',100,[
   ['Mostly saturated','같은 온도에서 대부분 곧은 tails의 Mobility가 24예요.',[['Mobility',24]]],
@@ -235,7 +235,7 @@ addApChemistryLesson('lipids','Lipids',
  teach:'학생이 “모든 lipid는 hydrophobic이니 phospholipid도 물 쪽을 향하는 부분이 없다”고 말해요. Head와 tails를 다른 색으로 그리고 bilayer의 어느 면에 물이 있는지 학생에게 되물어요.'
  });
 
-addApChemistryLesson('nucleic-acids','Nucleic Acids',
+addApLesson('nucleic-acids','Nucleic Acids',
  'Topic 1.6. DNA와 RNA의 구조를 그리고 backbone의 5′→3′ 방향과 상보적 pairing을 구분해요.',
  '표준 DNA base pairing의 가상 계수','Base count (model)',16,[
   ['Strand A','한 가닥의 A는 9, T는 3이에요. 한 가닥에서 두 값이 같을 필요는 없어요.',[['A',9],['T',3]]],
@@ -263,7 +263,7 @@ addApChemistryLesson('nucleic-acids','Nucleic Acids',
  teach:'학생이 “두 가닥을 벌리면 backbone이 잘려”라고 말해요. 점선만 지운 모형을 보여주고, 두 가닥의 5′와 3′ 끝이 그대로 남아 있는지 묻습니다.'
  });
 
-addApChemistryLesson('proteins','Proteins',
+addApLesson('proteins','Proteins',
  'Topic 1.7. Amino acid sequence와 접힌 구조를 구분하고 protein의 양과 기능을 각각 해석해요.',
  'Protein 양과 activity의 분리','Percent of reference',120,[
   ['Reference','Protein 양과 activity를 각각 100%로 기준화했어요.',[['Protein',100],['Activity',100]]],
@@ -308,3 +308,142 @@ document.addEventListener('DOMContentLoaded', () => {
   panel.append(title, question, solution);
   document.getElementById('worksheet').append(panel);
 });
+
+const apCells = { id: 'ap-cells', title: 'Unit 2 · Cells', lessons: [] };
+apUnits.push(apCells);
+
+addApLesson('cell-structure', 'Cell Structure and Function',
+ 'Topic 2.1. Protein 하나가 만들어져 세포 밖으로 나가기까지 따라가면서 organelle마다 왜 특정한 구조를 갖는지 설명해요.',
+ '새로 생성된 secretory protein 추적','Labeled protein (model units)',100,[
+ ['Early','초기에는 Rough ER에서 80 units가 관찰돼요.',[['Rough ER',80],['Golgi',15],['Secreted',5]]],
+ ['Middle','중간에는 Golgi의 67 units가 가장 커요.',[['Rough ER',18],['Golgi',67],['Secreted',15]]],
+ ['Late','나중에는 세포 밖에서 76 units가 관찰돼요.',[['Rough ER',4],['Golgi',20],['Secreted',76]]]
+ ],[
+ ['1. Ribosomes와 protein의 목적지','Ribosome은 rRNA와 protein으로 구성되어 mRNA sequence를 읽고 amino acids를 연결해요. Ribosome 자체에는 membrane이 없고, prokaryotes와 eukaryotes 모두에 존재합니다.',
+ 'Cytosol에서 translation이 시작돼요. 새로 만들어지는 protein에 적절한 signal이 있으면 ribosome이 rough ER 쪽으로 이동하고, 자라는 protein은 ER lumen 또는 membrane으로 들어갑니다. Cytosol에 남는 많은 protein은 free ribosome에서 합성돼요.'],
+ ['2. Endomembrane system에서 일어나는 일','Rough ER은 ribosomes가 붙어 있고 일부 proteins의 folding과 초기 modification을 도와요. Smooth ER은 ribosomes가 붙어 있지 않은 영역이며 lipid synthesis에 관여합니다. 세포 종류에 따라 detoxification이나 Ca²⁺ 저장에도 관여해요.',
+ 'Transport vesicle은 ER에서 나온 물질을 Golgi의 cis side에 전달해요. Golgi는 일부 carbohydrate chains를 수정하고 trans side에서 목적지에 따라 분류해요. Secretory vesicle이 plasma membrane과 fusion하면 수용성 cargo가 세포 밖으로 나갑니다.'],
+ ['3. 분해와 저장도 compartment가 필요해요','Lysosome 안의 acidic environment에서 hydrolytic enzymes가 macromolecules를 분해해요. Membrane은 이 환경을 cytosol과 구분해 줍니다. 낡은 세포 성분을 분해하면 일부 구성 단위를 다시 사용할 수 있어요.',
+ 'Plant cell의 large central vacuole은 물과 solutes를 보관하고 turgor pressure를 유지하는 데 기여해요. Cell wall은 팽창을 제한합니다. Vacuole과 cell wall을 함께 그려 두 구조의 역할을 구분해 보세요.'],
+ ['4. Energy conversion과 membrane surface','Mitochondrion의 inner membrane은 cristae를 이루어 넓은 면적을 확보해요. Electron transport와 ATP synthesis에 관련된 membrane proteins가 이곳에 있어요. Chloroplast의 thylakoid membranes는 빛 에너지를 이용하는 반응이 일어나는 장소예요.',
+ 'Plant cells도 mitochondria에서 cellular respiration을 해요. Chloroplast와 mitochondrion은 vesicle을 통해 secretory cargo를 옮기는 endomembrane pathway에 속하지 않아요. 그림에서 Golgi와 이 두 organelles에 각각 기능을 붙여 보세요.'],
+ ['5. 시간에 따른 위치로 경로 추론하기','그래프의 label은 처음에 표지한 protein 집단을 추적한 가상 자료예요. 어느 한 칸의 수치보다 표지의 상대적인 위치가 시간에 따라 어떻게 이동하는지 보세요.',
+ '순서가 pathway와 일치해도 이것만으로 각 organelle이 필수라는 사실을 입증할 수는 없어요. 한 구간만 방해한 비교와 세포 생존 확인이 필요해요.']
+ ],['Golgi bottleneck','Golgi에서 plasma membrane으로 가는 단계만 느려지면 Middle 이후 표지가 어디에 더 많이 남을까요?','Golgi 또는 이동 중인 vesicles에 더 남고, 세포 밖으로 나오는 양이 줄 것으로 예상해요. 정확한 위치는 막힌 단계에 달려요.'],[
+ ['mRNA를 읽고 polypeptide를 합성하는 구조는?','Ribosome','Golgi','Lysosome','Smooth ER','Ribosome이 translation을 수행해요.'],
+ ['표지된 soluble secretory protein의 순서는?','Rough ER → Golgi → vesicle → extracellular space','Golgi → Rough ER → nucleus','Lysosome → chloroplast → cytosol','Smooth ER → mitochondrion → nucleus','Vesicle은 cargo를 plasma membrane까지 옮겨요.'],
+ ['Steroid-producing cell에서 발달할 것으로 예상되는 구조는?','Smooth ER','Nucleolus만','Thylakoid','Cell wall','Smooth ER은 lipid synthesis에 관여해요.'],
+ ['Lysosome의 pH가 오르면 어떤 일이 예상되나요?','Acidic pH에서 작동하는 enzymes의 activity가 줄 수 있다.','Ribosomes가 직접 ATP를 합성한다.','Cell wall이 cellulose를 잃는다.','Golgi가 mRNA를 읽는다.','Enzyme activity는 pH 영향을 받아요.'],
+ ['Secreted label은 Middle에서 Late까지 얼마나 증가했나요?','61 units','76 units','91 units','56 units','76 − 15 = 61이에요.'],
+ ['High ATP demand를 가진 세포에서 cristae가 중요한 이유는?','ATP synthesis와 연결된 inner membrane 면적을 늘린다.','mRNA를 Golgi로 보낸다.','Cellulose 분해를 촉진한다.','Nuclear DNA를 보호한다.','주름이 있는 membrane은 동일한 용적에서 면적을 늘려요.'],
+ ['Golgi를 거치는 단계를 조사할 때 중요한 비교는?','같은 시각에 처리군과 대조군의 label 분포와 생존을 비교','시간을 다르게 하고 최종 label만 비교','초기 label을 기록하지 않고 서로 다른 세포를 사용','처리군의 핵 크기만 관찰','경로 변화와 세포 손상을 구별해야 해요.'],
+ ['Plant cell에서 물이 빠질 때 turgor의 예상 변화는?','Vacuole의 부피와 turgor가 줄어든다.','Vacuole이 물을 잃어 turgor가 커진다.','Golgi가 cell wall이 된다.','Chloroplast가 nucleus 안으로 이동한다.','물이 줄면 세포 내용물이 wall을 누르는 압력이 작아져요.']
+ ],{
+ source:apBioChapter('Eukaryotic Cells','4-3-eukaryotic-cells'),
+ goal:'세포가 cargo를 만들고, 분류하고, 이동시키는 과정을 구조와 연결한다.',
+ prompt:'Late control의 secreted label은 76 units, treatment는 19 units예요. Treatment에서 Golgi label은 control보다 높아요. Calculate 감소율. Describe 정상 경로. Explain 어디에서 병목이 생겼을지 제안하고, 세포 손상과 구별할 비교를 설계하세요.',
+ answer:'감소율은 (76−19)/76 × 100 = 75%(1점). Rough ER → Golgi → secretory vesicle → plasma membrane을 제시(1점). Golgi 이후 전달 또는 fusion에 병목을 예측(1점). Golgi 축적과 세포 밖 label 감소를 함께 연결(1점). 같은 시간에 처리·대조군의 생존 또는 membrane integrity를 비교(1점).',
+ teach:'칠판에 Rough ER, Golgi, plasma membrane을 그리고 cargo와 vesicle membrane을 두 색으로 표시해요. “Fusion 후 cargo와 vesicle membrane은 각각 어디에 있어?”라고 물어봐요. Cargo는 밖으로, vesicle membrane은 plasma membrane의 일부가 돼요.'
+ }, apCells);
+
+addApLesson('cell-size', 'Cell Size',
+ 'Topic 2.2. Cell이 커질수록 membrane을 통한 교환이 왜 부담이 되는지 숫자와 그림으로 설명해요.',
+ '정육면체 Cell의 크기와 교환 면적','SA/V (µm⁻¹)',8,[
+ ['1 µm','면적 6 µm², 부피 1 µm³, SA/V 6 µm⁻¹.',[['SA/V',6]]],
+ ['2 µm','면적 24 µm², 부피 8 µm³, SA/V 3 µm⁻¹.',[['SA/V',3]]],
+ ['4 µm','면적 96 µm², 부피 64 µm³, SA/V 1.5 µm⁻¹.',[['SA/V',1.5]]]
+ ],[
+ ['1. 면적과 부피는 다른 속도로 커져요','Surface area는 물질이 드나들 수 있는 membrane 면적을 나타내고, volume은 교환이 뒷받침해야 하는 내부 공간을 나타내요. 이 비율을 SA/V라고 써요.',
+ '한 변이 L인 정육면체에서 SA = 6L², V = L³, SA/V = 6/L이에요. L이 두 배면 면적은 네 배, 부피는 여덟 배가 돼서 SA/V는 절반이 됩니다. µm²를 µm³로 나누면 µm⁻¹이에요.'],
+ ['2. 면적뿐 아니라 거리도 살펴봐요','큰 cell은 총 membrane 면적이 더 커도 내부 부피당 사용할 수 있는 면적은 더 적어요. 단위 면적에서 같은 양을 교환하고 단위 부피당 요구량이 같다면, 큰 cell은 내부 요구량을 충족하기 어려워질 수 있어요.',
+ '표면에서 중심까지 거리도 늘어나요. 확산에만 의존하는 모델에서는 중심까지 도착하는 데 더 오래 걸려요. SA/V와 diffusion distance는 서로 관련되지만 서로 다른 이유입니다.'],
+ ['3. 같은 부피여도 shape이 달라지면','납작하고 길게 만들거나 표면을 접으면 부피에 비해 면적이 커질 수 있어요. Small intestine의 흡수 세포는 microvilli로 외부와 접하는 면적을 늘려요. 각 microvillus는 plasma membrane의 돌기예요.',
+ '동일한 volume을 가진 두 세포를 비교할 때 실제 교환 속도는 transporter density, gradient와 membrane permeability에도 영향을 받아요. SA/V가 교환 가능성의 한 요소라는 점을 답에 포함해요.'],
+ ['4. Diffusion block 모델 읽기','모든 면에서 0.5 cm 들어온 물질을 관찰한 정육면체를 상상해요. 2 cm cube의 중심에는 1 cm cube가 남아 전체 8 cm³ 가운데 1 cm³이 미도달 상태예요. 따라서 도달한 비율은 87.5%예요.',
+ '4 cm cube에서는 남은 중심의 변이 3 cm이고 부피는 27 cm³이에요. 도달 비율은 37/64, 약 57.8%예요. 큰 cube가 도달한 총 부피는 더 커도 내부에서 도달한 비율은 더 작아요.'],
+ ['5. 몸의 열 교환에 적용하기','같은 모양과 비슷한 단열 조건에서 작은 몸은 부피 또는 질량 대비 더 많은 표면을 가져요. 외부가 더 차갑다면 질량당 열을 더 빠르게 잃기 쉬워요.',
+ '실제 동물 비교에서는 fur, 혈류, 자세, 외부 온도도 고려해요. 수학 모델에서 무엇을 같게 두었는지 밝히면 예측이 어디까지 적용되는지 학생에게 설명할 수 있어요.']
+ ],['측정값 해석','2 cm cube와 4 cm cube에서 0.5 cm씩 들어왔다면 어느 쪽에서 더 큰 비율이 도달했나요?','2 cm cube는 87.5%, 4 cm cube는 약 57.8%예요. 도달한 총 부피와 도달한 비율을 따로 비교해요.'],[
+ ['변이 3 µm인 cube의 SA/V는?','2 µm⁻¹','6 µm⁻¹','18 µm⁻¹','0.5 µm⁻¹','6/L = 6/3이에요.'],
+ ['변을 3배로 늘리면 volume은?','27배','3배','9배','81배','세 방향의 길이를 곱해요.'],
+ ['2 µm와 4 µm cube의 교환 면적 비교는?','4 µm cube가 총 면적은 더 크고 SA/V는 더 낮다.','4 µm cube가 두 값 모두 더 낮다.','두 cube의 SA/V는 같다.','4 µm cube가 두 값 모두 더 높다.','96 > 24, 1.5 < 3이에요.'],
+ ['microvilli가 흡수에 기여하는 원리는?','내부 volume 대비 접촉하는 plasma membrane 면적 증가','외부 concentration만 증가','중심에서 mitochondria 수 감소','Nucleus에서 DNA를 더 빠르게 복제','같은 부피에 더 넓은 교환 표면을 제공해요.'],
+ ['4 cm cube에 사방에서 0.5 cm 들어갔다면 남은 중심의 변은?','3 cm','3.5 cm','2 cm','0.5 cm','양쪽 면에서 각각 0.5를 빼요.'],
+ ['고정된 시간 동안 크기만 비교하려면?','같은 조성, 온도, 외부 용액을 사용한다.','큰 cube의 시간을 더 길게 정한다.','서로 다른 dyes를 쓴다.','작은 cube만 저어 준다.','교환 조건을 일정하게 해야 크기의 효과를 비교할 수 있어요.'],
+ ['외부가 차가울 때 형태와 단열이 같은 작은 동물의 예측은?','질량당 열 손실이 더 클 수 있다.','총 열 손실이 언제나 더 크다.','SA/V가 더 낮다.','열을 잃을 수 없다.','열 손실을 질량으로 나눈 값과 총량은 달라요.'],
+ ['같은 SA/V에 solute uptake가 다르면 무엇을 더 조사하나요?','Transporter density와 gradient','보고서 제목','SA/V 단위를 바꾸기','Cell 크기를 기록에서 제거하기','실제 교환은 geometry 외 요소에도 의존해요.']
+ ],{
+ source:apBioChapter('Prokaryotic Cells and Cell Size','4-2-prokaryotic-cells'),
+ goal:'SA/V와 diffusion distance를 이용해 cell size와 shape의 영향을 예측한다.',
+ prompt:'한 변 3 µm인 cube A와 6 µm인 cube B에서 SA/V를 각각 Calculate 하세요. Explain 같은 단위 면적당 공급량과 단위 부피당 요구량을 가정할 때 어느 쪽이 공급 부족에 취약한지 설명하세요. Predict B에 membrane folds가 생기면 무엇이 달라지는지 쓰세요.',
+ answer:'A = 2 µm⁻¹(1점), B = 1 µm⁻¹(1점). B가 취약할 것으로 예측(1점). 내부 부피당 교환 면적이 절반이라 같은 조건의 공급량이 상대적으로 적다는 근거(1점). Folds가 volume에 비해 SA를 높여 SA/V를 증가시킬 수 있다고 연결(1점).',
+ teach:'같은 크기 블록 8개를 모아 하나의 cube를 만들고, 바깥으로 노출되는 면과 블록끼리 붙는 면을 학생이 세게 하세요. “블록을 다시 떼면 부피와 노출 면적은 각각 어떻게 돼?”라고 확인해요.'
+ }, apCells);
+
+addApLesson('plasma-membrane', 'Plasma Membrane',
+ 'Topic 2.3. Fluid mosaic model로 membrane의 구조를 그리고, 온도나 lipid 조성이 바뀌었을 때 움직임을 예측해요.',
+ '같은 낮은 온도에서 lipid 이동성 비교','Relative mobility (model units)',100,[
+ ['Mostly saturated','가상 이동성 25. 곧은 tails가 상대적으로 조밀하게 배열돼요.',[['Mobility',25]]],
+ ['Mixed tails','가상 이동성 52. 중간 정도의 packing을 보이는 조건이에요.',[['Mobility',52]]],
+ ['Mostly cis-unsaturated','가상 이동성 74. 꺾인 tails가 조밀한 packing을 방해해요.',[['Mobility',74]]]
+ ],[
+ ['1. 물이 양쪽에 있을 때의 배열','Phospholipid는 polar hydrophilic head와 nonpolar hydrophobic tails를 가진 amphipathic molecule이에요. 두 층의 heads가 각각 cytosol과 extracellular fluid를 향하고 tails가 안쪽에서 마주 봐요.',
+ '물과 접하는 hydrophobic surface를 줄이는 배열이 유리해요. 작은 구멍으로 tails가 물에 노출되면 주변 lipids가 재배치될 수 있어요. 이 때문에 bilayer는 움직일 수 있으면서 경계를 유지합니다.'],
+ ['2. Fluid mosaic model 읽기','Fluid는 많은 lipids와 일부 proteins가 층 안에서 옆으로 이동할 수 있다는 뜻이에요. Mosaic은 phospholipids, proteins, sterols와 carbohydrates가 서로 다른 위치와 역할을 가진다는 뜻이에요.',
+ 'Integral membrane proteins는 bilayer 안에 자리 잡고, transmembrane proteins는 양쪽 면을 가로질러요. Peripheral proteins는 한쪽 표면과 결합합니다. Cytoskeleton에 고정된 일부 proteins는 lateral mobility가 제한될 수 있어요.'],
+ ['3. 양쪽 표면의 차이','Glycoproteins와 glycolipids의 carbohydrate chains는 일반적으로 plasma membrane의 extracellular face에 있어요. 이들은 세포 인식 및 상호작용에 관여해요. 막을 옆에서 자른 그림에 carbohydrate chain을 붙여 어느 쪽이 밖인지 확인하세요.',
+ 'Receptor는 extracellular signal을 인식할 수 있고, transporter는 특정 solute의 이동을 도울 수 있어요. 같은 위치에 박혀 있는 protein이라도 기능은 구조에 따라 달라져요.'],
+ ['4. 온도, fatty acids, cholesterol','Cis double bond는 fatty acid tail을 굽게 해 lipid가 조밀하게 배열되기 어렵게 만들어요. Tail 길이와 온도도 packing에 영향을 줘요. 일반적으로 온도가 낮으면 움직임이 줄어요.',
+ 'Cholesterol은 animal membranes의 fluidity를 완충해요. 낮은 온도에서는 촘촘한 packing을 방해하고, 높은 온도에서는 주변 phospholipids의 움직임을 제한할 수 있어요. “Cholesterol이 항상 fluidity를 높인다”는 설명에는 온도 조건이 빠져 있어요.'],
+ ['5. 모델 자료로 구조 추론하기','그래프는 온도와 tail 길이 등을 같게 두고 composition을 바꾼 모델이에요. 25에서 74로 이동성이 증가했다는 수치와 cis tails의 packing 설명을 연결하세요.',
+ 'Mobility는 막 안의 움직임을 말해요. 이동성이 큰 막에서 모든 solutes가 쉽게 통과한다는 결론은 이 자료로 낼 수 없어요. Solute flux를 따로 측정해야 해요.']
+ ],['막의 두 얼굴','표면의 carbohydrate chains가 보이는 쪽을 어떻게 표시할까요?','Extracellular side를 표시하고, chains가 protein 또는 lipid에 붙어 있다는 점을 그림에 보여 주세요.'],[
+ ['물에 접하는 구조는?','Hydrophilic heads','Hydrophobic tails만','Cholesterol 전체','Cis double bonds만','Bilayer 양쪽이 수용액을 마주해요.'],
+ ['Fluid의 직접적인 의미는?','많은 lipids가 층 안에서 옆으로 이동한다.','모든 proteins가 자유롭게 이동한다.','Tails가 수용액으로 풀려 나온다.','Membrane의 구조가 일정하게 고정돼 있다.','움직임에는 제한이 있을 수 있어요.'],
+ ['같은 조건의 cis-unsaturated tails는 packing에 어떤 영향을 주나요?','조밀한 packing을 방해한다.','항상 tails를 곧게 만든다.','Heads의 polarity를 없앤다.','Lipid를 amino acid로 바꾼다.','Cis double bond에서 tail이 굽어요.'],
+ ['Extracellular face를 표시할 단서는?','Glycoprotein에 결합한 carbohydrate chain','Cytoskeleton filament','Cytosolic ATP','단독 rRNA','세포 인식에 쓰이는 chains가 바깥쪽에 노출돼요.'],
+ ['두 극단 조건의 모형 mobility 차이는?','49 units','74 units','99 units','27 units','74 − 25 = 49예요.'],
+ ['낮은 온도에서 cholesterol의 가능한 효과는?','Lipids가 지나치게 조밀하게 배열되는 것을 방해한다.','모든 lateral movement를 멈춘다.','Lipid layer를 protein layer로 바꾼다.','항상 membrane을 더 경직시킨다.','효과를 온도와 함께 설명해요.'],
+ ['Transmembrane protein의 bilayer 내부 구간은 어떤 성질일까요?','Tails와 닿는 부분에 nonpolar residues가 많다.','Membrane 내부 쪽에만 긴 carbohydrate chain이 있다.','Tails와 닿는 구간이 모두 강한 charge를 띤다.','외부와 내부에 구분이 없다.','Nonpolar residues는 hydrophobic core와 상호작용할 수 있어요.'],
+ ['Mobility만 측정했다면 어떤 결론이 직접 뒷받침되나요?','이 조건에서 lipid movement의 차이가 있다.','모든 solute flux가 같은 비율로 증가한다.','모든 proteins가 빠르게 이동한다.','거대 molecules가 bilayer를 자유롭게 통과한다.','측정한 것과 추론한 것을 구분해요.']
+ ],{
+ source:apBioChapter('Components and Structure','5-1-components-and-structure'),
+ goal:'Fluid mosaic model을 설명하고 lipid composition과 temperature로 fluidity를 예측한다.',
+ prompt:'한 낮은 온도에서 Model A의 이동성은 25, B는 74예요. B에 cis-unsaturated tails가 더 많아요. Calculate 차이를 구하세요. Explain B의 결과를 구조와 연결하세요. 새 실험에서 temperature를 바꾸려면 어떤 변수와 측정치를 사용할까요?',
+ answer:'49 units(1점). Cis double bond가 tail을 굽게 함(1점). 덜 조밀한 packing을 높은 mobility와 연결(1점). Temperature가 independent variable(1점). 같은 lipid composition에서 mobility를 같은 방법으로 측정(1점).',
+ teach:'동전으로 heads, 빨대로 tails를 그리고 곧은 빨대와 구부린 빨대를 같은 너비에 채워 보게 해요. “빨대 모양이 달라지면 물을 향하는 쪽도 뒤집혀?”라고 물어 packing과 orientation을 구분시켜요.'
+ }, apCells);
+
+addApLesson('membrane-permeability', 'Membrane Permeability',
+ 'Topic 2.4. 어느 물질이 bilayer를 직접 통과하는지 예측하고, protein이 들어간 membrane과 비교해 증거를 해석해요.',
+ 'Protein이 없는 bilayer와 수송 경로가 있는 membrane','Initial flux (model units)',100,[
+ ['Protein-free','O₂ 80, glucose 2, Na⁺ 1. Hydrophobic core가 polar 및 charged solutes에 장벽이 돼요.',[['O₂',80],['Glucose',2],['Na⁺',1]]],
+ ['Glucose carrier','O₂ 80, glucose 48, Na⁺ 1. Glucose 경로를 추가했어요.',[['O₂',80],['Glucose',48],['Na⁺',1]]],
+ ['Na⁺ channel','O₂ 80, glucose 2, Na⁺ 64. Na⁺의 flux가 선택적으로 증가했어요.',[['O₂',80],['Glucose',2],['Na⁺',64]]]
+ ],[
+ ['1. Core를 통과할 때 무엇이 중요할까요?','Selective permeability는 membrane이 물질마다 다른 통과 속도를 보인다는 뜻이에요. O₂와 CO₂처럼 작은 nonpolar molecules는 hydrophobic core에 들어가기 쉬워 bilayer를 직접 통과할 수 있어요.',
+ 'Glucose처럼 비교적 큰 polar molecules와 Na⁺처럼 charge를 가진 ions는 막 안쪽에서 물과의 유리한 상호작용을 잃어야 해요. Na⁺가 glucose보다 작아도 charge가 큰 장벽이 됩니다.'],
+ ['2. 물은 어떻게 이동할까요?','Water는 작고 polar해요. Bilayer를 직접 통과할 수 있지만, 세포에 따라 aquaporins가 있으면 이동이 훨씬 빨라져요. Aquaporin은 물이 지나가는 선택적 통로예요.',
+ '통로가 열리면 water permeability가 바뀌어요. Net water movement의 방향은 양쪽 용액의 조건에 달려 있어요. 통과하기 쉬운 정도와 어느 방향으로 더 많이 움직이는지를 따로 생각해요.'],
+ ['3. Channel과 carrier를 구분해요','Channel은 특정 solute가 지나갈 수 있는 통로를 만들고, carrier는 solute를 결합한 뒤 conformation을 바꿔 반대편에 내놓을 수 있어요.',
+ 'Transport protein을 통해 이동했다고 해서 ATP를 직접 사용했다는 뜻은 아니에요. Facilitated diffusion은 gradient를 따라 일어나고 직접적인 에너지 투입이 필요 없어요. 상세한 driving force는 Topics 2.5–2.8에서 다뤄요.'],
+ ['4. 모형 자료로 selectivity를 검토해요','같은 solute의 flux를 서로 다른 membrane에서 비교해요. Na⁺는 protein-free에서 1, Na⁺ channel이 있는 조건에서 64예요. Glucose는 이 두 조건에서 모두 2예요. 이 패턴은 channel이 특정 solute의 이동을 높인다는 설명을 지지해요.',
+ '서로 다른 solute의 절대 flux를 비교하려면 gradient와 측정 단위도 확인해요. Ion의 경우 concentration difference에 더해 voltage difference도 이동에 영향을 줘요.'],
+ ['5. 변화가 없을 때의 해석','실제 반복 실험에서 flux가 비슷하게 나오면 실험에 사용한 자료와 분석으로 차이를 검출하지 못한 것일 수 있어요. 평균뿐 아니라 반복마다 값이 얼마나 달라지는지 확인해요.',
+ 'Null hypothesis를 “두 membrane의 해당 solute 평균 flux 차이가 없다”로 두고, 적절한 검정 결과로 판단해요. 이 가상 그래프에는 반복값과 통계량이 없어서 p-value를 계산하거나 유의성을 주장할 수 없어요.']
+ ],['독립적인 비교','Glucose carrier가 Na⁺도 옮기는지 보려면 어떤 두 막에서 무엇을 재야 할까요?','같은 Na⁺ driving force에서 protein-free와 glucose carrier의 Na⁺ 초기 flux를 비교해요.'],[
+ ['O₂가 bilayer를 직접 지나가기 쉬운 이유는?','작고 nonpolar하다.','O₂가 Na⁺보다 큰 charge를 갖는다.','반드시 ATP를 분해한다.','O₂가 외부 carbohydrate에 결합한다.','Nonpolar molecule은 hydrophobic core와 상호작용할 수 있어요.'],
+ ['Na⁺의 이동을 가로막는 성질은?','Charge가 있어 hydrophobic core를 지나기 어렵다.','Nonpolar tails를 가진다.','크기가 glucose보다 항상 크다.','큰 polymer 사슬을 가진다.','크기와 함께 polarity와 charge를 살펴요.'],
+ ['Aquaporin이 직접 바꾸는 것은?','Water permeability','Solute의 charge','모든 solute의 transport rate','양쪽 용액의 초기 solute concentration','선택적인 물 통로를 제공해요.'],
+ ['Na⁺ channel 추가 후 Na⁺ 초기 flux의 차이는?','63 units','64 units','65 units','0 units','64 − 1 = 63이에요.'],
+ ['Na⁺ channel의 selectivity를 뒷받침하는 관측은?','Na⁺ flux가 증가하지만 glucose flux는 계속 2다.','O₂ flux는 모든 조건에서 80이다.','Glucose carrier가 있을 때 glucose flux가 높다.','Na⁺가 protein-free에서도 1이다.','같은 막의 두 물질 반응을 함께 비교해요.'],
+ ['Carrier와 channel의 구조적 차이는?','Carrier는 solute binding과 conformation change를 이용할 수 있다.','Carrier는 phospholipids만으로 만들고 channel은 DNA로 만든다.','모든 channel은 ATP를 직접 분해한다.','Carrier는 항상 모든 solutes를 운반한다.','두 경로 모두 selectivity를 보일 수 있어요.'],
+ ['Na⁺ flux 차이를 channel에 연결하려면 맞출 조건은?','Voltage, Na⁺ gradient, membrane 면적','측정한 flux 자체','서로 다른 membrane 면적','Channel 유무까지 동일하게 함','Driving force와 면적을 일정하게 하고 channel 유무를 바꿔요.'],
+ ['반복값이 없는 이 모형이 직접 보여주는 것은?','조건별 모형 flux와 관측된 차이','차이의 p-value','모든 세포에 적용할 실제 막 투과율','반복 실험의 표준편차','통계적 판단에는 독립적인 반복 자료가 필요해요.']
+ ],{
+ source:apBioChapter('Passive Transport','5-2-passive-transport'),
+ goal:'Solute의 구조와 membrane의 통과 경로를 이용해 permeability 자료를 해석한다.',
+ prompt:'동일 조건에서 protein-free와 Na⁺ channel membrane의 Na⁺ 초기 flux는 각각 1과 64예요. Calculate 절대 차이. Explain 왜 차이가 나는지 쓰세요. Propose Na⁺ channel이 glucose flux도 바꾸는지 검증하는 비교를 설계하세요.',
+ answer:'63 units(1점). Na⁺의 charge와 hydrophobic core를 연결(1점). Channel이 Na⁺에 막을 가로지르는 경로를 제공함을 설명(1점). Channel 유무 두 조건에서 glucose 초기 flux 비교(1점). Glucose gradient, 면적 또는 온도를 통제하고 독립 반복을 실시(1점).',
+ teach:'O₂, glucose, Na⁺ 카드를 같은 막 그림 앞에 놓고 어떤 카드를 직접 보낼지 고르게 해요. “Na⁺가 glucose보다 작아도 왜 더 쉽게 통과한다고 할 수 없지?”라고 물으면 size만으로 예측하는 오개념을 드러낼 수 있어요.'
+ }, apCells);
