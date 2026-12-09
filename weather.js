@@ -1597,6 +1597,8 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       drawDigestiveDiagram(lesson.theme, state.values, ctx, text, line, dot);
     } else if (anatomyPage && lesson.max === 0 && unitId === 'bio-cardio') {
       drawCardiovascularDiagram(state.values, ctx, text, line, dot);
+    } else if (anatomyPage && lesson.max === 0 && unitId === 'bio-respiratory') {
+      drawRespiratoryDiagram(state.values, ctx, text, line, dot);
     } else if (anatomyPage && lesson.max === 0) drawAnatomyDiagram(state.values);
     else if (anatomyPage) drawAnatomyComparison(state.values);
     else draw[lesson.theme](state.values);
