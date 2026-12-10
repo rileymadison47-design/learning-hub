@@ -1600,7 +1600,9 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     canvas.width = canvas.clientWidth * scale;
     canvas.height = canvas.clientHeight * scale;
     ctx.scale(canvas.width / 430, canvas.height / 280);
-    if (astronomyPage && lesson.theme === 'exoplanet-transit') {
+    if (astronomyPage && lesson.theme === 'hr-diagram') {
+      drawHRDiagram(ctx, state.values);
+    } else if (astronomyPage && lesson.theme === 'exoplanet-transit') {
       drawTransitCurve(ctx, state.values);
     } else if (astronomyPage && lesson.theme === 'starlight-spectra') {
       drawStarSpectrum(ctx, state.values);
