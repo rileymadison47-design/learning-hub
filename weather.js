@@ -1605,6 +1605,8 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     ctx.scale(canvas.width / 430, canvas.height / 280);
     if (neuroPage && lesson.theme === 'neurons-reflex') {
       drawNeuroPath(ctx, state.values);
+    } else if (astronomyPage && lesson.theme === 'vancouver-seasonal-stars') {
+      drawSeasonalSky(ctx, selected);
     } else if (astronomyPage && lesson.theme === 'twilight-latitude') {
       drawTwilightWindow(ctx, selected);
     } else if (astronomyPage && lesson.theme === 'moonrise-clock') {
@@ -1639,8 +1641,12 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     else if (anatomyPage || apBiologyPage || atmosphericPhysicsPage || astronomyPage) drawAnatomyComparison(state.values);
     else draw[lesson.theme](state.values);
   }
-  new ResizeObserver(renderScenario).observe(canvas);
-  renderScenario();
+  if (lesson.states.length) {
+    new ResizeObserver(renderScenario).observe(canvas);
+    renderScenario();
+  } else {
+    element('astronomy-lab').hidden = true;
+  }
 
   document.addEventListener('DOMContentLoaded', () => {
     let pending;

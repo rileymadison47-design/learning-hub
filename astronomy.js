@@ -841,3 +841,140 @@ addSkyLesson({
 
 twilightFieldUnit.lessons[0].caption = '현지 태양시로 계산한 근삿값이에요. 점은 표준 일몰과 황혼의 경계를 나타내요. 관측일의 시계 시각은 출몰표에서 확인하세요.';
 twilightFieldUnit.lessons[1].caption = '분점에 가까운 현지 태양시의 단순 모형이에요. 실제 월출, 남중, 월몰은 날짜와 위치에 맞는 표를 확인하세요.';
+
+const seasonalSkyUnit = {id:'ast-101-seasonal-sky', title:'10단원 · 밴쿠버의 계절별 밤하늘', lessons:[]};
+astronomyUnits.push(seasonalSkyUnit);
+
+// Rounded equatorial coordinates: right ascension in hours, declination in degrees.
+const seasonalStarFields = [
+  {siderealHour:6, stars:[['Betelgeuse',5.92,7.41],['Sirius',6.75,-16.72],['Procyon',7.65,5.22],['Rigel',5.24,-8.20]], edges:[[0,1],[1,2],[2,0]]},
+  {siderealHour:11.6, stars:[['Regulus',10.14,11.97],['Denebola',11.82,14.57],['Arcturus',14.26,19.18],['Spica',13.42,-11.16]], edges:[]},
+  {siderealHour:17.6, stars:[['Vega',18.62,38.78],['Deneb',20.69,45.28],['Altair',19.85,8.87],['Antares',16.49,-26.43]], edges:[[0,1],[1,2],[2,0]]},
+  {siderealHour:23.4, stars:[['Scheat',23.06,28.08],['Markab',23.08,15.21],['Algenib',0.22,15.18],['Alpheratz',0.14,29.09]], edges:[[0,1],[1,2],[2,3],[3,0]]}
+];
+
+function drawSeasonalSky(ctx, selected) {
+  const rad = Math.PI / 180;
+  const latitude = 49.28 * rad;
+  const {siderealHour, stars, edges} = seasonalStarFields[selected];
+  const centerX = 215, centerY = 133, radius = 103;
+  const points = stars.map(([name, rightAscension, declination]) => {
+    const hourAngle = (siderealHour - rightAscension) * 15 * rad;
+    const dec = declination * rad;
+    const east = -Math.cos(dec) * Math.sin(hourAngle);
+    const north = Math.sin(dec) * Math.cos(latitude) - Math.cos(dec) * Math.cos(hourAngle) * Math.sin(latitude);
+    const altitude = Math.asin(Math.sin(dec) * Math.sin(latitude) + Math.cos(dec) * Math.cos(latitude) * Math.cos(hourAngle));
+    const azimuth = Math.atan2(east, north);
+    const distance = radius * (1 - altitude / (Math.PI / 2));
+    return {name, x:centerX - distance * Math.sin(azimuth), y:centerY - distance * Math.cos(azimuth)};
+  });
+  ctx.fillStyle = '#111d31';
+  ctx.fillRect(0, 0, 430, 280);
+  for (const fraction of [1, 2 / 3, 1 / 3]) {
+    ctx.strokeStyle = fraction === 1 ? '#8198b9' : '#344660';
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, radius * fraction, 0, 2 * Math.PI);
+    ctx.stroke();
+  }
+  ctx.font = '13px system-ui';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#bdcce2';
+  ctx.fillText('북', centerX, 21);
+  ctx.fillText('남', centerX, 252);
+  ctx.fillText('동', centerX - radius - 17, centerY + 4);
+  ctx.fillText('서', centerX + radius + 17, centerY + 4);
+  ctx.fillText('원 가장자리 0° · 안쪽 고리 30° / 60° · 중심 90°', centerX, 273);
+  ctx.fillRect(centerX - 2, centerY - 2, 4, 4);
+  ctx.strokeStyle = '#7098c0';
+  for (const [a, b] of edges) {
+    ctx.beginPath();
+    ctx.moveTo(points[a].x, points[a].y);
+    ctx.lineTo(points[b].x, points[b].y);
+    ctx.stroke();
+  }
+  ctx.font = '12px system-ui';
+  for (const {name, x, y} of points) {
+    ctx.fillStyle = '#ffd183';
+    ctx.beginPath();
+    ctx.arc(x, y, 3.5, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.fillStyle = '#e2eaf8';
+    ctx.textAlign = x < centerX ? 'right' : 'left';
+    ctx.fillText(name, x + (x < centerX ? -8 : 8), y + 3);
+  }
+}
+
+addSkyLesson({
+ unit:seasonalSkyUnit, theme:'vancouver-seasonal-stars', title:'밴쿠버의 밤하늘에서 계절별로 뭐가 보일까?',
+ intro:'계절마다 가장 먼저 찾을 별과 그다음에 따라갈 경로를 정해 봐요. 겨울의 오리온부터 가을의 페가수스까지, 밴쿠버에서 하늘을 직접 바라볼 때 쓸 수 있는 순서로 읽어요.',
+ labTitle:'1·4·7·10월 중순 밤 10시 무렵의 본보기', axis:'머리 위의 방향과 고도', max:0,
+ states:[
+  ['1월 · 겨울','남쪽에 Orion의 Betelgeuse, 그 아래에 Sirius, 남동쪽에 Procyon이 보여요. 세 별을 이으면 Winter Triangle이에요.',[0]],
+  ['4월 · 봄','Leo의 Regulus와 Denebola부터 찾으세요. 동쪽의 Arcturus는 높고 남동쪽 Spica는 더 낮아요.',[1]],
+  ['7월 · 여름','동쪽 하늘의 Vega·Deneb·Altair가 Summer Triangle이에요. 남서쪽의 Antares는 낮게 보여요. 황혼이 밝으면 더 기다리세요.',[2]],
+  ['10월 · 가을','남쪽 높은 곳에서 Great Square of Pegasus를 찾아요. 동북쪽 꼭짓점은 Andromeda에 속한 Alpheratz예요.',[3]]
+ ],
+ sources:[['RASC Vancouver · The Sky that Nearly Stands Still','https://rasc-vancouver.com/wp-content/uploads/2014/09/Sep-Oct-14-hires.pdf#page=7'],['RASC Calgary · The Constellations','https://calgary.rasc.ca/constellation.htm'],['Asterism Atlas · Seasonal patterns','https://atlas.starparty.ca/']],
+ goal:'계절별 길잡이 별과 패턴으로 첫 관측 대상을 고르고, 날짜·방향·고도와 환경을 함께 판단한다.',
+ chapters:[
+  ['1. 밴쿠버에서 하늘 머리맡 지도를 읽는 법','지도 바깥 원은 지평선, 가운데는 머리 바로 위인 천정이에요. 안쪽으로 갈수록 고도가 높아져요. 이 지도는 남쪽을 바라볼 때처럼 동쪽이 왼쪽에 오도록 그렸어요. 실제 관측 때는 지도에서 바라볼 방향의 글자가 아래쪽에 오도록 돌려 보세요. 남쪽을 보면 동쪽이 왼쪽, 서쪽이 오른쪽이에요.',
+   '그림의 밤 10시는 현지 태양시 기준의 본보기예요. 휴대폰 별지도에서는 Vancouver와 관측 날짜, 시각을 다시 맞춰요. 방위각은 나침반 방향, 고도는 지평선에서 위로 잰 각도예요. 지평선 위 10° 부근은 팔을 뻗은 주먹 하나 높이 정도로 가늠할 수 있어요.'],
+  ['2. 겨울 · 오리온의 허리띠에서 시리우스까지','1월 맑은 저녁에는 남쪽에서 거의 한 줄인 별 세 개를 찾아요. 오리온의 허리띠예요. 그 위의 붉은 기가 도는 Betelgeuse와 반대편 아래의 푸른빛 Rigel로 큰 윤곽을 잡아요. 허리띠를 남동쪽으로 연장하면 밝은 Sirius 쪽으로 가고, 반대편으로는 Taurus의 Aldebaran 쪽으로 가요.',
+   'Sirius는 밝아도 밴쿠버에서 가장 높을 때 약 24°에 그쳐요. 남쪽이 건물로 막혔으면 먼저 Betelgeuse를 찾아요. 남동쪽 Procyon을 더하면 Winter Triangle이에요. 어두운 곳에서는 허리띠 아래 칼집 부분의 Orion Nebula가 흐릿하게 보일 수 있어요.'],
+  ['3. 봄 · 북두칠성 손잡이로 방향 잡기','4월 저녁에는 Leo의 앞부분을 이루는 낫 모양을 찾아보세요. 굽은 손잡이 끝의 밝은 별이 Regulus이고, 동쪽의 Denebola는 꼬리 쪽에 있어요. 겨울 별들은 이 무렵 저녁이면 서쪽으로 가 있으므로 같은 남쪽 창문을 보더라도 주된 패턴이 바뀌어요.',
+   '북쪽 하늘에서 북두칠성의 휜 손잡이 곡선을 바깥으로 연장하면 주황빛 Arcturus, 그 곡선을 더 따라가면 Virgo의 Spica 쪽이에요. Spica는 남중해도 약 30°라 관측지에 따라 건물 위로 올라오는 시각이 중요해요. 그림의 네 별을 이어 별자리 하나를 만들지는 않아요. 각각의 방향을 비교하는 표지점이에요.'],
+  ['4. 여름 · 삼각형의 별 세 개와 낮은 남쪽','7월에는 Vega, Deneb, Altair를 찾아요. 셋은 각각 Lyra, Cygnus, Aquila에 속하지만 큰 Summer Triangle을 이루어요. 모형의 7월 중순 밤 10시에는 삼각형이 동쪽 하늘에 있고 Vega가 Altair보다 높아요. 여름 후반이나 더 늦은 밤에는 머리 위쪽으로 이동해요.',
+   'Scorpius의 붉은 Antares는 밴쿠버에서 남중 고도가 약 14°라 남쪽 지평선이 열려 있어야 해요. 도심에서는 삼각형이 보여도 은하수는 안 보일 수 있어요. 9단원에서 본 긴 황혼과 달빛까지 고려해서, 별을 찾는 일과 희미한 은하수를 보는 일의 시간을 따로 잡아요.'],
+  ['5. 가을 · 페가수스의 큰 사각형에서 안드로메다로','10월 저녁에는 남쪽 높은 하늘에서 별 네 개가 이루는 Great Square를 찾아요. 꼭짓점 사이가 커서 처음에는 시야 안에 작은 정사각형을 기대하면 지나치기 쉬워요. Alpheratz 쪽에서 북동으로 이어지는 별줄기를 따라 Mirach를 찾아보세요.',
+   '안드로메다은하 M31은 Mirach에서 별지도를 따라 북서쪽으로 이동해 찾는 표적이에요. 어두운 곳에서는 희미한 번짐으로 보일 수 있지만 도시의 밝은 하늘에서는 사각형과 별줄기를 찾는 것만으로도 관측을 성공으로 기록할 수 있어요. 북쪽의 Cassiopeia는 다섯 별이 W나 M으로 보이는 길잡이예요.'],
+  ['6. 관측에 갈 때 첫 표적과 예비 표적 정하기','예를 들어 7월에 남쪽이 막힌 발코니라면 Antares를 첫 표적으로 고르면 실패하기 쉬워요. 동쪽이 열려 있고 황혼이 충분히 어두워지는 시각이라면 높은 Vega와 여름 대삼각형이 현실적이에요. 북쪽만 보이는 자리라면 먼저 Polaris나 Cassiopeia를 찾아 기준 방향을 잡아요.',
+   '기록에는 날짜·현지 시각·방향·대략적인 고도·구름과 달빛을 같이 적어요. 달이나 행성이 아주 밝게 보여 길잡이 별처럼 보이더라도 위치가 달라져요. 별 두세 개로 만든 패턴과 그 패턴의 방향까지 맞춰야 식별하기 쉬워요.']
+ ],
+ guided:['여름 저녁 관측 계획 세우기','7월 중순에 동쪽 시야는 트였지만 남쪽에는 높은 건물이 있고, 하늘이 아직 어스름해요. 첫 표적과 다음 표적을 정하고 Antares와 은하수를 보기 어려운 이유를 각각 설명해 보세요.','동쪽 높은 Vega부터 확인하고 Deneb와 Altair로 삼각형을 완성해요. Antares는 남쪽에서 낮아 건물에 가릴 수 있어요. 은하수는 퍼져 있는 희미한 빛이라 황혼과 도심 불빛의 영향을 밝은 별보다 많이 받아요.'],
+ questions:[
+  ['하늘 지도에서 가운데 점은?','천정','남쪽 지평선','북극성','정동','지평선은 바깥 원이고 가운데는 머리 바로 위예요.'],
+  ['세 별이 한 줄인 오리온 허리띠를 남동쪽으로 따르면?','Sirius','Vega','Polaris','Regulus','남쪽이 막혔다면 낮은 Sirius가 가려질 수 있어요.'],
+  ['북두칠성 손잡이의 곡선을 연장하면?','Arcturus 쪽, 더 가면 Spica 쪽','Sirius 쪽, 더 가면 Rigel 쪽','Polaris 쪽, 더 가면 Altair 쪽','Deneb 쪽, 더 가면 Vega 쪽','봄밤의 두 별을 찾는 경로예요.'],
+  ['여름 대삼각형을 이루는 세 별은?','Vega·Deneb·Altair','Betelgeuse·Sirius·Procyon','Regulus·Spica·Arcturus','Rigel·Antares·Polaris','서로 다른 세 별자리에 걸쳐 있는 패턴이에요.'],
+  ['Antares를 밴쿠버 도심에서 찾기 어려운 이유는?','남쪽에서 고도가 낮아 가리기 쉬워요.','연중 항상 지평선 아래예요.','북극성 옆에 있어요.','해가 지면 동시에 져요.','남중 때도 약 14°예요.'],
+  ['가을 사각형에서 Andromeda의 별줄기로 넘어가는 꼭짓점은?','Alpheratz','Sirius','Altair','Regulus','Alpheratz는 사각형 별무리의 꼭짓점이지만 Andromeda에 속해요.'],
+  ['지도 화면과 오늘 저녁 하늘을 맞추려면?','위치·날짜·시각을 설정해요.','밤 10시 그림만 매일 똑같이 써요.','달 모양 하나면 충분해요.','계절 이름만 선택하면 정확해요.','본문의 그림은 계절별 비교용 본보기예요.'],
+  ['은하수가 안 보이고 Vega가 보이는 상황은?','밝은 별은 보이지만 희미한 은하수는 밝은 하늘에 묻힐 수 있어요.','Vega는 은하수 밖의 은하에 있어서예요.','여름에는 은하수가 없어요.','밝은 별이 보이면 은하수도 반드시 보여요.','희미하게 퍼진 빛은 하늘 밝기의 영향을 많이 받아요.']
+ ]
+});
+
+addSkyLesson({
+ unit:seasonalSkyUnit, theme:'sidereal-season-shift', title:'같은 시각인데 왜 다른 별이 보일까?',
+ intro:'같은 남쪽 창문에서 한 달 뒤 같은 시각을 보면 익숙한 별이 서쪽으로 옮겨 있어요. 별의 하루와 태양의 하루를 구분하면 다음 관측에서 어디를 봐야 할지 예측할 수 있어요.',
+ labTitle:'', axis:'', max:0, states:[],
+ sources:[['RASC Calgary · Right Ascension and observing times','https://calgary.rasc.ca/constellation.htm'],['USC Dornsife · Why some stars come and go','https://dornsife.usc.edu/news/stories/why-are-some-stars-always-visible-while-others-come-and-go-with-seasons/']],
+ goal:'지구의 자전과 공전으로 항성일을 설명하고, 밤하늘의 계절 변화와 주극성을 함께 예측한다.',
+ chapters:[
+  ['1. 하룻밤의 변화와 한 달의 변화','밤 9시에 남동쪽에 있던 별이 밤 11시에 남쪽이나 남서쪽으로 갔다면 그날의 변화예요. 지구가 동쪽으로 자전하므로 별은 전체적으로 서쪽 방향으로 회전해 보이고, 많은 별이 동쪽 반쪽의 지평선 위로 올라왔다 서쪽 반쪽에서 져요. 북극성 가까운 별은 지평선 위에서 작은 원을 그려요.',
+   '한 달 뒤 다시 밤 9시에 보면 첫날 밤 11시와 비슷한 별 배치를 볼 수 있어요. 하룻밤 안의 이동뿐 아니라 자전하는 동안 지구가 태양 주위를 조금씩 공전한다는 점까지 봐야 설명돼요.'],
+  ['2. 태양으로 잰 하루와 별로 잰 하루','오늘 태양이 자오선을 지날 때 먼 별 하나의 위치도 함께 표시했다고 상상해요. 지구가 먼 별을 기준으로 한 바퀴 자전하면 그 별은 거의 같은 방향으로 돌아와요. 그동안 지구가 궤도에서 약 1° 움직였기 때문에 태양을 다시 같은 자오선에 두려면 지구가 조금 더 돌아야 해요.',
+   '별 기준으로 한 바퀴 도는 항성일은 약 23시간 56분, 평균 태양일은 약 24시간이에요. 360°를 약 24시간에 도니 1°에 약 4분이 걸려요. 이 차이가 쌓이므로 같은 별이 뜨거나 남중하는 시각은 매일 약 4분 앞당겨져요. 계절에 따라 한 시간씩 시계를 바꾸는 경우는 관측 기록에서 따로 계산해야 해요.'],
+  ['3. 밤 10시에 자오선에 있던 별이 한 달 뒤에는','예를 들어 어떤 별이 오늘 밤 22:00에 남중했다고 해요. 15일 후에는 약 60분 앞선 21:00에, 30일 후에는 약 120분 앞선 20:00에 남중해요. 30일 뒤 22:00에 밖에 나가면 이미 남중을 약 두 시간 지난 상태라 남쪽에 있던 별이 서쪽으로 옮겨 보여요.',
+   '여기서 2시간은 별이 지는 시각까지 남았다는 말이 아니에요. 남중 후 지평선 위에 머무는 시간은 그 별의 경로에 따라 달라요. 같은 별을 같은 방향에서 보고 싶다면 한 달 뒤 약 두 시간 일찍 확인하되, 그때 아직 해가 떠 있는지와 황혼이 얼마나 밝은지도 확인해요.'],
+  ['4. 겨울 별이 여름 저녁에 사라져 보이는 이유','지구에서 밤이 된 쪽은 태양 반대편을 향해요. 지구가 태양 주위를 반 바퀴 돌면 자정에 향하는 먼 하늘도 거의 반대 방향이 돼요. 겨울 저녁의 주인공인 Orion은 여름 한가운데에는 저녁의 어두운 방향에서 벗어나 태양에 가까운 하늘 쪽에 있어요.',
+   '계절이 바뀌는 동안 한 별이 보일 만한 시각을 순서대로 상상해요. 먼저 새벽 동쪽에 나타나고, 몇 달 뒤에는 저녁에 높고, 그 뒤에는 해가 진 직후 서쪽에 낮게 남아요. 그래서 계절 이름은 관측하기 편한 저녁의 기준이에요. 정해진 달에만 그 별이 존재한다는 뜻은 아니에요.'],
+  ['5. 밴쿠버 위도가 남쪽 별과 북쪽 별을 가른다','밴쿠버의 위도는 약 49.28°N이라 하늘의 북극은 북쪽 지평선에서 약 49° 위에 있어요. Polaris는 하늘의 북극 가까이에 있어 북쪽 방향을 짚기 좋아요. 적위는 하늘의 적도에서 얼마나 북쪽이나 남쪽인지 나타내고, 북극 가까운 별은 작은 원으로 돌아요.',
+   '평평한 지평선으로 보면 이곳에서 적위가 약 +40.7°보다 북쪽인 별은 그 원이 지평선 위에 들어가서 지지 않아요. 이를 주극성이라고 불러요. 여름 대삼각형의 Deneb는 적위가 약 +45.3°로 이 조건에 들지만 아래쪽을 지날 때 고도는 약 4.6°예요. 이론상 지지 않아도 산·건물·햇빛에 가릴 수 있어요. 반대로 적위가 약 −40.7°보다 남쪽인 별은 평평한 지평선에서도 뜨지 않아요.'],
+  ['6. 두 번의 관측으로 공전 효과를 확인하기','서쪽이 탁 트인 자리와 밝은 계절 별 하나를 골라요. 첫날 시각과 별의 방향을 적고, 7일 뒤 같은 시각에 같은 자리에서 비교하면 약 28분 늦게 본 것과 비슷한 차이를 예상할 수 있어요. 다음에는 둘째 날 약 28분 일찍 나가 처음의 방향과 비교해요.',
+   '두 날짜의 시계 기준을 맞추고, 건물 모서리처럼 고정된 기준점을 사용해 보세요. 달과 행성은 별 배경에 대해 자체적으로 이동하므로 이 실습의 기준점에는 밝은 별이 더 좋아요. 구름 때문에 별을 못 찾으면 관측 실패로 기록하고, 별의 위치가 바뀌었다는 증거로 해석하지 않아요.']
+ ],
+ guided:['같은 창문에 별이 다시 올 시간','4월 5일 21:40에 어떤 별이 남중했어요. 시간대가 그대로라면 4월 20일쯤 몇 시에 다시 남중할까요? 21:40에 나갔을 때에는 어느 쪽으로 옮겨 보이고, 계산대로 나가도 안 보일 수 있는 이유는 뭘까요?','15일 × 약 4분 = 약 60분이므로 20:40 무렵이에요. 21:40에는 남중을 약 한 시간 지나서 서쪽으로 이동해 보여요. 20:40의 하늘이 아직 밝거나 구름과 건물에 가리면 별을 못 볼 수 있어요.'],
+ questions:[
+  ['같은 저녁에 두 시간 동안 별이 이동해 보이는 주된 이유는?','지구가 자전해요.','별자리가 매일 다른 궤도로 돌아요.','지구 공전만의 결과예요.','달이 별을 밀어요.','지구의 자전 때문에 별 전체가 하늘에서 돌아가는 것처럼 보여요.'],
+  ['항성일이 평균 태양일보다 짧은 이유는?','지구의 공전 때문에 태양을 기준으로는 자전이 조금 더 필요해요.','별빛이 느리게 와요.','지구가 한 달에만 자전해요.','계절마다 항성일이 한 시간씩 바뀌어요.','먼 별 기준 한 바퀴 뒤에 태양 방향을 맞추려면 조금 더 돌아요.'],
+  ['같은 별은 30일 뒤 대략 얼마나 일찍 남중하나요?','약 2시간','약 4분','약 15분','약 12시간','30 × 4분은 120분이에요.'],
+  ['한 달 뒤 같은 시각에 남중했던 별은 대략 어디로?','서쪽으로 옮겨 보여요.','동쪽으로 옮겨 보여요.','항상 천정으로 올라가요.','같은 곳에 고정돼요.','같은 순간을 두 시간 늦게 보는 편과 비슷해요.'],
+  ['겨울 저녁 Orion이 여름 저녁에 찾기 어려운 이유는?','공전에 따라 밤이 향하는 하늘이 바뀌어요.','Orion의 별들이 여름마다 꺼져요.','달이 여름 내내 Orion을 가려요.','기온이 오르면 별자리가 지평선 밖으로 내려가요.','겨울에 밤 쪽에 있던 별이 여름에는 태양 쪽 하늘에 가까워져요.'],
+  ['밴쿠버에서 하늘의 북극 고도는?','약 49°','약 0°','약 90°','약 23°','북쪽 지평선 위로 관측지의 북위만큼 올라가요.'],
+  ['Deneb가 주극성인데도 안 보일 수 있는 이유는?','낮은 경로에서 건물에 가리거나 하늘이 밝을 수 있어요.','주극성은 낮에만 떠요.','주극성에는 빛이 없어요.','Deneb는 남쪽으로만 떠요.','기하학적 지평선 위와 실제 가시성은 별개예요.'],
+  ['일주일 뒤 같은 방향에서 같은 별을 보려면?','같은 시계 기준으로 약 28분 일찍 봐요.','약 28분 늦게 봐요.','무조건 같은 시각에 봐요.','약 7시간 뒤에 봐요.','매일 약 4분씩 앞당겨져요.']
+ ]
+});
+
+seasonalSkyUnit.lessons[0].instructions = '계절을 바꿔 어느 방향을 먼저 볼지 고르세요. 원 가운데가 천정이며 바깥이 지평선이에요.';
+seasonalSkyUnit.lessons[0].caption = '밴쿠버 위도에서 월 중순의 대략적인 밤 10시 태양시를 써서 밝은 표지별만 그렸어요. 실제 시계 시각, 황혼과 건물 가림은 별도로 확인하세요.';
