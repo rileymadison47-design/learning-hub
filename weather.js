@@ -1621,7 +1621,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       drawStellarEvolution(ctx, state.values);
     } else if (astronomyPage && lesson.theme === 'hr-diagram') {
       drawHRDiagram(ctx, state.values);
-    } else if (astronomyPage && lesson.theme === 'exoplanet-transit') {
+    } else if (astronomyPage && ['exoplanet-transit', 'exoplanet-evidence'].includes(lesson.theme)) {
       drawTransitCurve(ctx, state.values);
     } else if (astronomyPage && lesson.theme === 'starlight-spectra') {
       drawStarSpectrum(ctx, state.values);
