@@ -1605,6 +1605,10 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     ctx.scale(canvas.width / 430, canvas.height / 280);
     if (neuroPage && lesson.theme === 'neurons-reflex') {
       drawNeuroPath(ctx, state.values);
+    } else if (astronomyPage && lesson.theme === 'twilight-latitude') {
+      drawTwilightWindow(ctx, selected);
+    } else if (astronomyPage && lesson.theme === 'moonrise-clock') {
+      drawLunarWindow(ctx, selected);
     } else if (astronomyPage && lesson.theme === 'observing-case') {
       [drawStarSpectrum, drawHRDiagram, drawTransitCurve][selected](ctx, state.values);
     } else if (astronomyPage && lesson.theme === 'galaxies-expansion') {
