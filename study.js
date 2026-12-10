@@ -13,7 +13,9 @@
       };
       const main = document.getElementById('lesson');
       const lessonTitle = main.querySelector('h2');
-      main.querySelector('.eyebrow').textContent = '개념 노트 · 그림 실습';
+      const lab = main.querySelector('.lab');
+      const labContainer = lab.closest('#astronomy-lab') || lab;
+      main.querySelector('.eyebrow').textContent = labContainer.hidden ? '개념 노트' : '개념 노트 · 그림 실습';
       const goal = create('aside', undefined, 'study-goals');
       const goalList = create('ul');
       study.goals.forEach(item => goalList.append(create('li', item)));
@@ -26,17 +28,16 @@
         section.append(create('h3', title), ...paragraphs.map(copy => create('p', copy)));
         reading.append(section);
       });
-      const lab = main.querySelector('.lab');
-      const labHeading = Array.from(main.querySelectorAll('h3')).filter(heading =>
+      const labHeading = labContainer === lab && Array.from(main.querySelectorAll('h3')).filter(heading =>
         heading.compareDocumentPosition(lab) & Node.DOCUMENT_POSITION_FOLLOWING).at(-1);
-      (labHeading || lab).before(reading);
+      (labHeading || labContainer).before(reading);
 
       const [title, task, answer] = study.guided;
       const exercise = create('aside', undefined, 'study-guided');
       const solution = create('details');
       solution.append(create('summary', '예상한 뒤 해설 보기'), create('p', answer));
       exercise.append(create('h3', title), create('p', task), solution);
-      lab.after(exercise);
+      labContainer.after(exercise);
 
       if (study.sources.length) {
         const source = create('p', '심화 노트 출처 · ', 'source');
