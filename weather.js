@@ -1605,6 +1605,8 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     ctx.scale(canvas.width / 430, canvas.height / 280);
     if (neuroPage && lesson.theme === 'neurons-reflex') {
       drawNeuroPath(ctx, state.values);
+    } else if (astronomyPage && lesson.theme === 'eclipse-nodes-seasons') {
+      drawEclipseAlignment(ctx, selected);
     } else if (astronomyPage && lesson.theme === 'vancouver-seasonal-stars') {
       drawSeasonalSky(ctx, selected);
     } else if (astronomyPage && lesson.theme === 'twilight-latitude') {
