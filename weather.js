@@ -1623,6 +1623,8 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       drawHRDiagram(ctx, state.values);
     } else if (astronomyPage && ['exoplanet-transit', 'exoplanet-evidence'].includes(lesson.theme)) {
       drawTransitCurve(ctx, state.values);
+    } else if (astronomyPage && lesson.theme === 'stellar-spectrum-evidence') {
+      drawSpectralShift(ctx, state.values);
     } else if (astronomyPage && lesson.theme === 'starlight-spectra') {
       drawStarSpectrum(ctx, state.values);
     } else if (anatomyPage && lesson.max === 0 && unitId === 'bio-nervous') {
