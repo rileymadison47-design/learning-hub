@@ -59,7 +59,10 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const course = unit.lessons;
   const unitId = unit.id;
   const courseCode = neuroPage ? 'NEU 101' : astronomyPage ? 'AST 101' : atmosphericPhysicsPage ? 'MET 201' : apBiologyPage ? 'BIO 150' : anatomyPage ? 'BIO 120' : volleyballPage ? 'VBA 101' : 'MET 101';
-  const previousLessons = units.slice(0, unitIndex).reduce((total, entry) => total + entry.lessons.length, 0);
+  function unitLabel(entry, index) {
+    const name = entry.title.replace(/^(?:\d+단원|Unit \d+) · /, '');
+    return (index + 1) + '단원 · ' + name;
+  }
   const position = course.findIndex(item => item.id === lesson.id);
   const storageKey = item => item.id === 'met-101-atmosphere' ? 'personal-learning-hub:v1' : 'personal-learning-hub:v1:' + item.id;
 
@@ -74,23 +77,23 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
 
   document.title = lesson.title + ' | Personal Learning Hub';
   const labels = {
-    title: lesson.title, eyebrow: courseCode + ' · 레슨 ' + (position + previousLessons + 1), intro: lesson.intro,
-    'unit-title': unit.title,
+    title: lesson.title, eyebrow: courseCode + ' · ' + (unitIndex + 1) + '단원 · ' + (position + 1) + '레슨', intro: lesson.intro,
+    'unit-title': unitLabel(unit, unitIndex),
     'lesson-title': lesson.heading, opening: lesson.opening, 'lab-title': lesson.labTitle,
     instructions: lesson.instructions, caption: lesson.caption,
     'takeaway-title': lesson.takeaway[0], takeaway: lesson.takeaway[1]
   };
   for (const [id, value] of Object.entries(labels)) element(id).textContent = value;
-  course.forEach((item, index) => element('unit-links').append(link(item, (index + 1) + '. ' + item.title)));
+  course.forEach((item, index) => element('unit-links').append(link(item, (index + 1) + '레슨 · ' + item.title)));
   units.forEach((entry, index) => {
     if (entry === unit) return;
-    const anchor = link(entry.entry || entry.lessons[0], (index + 1) + '단원 · ' + entry.title);
+    const anchor = link(entry.entry || entry.lessons[0], unitLabel(entry, index));
     anchor.href += '#unit';
     element('unit-links').append(anchor);
   });
   const next = units[unitIndex + 1];
   if (course[position + 1]) element('next-link').append(link(course[position + 1], '다음 레슨 · ' + course[position + 1].title + ' →'));
-  else if (next) element('next-link').append(link(next.lessons[0], '다음 단원 · ' + next.title + ' →'));
+  else if (next) element('next-link').append(link(next.lessons[0], '다음 단원 · ' + unitLabel(next, unitIndex + 1) + ' →'));
   else {
     const end = document.createElement('a');
     end.className = 'button';
