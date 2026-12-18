@@ -152,3 +152,97 @@ addStudy(spikeId,['Resting Membrane Potential을 만드는 조건을 설명하�
  ['Absolute refractory period에 두 번째 spike가 어려운 이유는?','필요한 Na⁺ channels가 아직 회복되지 않았어요.',['Na⁺가 세포에서 모두 없어졌어요.','K⁺가 영구히 막혀요.','Myelin이 모두 사라졌어요.'],'Inactivated 채널은 활성화할 수 있는 상태로 돌아와야 해요.'],
  ['더 강한 지속 자극을 전달하는 흔한 방식은?','일정 시간에 spike가 더 자주 생겨요.',['각 spike의 높이가 자극 크기만큼 계속 커져요.','모든 spike가 영구히 멈춰요.','신호가 항상 반대로 전달돼요.'],'Spike의 높이와 발생 빈도를 구분해요.']
 ]);
+
+const synapseId = 'neu-101-chemical-synapse';
+neuroUnits.push({
+  id:'neu-101-synapse', title:'3단원 · Synapse와 Neurotransmission',
+  lessons:[{
+    id:synapseId, theme:'chemical-synapse', title:'뉴런 사이의 틈을 신호는 어떻게 건널까?',
+    heading:'Action Potential에서 Postsynaptic Response까지',
+    intro:'Action Potential이 axon 끝에 도착하면 다음 세포에서는 어떤 일이 생길까요? Chemical synapse를 따라가며 신호가 건너가고, 다른 입력과 합쳐지고, 끝나는 과정을 살펴봐요.',
+    opening:'', notes:[], labTitle:'Chemical Synapse · 한 신호의 네 단계',
+    instructions:'버튼을 눌러 Ca²⁺가 들어오는 곳, neurotransmitter가 이동하는 곳, receptor가 반응하는 곳을 차례로 확인해요.',
+    axis:'Presynaptic terminal에서 postsynaptic cell까지', max:4,
+    states:[
+      {label:'1. Ca²⁺ entry', detail:'Action Potential이 presynaptic terminal을 depolarize하면 voltage-gated Ca²⁺ channels가 열려 Ca²⁺가 terminal 안으로 들어와요.', values:[0]},
+      {label:'2. Vesicle fusion', detail:'Ca²⁺가 증가하면 synaptic vesicles가 presynaptic membrane과 융합해 neurotransmitter를 synaptic cleft로 내보내요.', values:[1]},
+      {label:'3. Receptor binding', detail:'Neurotransmitter가 postsynaptic receptor에 결합해 다음 세포의 반응을 바꿔요. 그림은 ion channel이 열리는 예예요.', values:[2]},
+      {label:'4. Clearance', detail:'이 예에서는 transporter가 neurotransmitter를 terminal로 다시 가져가요. 다른 synapses에서는 효소 분해나 확산도 중요해요.', values:[3]}
+    ],
+    caption:'한 chemical synapse를 단순화한 그림이에요. 화살표는 선택한 단계에서 이동하는 방향을 보여 줘요.',
+    sources:[['OpenStax · Communication Between Neurons','https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons']],
+    takeaway:['기억할 것','Chemical synapse에서는 Ca²⁺가 release를 촉발하고, 다음 세포의 receptor가 그 신호에 대한 반응을 정해요.'],
+    questions:[]
+  }]
+});
+
+function drawSynapse(ctx, [step]) {
+  ctx.fillStyle = '#11223a';
+  ctx.fillRect(0, 0, 430, 280);
+  ctx.fillStyle = '#254768';
+  ctx.fillRect(40, 36, 350, 91);
+  ctx.fillStyle = '#27565d';
+  ctx.fillRect(40, 196, 350, 57);
+  ctx.fillStyle = '#ecf5ff';
+  ctx.font = '14px system-ui';
+  ctx.fillText('Presynaptic terminal', 51, 58);
+  ctx.fillText('Synaptic cleft', 51, 162);
+  ctx.fillText('Postsynaptic cell', 51, 231);
+
+  ctx.fillStyle = '#8cbcff';
+  ctx.fillRect(141, 119, 21, 16);
+  ctx.fillStyle = '#8de4d4';
+  ctx.fillRect(246, 189, 23, 16);
+  ctx.fillStyle = '#f7c38c';
+  ctx.fillRect(322, 119, 21, 16);
+
+  ctx.strokeStyle = '#aac0d9';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(238, step === 1 ? 113 : 91, 13, 0, 2 * Math.PI);
+  ctx.stroke();
+
+  const motions = [
+    [151, 150, 91, 'Ca²⁺'],
+    [238, 125, 173, 'Release'],
+    [258, 166, 194, 'Binding'],
+    [333, 168, 104, 'Reuptake']
+  ];
+  const [x, start, end, label] = motions[step];
+  ctx.strokeStyle = '#ffd176';
+  ctx.fillStyle = '#ffd176';
+  ctx.lineWidth = 3;
+  const head = end - Math.sign(end - start) * 9;
+  ctx.beginPath();
+  ctx.moveTo(x, start);
+  ctx.lineTo(x, end);
+  ctx.lineTo(x - 5, head);
+  ctx.moveTo(x, end);
+  ctx.lineTo(x + 5, head);
+  ctx.stroke();
+  ctx.fillText(label, step === 3 ? x - 84 : x + 10, (start + end) / 2);
+}
+
+addStudy(synapseId,['Chemical synapse의 순서를 설명하고, 여러 postsynaptic inputs가 다음 Action Potential에 미치는 영향을 예측한다.'],[
+ ['1. 한 뉴런의 끝과 다음 세포의 시작','신호를 보내는 쪽을 presynaptic cell, 받는 쪽을 postsynaptic cell이라고 해요. Chemical synapse에는 두 세포의 막 사이에 아주 좁은 synaptic cleft가 있어요. 이 틈을 건너는 것은 presynaptic Action Potential 자체가 아니라 세포가 내보낸 neurotransmitter예요.',
+  '받는 세포는 뉴런일 수도 있고 muscle cell일 수도 있어요. Electrical synapse에서는 gap junction으로 두 세포가 연결되어 전류가 직접 흐를 수 있어요. 이 레슨의 그림과 실습은 chemical synapse를 다뤄요.'],
+ ['2. Ca²⁺가 전기 신호를 release로 바꾼다','Action Potential이 axon terminal에 도착하면 막 전압이 변하고 voltage-gated Ca²⁺ channels가 열려요. Ca²⁺가 terminal 안으로 들어오면 neurotransmitter를 담고 있던 synaptic vesicles가 막에 융합할 가능성이 높아져요. Vesicle 속 물질이 cleft에 풀려 나오는 과정을 exocytosis라고 해요.',
+  '2단원의 Na⁺는 axon에서 spike가 빠르게 올라가는 과정과 연결하고, 이 단원의 terminal에 들어오는 Ca²⁺는 transmitter release와 연결해요. 예를 들어 Ca²⁺ 유입이 크게 줄면 terminal에 spike가 도착해도 방출이 줄 수 있어요.'],
+ ['3. 같은 neurotransmitter라도 receptor에 따라 반응이 달라진다','Neurotransmitter는 틈을 확산해 postsynaptic receptor에 결합해요. Ionotropic receptor는 결합에 반응하는 ion channel이어서 빠르게 전류를 바꿀 수 있어요. Metabotropic receptor는 세포 안 신호 전달을 거쳐 ion channels나 다른 세포 기능에 영향을 주며, 반응이 더 느리게 시작하거나 더 오래 갈 수 있어요.',
+  '예를 들어 acetylcholine은 skeletal muscle의 nicotinic receptor에서 빠르게 ion channel을 열어요. 다른 조직에 있는 muscarinic receptor에는 세포 내부 신호 전달을 통해 작용해요. 이름이 같은 neurotransmitter라도 어떤 receptor가 받는지 확인해야 반응을 예측할 수 있어요.'],
+ ['4. EPSP와 IPSP를 동시에 받으면','EPSP는 excitatory postsynaptic potential이에요. 예를 들어 양이온이 들어와 막이 덜 음수가 되면 threshold에 가까워져요. IPSP는 inhibitory postsynaptic potential이에요. 막 전압을 더 낮추는 경우도 있고, 막을 통과하는 전류가 쉬워져 동시에 들어온 excitatory input의 효과를 줄이는 경우도 있어요.',
+  '두 입력을 받았다고 꼭 spike가 생기지는 않아요. Axon initial segment 쪽에 전달된 여러 입력의 순 효과가 threshold에 닿아야 해요. EPSP 한 번의 크기와 전체 Action Potential의 크기는 서로 다른 값이에요.'],
+ ['5. 가까이 들어온 입력은 합쳐질 수 있다','한 synapse에서 EPSP가 짧은 간격으로 반복되면 앞 반응이 사라지기 전에 뒤 반응이 겹쳐요. 이를 temporal summation이라고 해요. 여러 synapses에서 비슷한 시각에 들어온 입력이 합쳐지는 것은 spatial summation이에요.',
+  '단순 예제에서 resting voltage가 −70 mV, threshold가 −55 mV예요. axon initial segment에서 +8 mV 효과 두 개가 완전히 겹친다면 −54 mV까지 올라가요. 같은 순간 −4 mV 효과도 더하는 단순 모형에서는 −58 mV예요. 실제 뉴런에서는 입력 위치, 간격, channel 상태 때문에 결과가 단순 덧셈과 다를 수 있어요.'],
+ ['6. 신호를 멈춰야 다음 신호가 구별된다','Synaptic cleft의 neurotransmitter는 transporter에 의해 presynaptic cell이나 주변 glia로 들어갈 수 있어요. 이를 reuptake라고 해요. 일부는 효소에 의해 분해되거나 cleft 밖으로 확산돼요. 예를 들어 acetylcholinesterase는 acetylcholine을 분해해 신호를 끝내는 데 기여해요.',
+  '신호의 어느 단계가 달라졌는지 알아보려면 presynaptic spike, release, postsynaptic response를 따로 생각해요. Spike와 release가 평소와 같지만 postsynaptic response가 작다면 receptor나 다음 세포의 조건을 살펴볼 수 있어요. 반응이 더 오래 지속된다면 clearance가 달라졌는지도 후보로 남겨요.']
+],['같은 spike인데 다음 세포의 반응이 작아졌다면','Axon terminal에서 Action Potential은 그대로 기록되지만 Ca²⁺ 유입이 줄었어요. Neurotransmitter release와 postsynaptic response는 어떻게 변할까요? 어떤 기록을 더 보면 설명을 확인할 수 있나요?','Ca²⁺ 유입이 줄면 vesicle fusion과 transmitter release가 줄 가능성이 있어요. Receptor 조건이 같다면 postsynaptic response도 작아질 수 있어요. Cleft로 방출된 양을 비교하고, 다음 세포가 같은 양의 neurotransmitter를 받았을 때도 평소처럼 반응하는지 확인하면 release와 receptor 효과를 구분할 수 있어요.'],[
+ ['Chemical synapse의 cleft를 건너는 것은?','Neurotransmitter',['Axon 전체','Synaptic vesicle 전체','Presynaptic Action Potential 자체'],'방출된 물질이 cleft를 확산해요.'],
+ ['Terminal에서 vesicle fusion을 촉발하는 변화는?','Ca²⁺ 유입 증가',['K⁺ 농도가 영구히 같아짐','Postsynaptic nucleus 이동','Myelin 용해'],'Voltage-gated Ca²⁺ channels가 terminal에서 열려요.'],
+ ['Ionotropic receptor의 빠른 효과는?','Neurotransmitter 결합으로 ion channel이 열리거나 조절돼요.',['DNA가 늘어나요.','Axon 길이가 늘어나요.','모든 반응이 수 시간 뒤 시작돼요.'],'Receptor 자체가 ligand-gated ion channel이에요.'],
+ ['같은 neurotransmitter가 서로 다른 효과를 내는 이유는?','Receptor와 받는 세포의 조건이 다를 수 있어요.',['같은 물질은 항상 똑같은 세포 반응을 내요.','Cleft가 없어져요.','Neurotransmitter가 곧 Action Potential이에요.'],'신호를 받은 쪽의 receptor를 확인해요.'],
+ ['한 synapse의 짧은 간격 입력이 겹치면?','Temporal summation',['Spatial summation만','Reuptake','Action Potential의 역전'],'앞 반응이 사라지기 전에 뒤 반응이 겹쳐요.'],
+ ['−70 mV에서 +8, +8, −4 mV가 단순히 더해지면?','−58 mV로 예시 threshold −55 mV에 못 미쳐요.',['−54 mV로 threshold를 넘어요.','−82 mV가 돼요.','−55 mV에 정확히 도달해요.'],'두 excitatory 효과의 합은 +16 mV이고 inhibitory 효과를 더하면 +12 mV예요.'],
+ ['Reuptake는 어떤 과정인가요?','Transporter가 방출된 neurotransmitter를 세포 쪽으로 가져와요.',['Vesicle이 cleft 전체를 가로질러요.','Presynaptic spike가 강해져요.','Receptor가 DNA를 복제해요.'],'Cleft에서 transmitter가 제거되는 경로 중 하나예요.'],
+ ['Spike와 release는 같은데 postsynaptic response만 작아졌다면?','Postsynaptic receptor와 세포 상태를 점검해요.',['Spike가 도착하지 않았다고 결론 내요.','Ca²⁺ 유입이 반드시 0이라고 결론 내요.','모든 chemical synapse가 electrical synapse로 바뀌었어요.'],'이미 정상인 단계와 달라진 단계를 구분해요.']
+]);
