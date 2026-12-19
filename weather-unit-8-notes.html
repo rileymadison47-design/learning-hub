@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meteorology Unit 8 Board Notes · Verifying a Forecast</title>
 <link rel="stylesheet" href="style.css?v=2">
-<link rel="stylesheet" href="board-notes.css?v=1">
+<link rel="stylesheet" href="board-notes.css?v=2">
 </head>
 <body>
 <header class="mast"><a href="index.html">Personal Learning Hub</a><nav aria-label="Learning menu"><a href="weather.html?lesson=forecast-errors#unit">Unit 8 Lessons</a></nav></header>
@@ -18,26 +18,43 @@
 <article>
 <h2><a href="weather.html?lesson=forecast-errors">1 · Forecast Error and Bias</a></h2>
 <p><strong class="board-blue">Signed error · Mean absolute error</strong></p>
-<p>With error defined as forecast − observation, positive values indicate overprediction. Averaging signed errors estimates bias. Averaging absolute errors measures typical error magnitude.</p>
-<p class="board-red">Errors of +3°C and −3°C give zero mean bias but a mean absolute error of 3°C.</p>
+<ul class="board-points">
+<li>Signed error = forecast − observation</li>
+<li>Bias = mean signed error</li>
+<li>Mean absolute error = mean of the error magnitudes</li>
+<li class="board-red">+3°C and −3°C → bias 0°C, mean absolute error 3°C</li>
+</ul>
 </article>
 <article>
 <h2><a href="weather.html?lesson=rain-table">2 · Hits, Misses and False Alarms</a></h2>
 <p><strong class="board-blue">Contingency table</strong></p>
-<p>A hit is a forecast event that occurs; a miss is an unforecast event that occurs. A false alarm is a forecast event that does not occur. A correct negative has neither.</p>
-<p class="board-red">Probability of detection = hits ÷ (hits + misses). False alarm ratio = false alarms ÷ (hits + false alarms).</p>
+<ul class="board-points">
+<li>Hit: forecast yes, observed yes</li>
+<li>Miss: forecast no, observed yes</li>
+<li>False alarm: forecast yes, observed no</li>
+<li>Correct negative: forecast no, observed no</li>
+<li class="board-red">Detection = hits ÷ (hits + misses); false alarm ratio = false alarms ÷ (hits + false alarms)</li>
+</ul>
 </article>
 <article>
 <h2><a href="weather.html?lesson=probability-score">3 · Probability Forecasts and the Brier Score</a></h2>
 <p><strong class="board-blue">Squared probability error</strong></p>
-<p>Use a probability between 0 and 1. For one forecast, square the difference between the probability and the observed outcome, coded 1 for occurrence or 0 otherwise.</p>
-<p class="board-red">A 70% forecast scores 0.09 if rain occurs and 0.49 if it does not. Average across cases. Lower is better.</p>
+<ul class="board-points">
+<li>One-event score = (probability − outcome)²</li>
+<li>Outcome: 1 if event occurs, 0 otherwise</li>
+<li>70% forecast → 0.09 if rain occurs, 0.49 if it doesn’t</li>
+<li class="board-red">Average across cases; lower is better</li>
+</ul>
 </article>
 <article>
 <h2><a href="weather.html?lesson=forecast-audit">4 · Case Study: Reviewing a Late Rain Band</a></h2>
 <p><strong class="board-blue">Occurrence error · Timing error</strong></p>
-<p>If rain is forecast for 15:00 and arrives at 17:00, a daily occurrence forecast may be correct while the arrival forecast is two hours early.</p>
-<p class="board-red">Pick a verification window that matches the decision, then use the radar loop to identify what moved or developed differently.</p>
+<ul class="board-points">
+<li>Rain forecast at 15:00, observed at 17:00 → 2 h late</li>
+<li>Daily occurrence can be correct even when timing is off</li>
+<li>Choose a window that matches the decision</li>
+<li class="board-red">Review radar to see what moved or developed differently</li>
+</ul>
 </article>
 </div>
 <p class="board-sequence"><mark>Verify timing and occurrence separately. Name the metric and its denominator.</mark></p>

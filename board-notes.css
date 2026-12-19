@@ -58,3 +58,10 @@
   .unit-board-sheet .board-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8pt 14pt; margin: 8pt 0; }
   .unit-board-sheet .board-columns h2 { font-size: 11pt; }
 }
+
+.board-points {
+  margin: .35rem 0 .75rem;
+  padding-inline-start: 1.2em;
+}
+
+.board-points li + li { margin-top: .2em; }
