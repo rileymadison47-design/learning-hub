@@ -413,3 +413,78 @@ addStudy(motorId,['Feedforward, sensory feedback, online correction과 motor ada
  ['빠른 동작에서 미리 준비하는 것이 중요한 이유는?','Feedback을 받아 힘을 조절하는 데 시간이 걸려요.',['Feedback은 언제나 즉시 도착해요.','감각 신호는 늘 근육에서 시작해요.','모든 동작은 결과가 나온 뒤 시작해요.'],'초기 동작에는 이전 경험과 예상이 중요해요.'],
  ['무게가 초기 명령을 바꿨는지 비교하려면?','표면과 손잡이를 같게 하고 무게만 바꿔 움직이기 전 힘을 비교해요.',['컵의 색과 손잡이와 무게를 같이 바꿔요.','동작 뒤의 위치만 기록해요.','한 번의 기록으로 원인을 확정해요.'],'바꾼 조건과 측정 시점을 통제해요.']
 ]);
+
+const memoryId = 'neu-101-memory-plasticity';
+neuroUnits.push({
+  id:'neu-101-memory', title:'6단원 · Learning, Memory와 Plasticity',
+  lessons:[{
+    id:memoryId, theme:'memory-plasticity', title:'연습한 내용은 어떻게 기억으로 남을까?',
+    heading:'Learning, Memory와 Synaptic Plasticity',
+    intro:'오늘 노트를 읽을 때는 익숙했는데 내일 설명하려니 막힐 수 있어요. 기억을 만드는 과정과, 경험 뒤 synapse의 반응이 달라질 수 있는 원리를 연결해 봐요.',
+    opening:'', notes:[], labTitle:'같은 Test Input, 달라진 Synaptic Response',
+    instructions:'세 장면에서 Test Input은 같아요. 오른쪽의 Response를 비교하고, 어느 쪽이 바뀌었는지 먼저 설명해 보세요.',
+    axis:'Relative Response', max:160,
+    states:[
+      {label:'Baseline', detail:'기준 반응을 100%로 정했어요. 이후에도 같은 Test Input을 써요.', values:[100]},
+      {label:'After LTP', detail:'같은 입력에 반응이 140%예요. 이 예에서는 baseline보다 40% 더 커요.', values:[140]},
+      {label:'After LTD', detail:'같은 입력에 반응이 65%예요. 이 예에서는 baseline보다 35% 더 작아요.', values:[65]}
+    ],
+    caption:'Baseline, LTP, LTD의 가상 비교예요. 세 장면은 한 실험의 시간 순서가 아니며, 막대는 시냅스 반응을 나타내요.',
+    sources:[['OpenStax · Learning and Memory','https://openstax.org/books/introduction-behavioral-neuroscience/pages/18-section-summary'],['OpenStax · Synaptic Mechanisms of Long-Term Memory','https://openstax.org/books/introduction-behavioral-neuroscience/pages/18-4-synaptic-mechanisms-of-long-term-memory']],
+    takeaway:['기억할 것','Learning은 경험에 따른 변화이고, Memory는 그 변화가 이후에도 쓰이는 방식이에요. Synaptic Plasticity는 이를 뒷받침하는 여러 신경 기전 중 하나예요.'],
+    questions:[]
+  }]
+});
+
+function drawMemoryPlasticity(ctx, [response]) {
+  const start = 175;
+  const scale = 1.4;
+  ctx.fillStyle = '#11223a';
+  ctx.fillRect(0, 0, 430, 280);
+  ctx.font = '15px system-ui';
+  ctx.fillStyle = '#edf5ff';
+  ctx.fillText('Test input', 35, 92);
+  ctx.fillText('Response', 35, 181);
+  ctx.fillStyle = '#9bbdff';
+  ctx.fillRect(start, 72, 74, 28);
+  ctx.fillStyle = '#87e1d1';
+  ctx.fillRect(start, 161, response * scale, 28);
+  ctx.fillStyle = '#edf5ff';
+  ctx.fillText('Same input', start, 58);
+  ctx.fillText(response + '%', start + response * scale - 31, 149);
+  const baseline = start + 100 * scale;
+  ctx.strokeStyle = '#ffd176';
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath();
+  ctx.moveTo(baseline, 155);
+  ctx.lineTo(baseline, 201);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.font = '13px system-ui';
+  ctx.fillText('Baseline 100%', baseline - 42, 223);
+  ctx.fillText('Response normalized to baseline', start, 254);
+}
+
+addStudy(memoryId,['Encoding, Consolidation, Retrieval을 구분하고, 같은 Test Input에서 나타나는 LTP와 LTD를 해석한다.'],[
+ ['1. 오늘 잘하는 것과 내일 기억하는 것','Learning은 경험이나 연습에 따라 지식이나 행동이 비교적 지속적으로 바뀌는 과정이에요. 연습 중에 같은 문제를 연달아 풀면 방금 본 풀이가 남아 있어 빠르게 답할 수 있어요. 다음 날 풀이를 가리고 새 예시에 설명을 적용해 보면 기억이 얼마나 남았는지 더 잘 알 수 있어요.',
+  'Memory는 과거 경험이 이후 생각과 행동에 영향을 줄 수 있게 정보를 유지하고 사용하는 능력이에요. 피곤함, 힌트, 문제 형식도 지금의 Performance에 영향을 주므로 한 번의 점수만으로 Learning의 정도를 판단하기는 어려워요.'],
+ ['2. Encoding, Consolidation, Retrieval','Encoding은 본 정보를 나중에 쓸 수 있는 형태로 처리하는 과정이에요. 예를 들어 “Ca²⁺ entry”를 글자로만 읽는 것보다, Ca²⁺가 들어온 뒤 vesicle이 왜 release하는지 자기 말로 설명하면 의미를 연결해 기억할 수 있어요.',
+  'Consolidation은 새 기억이 시간이 지나며 더 안정되는 과정이에요. 수면이 이 과정에 도움을 줄 수 있어요. Retrieval은 나중에 기억을 불러오는 과정이에요. 익숙한 단어를 보고 알아보는 Recognition과, 보지 않고 떠올리는 Recall은 요구하는 것이 달라요.'],
+ ['3. 기억의 종류와 Hippocampus','Working Memory는 전화번호를 잠시 머릿속에 두거나 숫자를 계산하는 동안 정보를 유지하고 다루는 데 쓰여요. 오래 남는 기억 중 Declarative Memory는 말로 표현할 수 있는 사건이나 사실을 포함해요. Procedural Memory는 자전거 타기처럼 연습을 통해 익히는 기술에 관여해요.',
+  'Hippocampus는 새 사건 기억의 형성과 시간·장소 같은 단서를 연결하는 데 중요해요. 기술과 습관에는 Basal Ganglia와 Cerebellum을 포함한 여러 회로가 기여해요. 한 가지 행동도 여러 기억 과정이 함께 쓰일 수 있어요. 배구의 규칙을 말하는 것과 공을 받아 넘기는 기술을 예로 구분해 보세요.'],
+ ['4. Synaptic Plasticity · 같은 입력에도 반응이 달라질 수 있다','3단원에서 같은 신호라도 receptor와 세포 상태에 따라 반응이 달랐어요. Synaptic Plasticity는 이전 활동에 따라 synapse가 신호를 전달하는 강도가 달라지는 성질이에요. 실험에서는 같은 Test Input을 주고 postsynaptic response를 전후에 재면 반응이 얼마나 달라졌는지 볼 수 있어요.',
+  '예를 들어 처음 반응이 2 mV였고 나중에는 2.8 mV라면 baseline 대비 140%예요. 1.3 mV라면 65%예요. 이때 바뀐 값은 postsynaptic response이며, 그림만으로 presynaptic release와 postsynaptic receptor 중 어느 쪽이 변했는지 확정할 수는 없어요.'],
+ ['5. LTP와 LTD · 강화와 약화가 둘 다 필요하다','LTP(Long-Term Potentiation)는 synaptic response가 오래 증가하는 변화이고, LTD(Long-Term Depression)는 오래 감소하는 변화예요. 실제 실험에서는 시간을 두고 다시 측정해 변화가 지속되는지 봐요. 자극 직후 잠깐 큰 반응 하나를 봤다고 LTP라고 결론 내리기에는 부족해요.',
+  'Hippocampus의 일부 synapses에서는 적절한 활동이 반복될 때 NMDA receptor를 통해 Ca²⁺가 들어오고, 이후 AMPA receptors가 막에서 늘어나 같은 glutamate 입력에 더 크게 반응하는 예가 있어요. 다른 활동 조건에서는 AMPA receptors가 줄고 반응이 작아질 수도 있어요. 기억 하나와 synapse 하나를 일대일로 대응시키기보다는, 여러 synapses가 바뀌는 회로 수준까지 생각해요.'],
+ ['6. 공부한 뒤 직접 확인하기','예를 들어 6개의 개념을 공부한 직후에는 노트를 덮고 각각을 한 문장으로 설명해 봐요. 다음 날에는 순서를 섞어 다시 설명하고, 정의를 말하는 문제와 새 상황에 적용하는 문제를 구분해서 기록해요. 같은 길이의 복습 시간을 두고 Recall과 적용 결과를 따로 보면 무엇을 다시 공부할지 분명해져요.',
+  '두 방법을 비교하고 싶다면 주제 난이도, 공부 시간과 시험 지연 시간을 비슷하게 맞춰요. 한쪽은 읽고 다른 쪽은 읽은 뒤 기억을 꺼내 보는 방식으로 연습할 수 있어요. 이 비교에서 알 수 있는 것은 본인의 수행 차이예요. 어느 사람의 synapse가 얼마나 바뀌었는지는 별도의 기록이 필요해요.']
+],['시험 점수와 Synaptic Response를 함께 해석하기','어제 공부한 내용을 오늘 힌트 없이 설명할 수 있었어요. 별도의 가상 실험에서는 같은 Test Input에 2 mV였던 반응이 2.8 mV로 증가해 30분 뒤에도 유지됐어요. 각각 어떤 근거를 주며, 둘을 바로 같은 원인으로 연결할 수 있을까요?','첫 결과는 지연 뒤에도 내용을 Retrieval할 수 있었다는 행동 근거예요. 두 번째는 같은 입력에 반응이 baseline의 140%로 지속된 예라 LTP와 맞아요. 두 관찰만으로 공부한 기억이 바로 그 synapse에서 생겼다고 특정할 수는 없어요.'],[
+ ['오늘 연습 결과만으로 내일 기억을 예측하기 어려운 이유는?','힌트와 방금 풀이한 경험이 지금의 Performance에 영향을 줘요.',['오늘 Performance는 언제나 장기 기억과 같아요.','연습 중에는 Encoding이 일어나지 않아요.','시간을 두고 확인할 필요가 없어요.'],'조건을 맞춰 나중에 다시 확인해요.'],
+ ['처음 본 정보를 의미와 연결해 처리하는 것은?','Encoding',['Retrieval','Reuptake','Repolarization'],'새 정보를 나중에 쓸 수 있게 처리해요.'],
+ ['노트를 덮고 정의를 떠올리는 것은?','Recall을 이용한 Retrieval',['Recognition만','Consolidation만','Temporal summation'],'힌트 없이 기억을 꺼내는 과제예요.'],
+ ['자전거를 타는 기술에 특히 필요한 기억은?','Procedural Memory',['Working Memory만','사건의 날짜만 기억하는 능력','Sensory adaptation'],'배운 기술을 행동으로 보여 주는 예예요.'],
+ ['같은 입력에 2 mV에서 2.8 mV가 되었다면?','Baseline의 140%예요.',['Baseline의 40%예요.','Baseline의 200%예요.','Baseline보다 작아요.'],'2.8을 2로 나누고 100%를 곱해요.'],
+ ['LTP와 맞는 결과는?','같은 Test Input에서 더 큰 반응이 시간이 지난 뒤에도 유지돼요.',['더 강한 Test Input에 당장 큰 반응이 나와요.','반응이 계속 약해져요.','한 번도 baseline을 재지 않았어요.'],'입력을 맞추고 변화의 지속 여부를 확인해요.'],
+ ['LTD와 맞는 결과는?','같은 입력에서 나타난 작은 반응이 지속돼요.',['반응이 잠깐 증가해요.','입력을 두 배로 바꾼 뒤 반응을 재요.','행동을 한 번 더 연습했어요.'],'LTD는 오래 지속되는 synaptic weakening이에요.'],
+ ['공부한 뒤 점수가 올랐다면 어디까지 말할 수 있나요?','기록한 조건에서 Performance가 좋아졌어요.',['특정 synapse의 receptor 개수를 확정해요.','Hippocampus가 모든 기억을 저장한다고 결론 내요.','모든 synapse에서 LTP가 일어났어요.'],'행동 자료와 세포 자료가 각각 뒷받침하는 결론을 구분해요.']
+]);
