@@ -85,12 +85,21 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   };
   for (const [id, value] of Object.entries(labels)) element(id).textContent = value;
   course.forEach((item, index) => element('unit-links').append(link(item, (index + 1) + '레슨 · ' + item.title)));
-  units.forEach((entry, index) => {
-    if (entry === unit) return;
-    const anchor = link(entry.entry || entry.lessons[0], unitLabel(entry, index));
-    anchor.href += '#unit';
-    element('unit-links').append(anchor);
-  });
+  const unitNavigation = element('course-unit-links');
+  for (const [index, entry] of units.entries()) {
+    const row = document.createElement('li');
+    if (entry === unit) {
+      row.textContent = unitLabel(entry, index) + ' · 현재 단원';
+      row.setAttribute('aria-current', 'true');
+    } else {
+      const anchor = link(entry.entry || entry.lessons[0], unitLabel(entry, index));
+      anchor.className = '';
+      anchor.href += '#unit';
+      row.append(anchor);
+    }
+    unitNavigation.append(row);
+  }
+  element('course-unit-count').textContent = '전체 단원 보기 (' + units.length + '단원)';
   const next = units[unitIndex + 1];
   if (course[position + 1]) element('next-link').append(link(course[position + 1], '다음 레슨 · ' + course[position + 1].title + ' →'));
   else if (next) element('next-link').append(link(next.lessons[0], '다음 단원 · ' + unitLabel(next, unitIndex + 1) + ' →'));
