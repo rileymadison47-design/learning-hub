@@ -59,7 +59,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const course = unit.lessons;
   const unitId = unit.id;
   const unitBoard = element('unit-board');
-  if (unitBoard && ['surface-weather', 'convection', 'forecast', 'synthesis', 'hazards', 'climate', 'forecast-practice', 'forecast-review'].includes(unitId)) {
+  if (unitBoard) {
     const boardLink = unitBoard.querySelector('a');
     boardLink.href = 'weather-unit-' + (unitIndex + 1) + '-notes.html';
     boardLink.textContent = (unitIndex + 1) + '단원 판서 노트';
