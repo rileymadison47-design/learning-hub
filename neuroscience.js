@@ -488,3 +488,97 @@ addStudy(memoryId,['Encoding, Consolidation, Retrieval을 구분하고, 같은 T
  ['LTD와 맞는 결과는?','같은 입력에서 나타난 작은 반응이 지속돼요.',['반응이 잠깐 증가해요.','입력을 두 배로 바꾼 뒤 반응을 재요.','행동을 한 번 더 연습했어요.'],'LTD는 오래 지속되는 synaptic weakening이에요.'],
  ['공부한 뒤 점수가 올랐다면 어디까지 말할 수 있나요?','기록한 조건에서 Performance가 좋아졌어요.',['특정 synapse의 receptor 개수를 확정해요.','Hippocampus가 모든 기억을 저장한다고 결론 내요.','모든 synapse에서 LTP가 일어났어요.'],'행동 자료와 세포 자료가 각각 뒷받침하는 결론을 구분해요.']
 ]);
+
+const evidenceId = 'neu-101-experimental-evidence';
+const evidenceCases = [
+  {comparison:[100,102,101], paired:[100,137,132]},
+  {comparison:[100,131,128], paired:[100,137,132]},
+  {comparison:null, paired:[100,137,132]}
+];
+neuroUnits.push({
+  id:'neu-101-evidence', title:'7단원 · Experiments와 Data Interpretation',
+  lessons:[{
+    id:evidenceId, theme:'experimental-evidence', title:'이 그래프로 어디까지 결론 내릴 수 있을까?',
+    heading:'Synaptic Response를 비교하고 결론의 범위 정하기',
+    intro:'6단원에서 같은 입력에 synapse가 더 크게 반응하는 모습을 봤어요. 이번에는 두 조건을 비교하면서 같은 그래프도 어떤 정보가 있느냐에 따라 다르게 해석되는 이유를 살펴봐요.',
+    opening:'', notes:[], labTitle:'같은 증가, 서로 다른 근거',
+    instructions:'세 장면의 주황색 선은 같아요. 청록색 Comparison 선이 추가되거나 빠질 때 결론이 어떻게 달라지는지 먼저 적어 보세요.',
+    axis:'Response (% of baseline)', max:160,
+    states:[
+      {label:'A · Stable comparison', detail:'30분 뒤 Paired stimulation은 132%, Comparison은 101%예요. 두 조건의 변화량 차이는 31 percentage points예요.', values:[0]},
+      {label:'B · Both increase', detail:'두 조건 모두 증가했어요. 30분 뒤 132%와 128%의 차이 4 percentage points만으로 효과를 확정하기는 어려워요.', values:[1]},
+      {label:'C · No comparison', detail:'Comparison 자료가 없어요. 32% 증가를 읽을 수 있지만, Paired stimulation 때문에 증가했는지는 이 기록만으로 구분하기 어려워요.', values:[2]}
+    ],
+    caption:'가상 평균값이에요. 각 선은 자기 조건의 baseline을 100%로 두고 계산했어요. 0분과 후속 측정 사이의 선은 읽기 쉽게 연결한 것이며, 사이 모든 순간을 측정했다는 뜻은 아니에요.',
+    sources:[['OpenStax · Approaches to Research','https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research'],['OpenStax · Synaptic Mechanisms of Long-Term Memory','https://openstax.org/books/introduction-behavioral-neuroscience/pages/18-4-synaptic-mechanisms-of-long-term-memory']],
+    takeaway:['기억할 것','그래프에서 직접 읽은 관찰, 비교가 뒷받침하는 해석, 추가 실험이 필요한 설명을 구분해요.'],
+    questions:[]
+  }]
+});
+
+function drawExperimentalEvidence(ctx, [selected]) {
+  const {comparison, paired} = evidenceCases[selected];
+  const x = time => 68 + time * 10.7;
+  const y = response => 205 - (response - 80) * 2.32;
+  ctx.fillStyle = '#11223a';
+  ctx.fillRect(0, 0, 430, 280);
+  ctx.font = '13px system-ui';
+  ctx.fillStyle = '#edf5ff';
+  ctx.fillText('Response (% of baseline)', 18, 28);
+  for (const level of [80, 100, 120, 140]) {
+    ctx.fillStyle = level === 100 ? '#7d97b7' : '#395372';
+    ctx.fillRect(x(0), y(level), 321, 1);
+    ctx.fillStyle = '#edf5ff';
+    ctx.fillText(String(level), 31, y(level) + 4);
+  }
+  const times = [0, 10, 30];
+  ctx.textAlign = 'center';
+  for (const time of times) ctx.fillText(String(time), x(time), 224);
+  ctx.fillText('Time after baseline (min)', 228, 247);
+
+  const series = comparison ? [
+    {values:comparison, color:'#87e1d1', label:'Comparison', legendX:302, dashed:true},
+    {values:paired, color:'#ffd176', label:'Paired stimulation', legendX:129, dashed:false}
+  ] : [{values:paired, color:'#ffd176', label:'Paired stimulation', legendX:129, dashed:false}];
+  for (const {values, color, label, legendX, dashed} of series) {
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2;
+    ctx.setLineDash(dashed ? [5, 4] : []);
+    ctx.beginPath();
+    ctx.moveTo(x(times[0]), y(values[0]));
+    for (let index = 1; index < times.length; index++) ctx.lineTo(x(times[index]), y(values[index]));
+    ctx.stroke();
+    ctx.setLineDash([]);
+    for (let index = 0; index < times.length; index++) {
+      ctx.beginPath();
+      ctx.arc(x(times[index]), y(values[index]), 4, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+    ctx.fillText(label, legendX, 269);
+  }
+}
+
+addStudy(evidenceId,['Baseline과 Control Condition을 읽고, 데이터가 지지하는 결론을 정량적으로 쓰며, 추가 자료가 필요한 주장을 구분한다.'],[
+ ['1. 같은 Test Input으로 무엇을 잴까?','가상의 실험에서 Paired stimulation 조건에는 두 신호를 맞춰 반복해서 주고, Comparison 조건에는 그 절차를 생략해요. 두 조건 모두 처음과 나중에 같은 세기의 짧은 Test Input을 주고 postsynaptic response를 재요. 실험 절차와 반응을 확인하는 Test Input을 구분하세요.',
+  '연구 질문은 “Paired stimulation 이후 같은 입력에 대한 반응이 달라지는가?”예요. 바꾼 조건은 independent variable, 수치로 잰 response는 dependent variable이에요. 행동이나 기억 시험의 점수는 이 예제에서 측정한 값이 아니에요.'],
+ ['2. Baseline과 축부터 읽기','Baseline은 절차를 시작하기 전 기록이에요. 이 그래프에서는 각 조건의 baseline을 100%로 놓았어요. 예를 들어 2 mV가 2.64 mV가 되면 132% of baseline, 즉 처음보다 32% 큰 반응이에요. 두 조건이 모두 100으로 시작하더라도 원래 mV 값까지 같았다고 볼 수는 없어요.',
+  '가로축은 시간이 흐르는 방향이고 세로축은 원래 전압이 아닌 baseline에 대한 비율이에요. 세로축은 80%부터 시작하므로 선 사이의 높이가 곧 반응의 배수를 뜻하지 않아요. 선의 모양만 보지 말고 30분 점의 값을 직접 읽어요.'],
+ ['3. A · 안정적인 비교 조건이 있을 때','30분에서 Paired stimulation은 132%, Comparison은 101%예요. 처음 대비 변화량은 각각 +32와 +1 percentage points이고 두 변화량의 차이는 31 percentage points예요. 같은 기록 조건에서 한쪽에만 뚜렷한 증가가 있는 모양이에요.',
+  '두 조건의 차이가 Paired stimulation뿐이도록 배정하고 측정했다면, 이 결과는 그 절차가 반응 증가에 기여했다는 해석을 지지해요. 다만 평균만으로 효과의 정밀도나 반복 가능성까지 알 수는 없어요. 반응이 실제로 30분 뒤에도 컸다는 근거와 더 오래 유지된다는 주장을 구분해요.'],
+ ['4. B와 C · 같은 주황색 선에서 달라지는 결론','B에서도 Paired stimulation은 132%예요. 하지만 Comparison도 128%라 두 조건의 차이는 4 percentage points예요. 시간이 지나면서 전극 위치나 기록 상태가 달라지는 measurement drift 등 두 조건에 함께 영향을 줄 가능성을 검토해요. 그래프만으로 drift가 있었다고 확정할 수는 없어요.',
+  'C에서는 32% 증가를 보고할 수 있지만 비교 기록이 없어요. 이때는 시간이 지나며 원래 생겼을 변화를 직접 추정하기 어려워요. Cause에 관한 문장을 쓰려면 Control Condition이 어떤 대안 설명을 걸러주는지 먼저 말해 보세요.'],
+ ['5. 반복이라고 해서 모두 독립 자료는 아니다','한 synapse에 같은 Test Input을 열 번 줬다면 열 번의 기록은 그 synapse의 반응이 얼마나 안정적인지 보는 데 도움이 돼요. 여러 독립적인 준비에서 같은 결과가 반복됐는지는 또 다른 질문이에요. Sample Size를 읽을 때 무엇을 한 개로 셌는지 확인해요.',
+  '조건별 평균에 더해 각 독립 관측의 점, Sample Size, 변동을 보여 주는 값이 있으면 결과가 한두 기록에 좌우되는지 판단하기 쉬워요. Error Bar가 있다면 표준편차인지 신뢰구간인지 범례를 봐요. 이 예제에는 그런 정보가 없어서 평균선만으로 Statistical Significance를 판단할 수 없어요.'],
+ ['6. 결론을 세 문장으로 나눠 쓰기','첫 문장은 Observation이에요. 예를 들어 “A에서 30분 뒤 두 조건은 132%와 101%였다”라고 써요. 둘째는 Interpretation이에요. “다른 조건을 맞췄다면 Paired stimulation이 지속적인 증가를 만들었을 가능성을 지지한다”처럼 설계 전제를 포함해요.',
+  '셋째는 Limitation이에요. 이 데이터로는 presynaptic release가 늘었는지, postsynaptic receptor 반응이 변했는지, 실제 기억 수행이 좋아졌는지 고를 수 없어요. 각각을 묻는 질문에는 release나 receptor를 따로 확인하는 세포 실험, 또는 기억을 직접 시험하는 행동 자료가 필요해요.']
+],['32% 증가를 읽은 뒤 어디까지 주장할까?','장면 B에서 두 조건의 30분 값과 차이를 적어 보세요. “Paired stimulation을 받은 쪽 반응이 늘었다”, “그 절차 때문에 반응이 늘었다”, “AMPA receptors가 늘었다” 중 자료가 직접 지지하는 문장을 고르고, 나머지를 확인하는 데 필요한 정보를 하나씩 써 보세요.','B의 값은 132%와 128%로 4 percentage points 차이예요. 처음보다 반응이 늘었다는 관찰은 직접 보여요. 절차의 효과는 독립 반복과 변동 자료, 잘 맞춘 비교 조건을 더 봐야 해요. AMPA receptors가 늘었는지는 receptor를 별도로 측정해야 해요.'],[
+ ['이 실험의 dependent variable은?','기록한 postsynaptic response',['Paired stimulation 여부','관측자의 이름','아직 재지 않은 기억 점수'],'실험이 결과로 측정한 값이에요.'],
+ ['132% of baseline은 무엇을 뜻하나요?','처음보다 반응이 32% 컸어요.',['처음보다 132% 더 커졌어요.','132 mV를 측정했어요.','반응이 32% 줄었어요.'],'기준값은 100%예요.'],
+ ['A의 30분 값 132%와 101%의 차이는?','31 percentage points',['32 percentage points','233 percentage points','101 mV'],'두 비율 수치의 차이를 계산해요.'],
+ ['B에서 Comparison도 증가했다면 어떤 해석이 맞나요?','두 조건이 함께 변한 이유도 살펴야 해요.',['절차 하나가 원인이라고 확정해요.','오직 Paired stimulation 조건만 증가했어요.','반응이 전혀 변하지 않았어요.'],'두 조건 모두 증가했으므로 공통 변화 가능성을 봐요.'],
+ ['C에서 그래프가 직접 보여 주는 것은?','해당 기록에서 30분 반응이 baseline보다 컸어요.',['절차가 그 증가의 유일한 원인이에요.','반응이 영구히 유지돼요.','모든 참가자의 기억이 좋아졌어요.'],'비교가 없으면 관찰과 원인의 범위가 달라요.'],
+ ['한 synapse를 열 번 측정했다면?','한 synapse의 반복 측정과 독립 표본 수를 구분해요.',['독립 synapse 열 개를 측정한 거예요.','항상 모든 측정이 독립적이에요.','표본 단위는 알 필요가 없어요.'],'같은 준비를 여러 번 재는 것은 별개 준비를 반복하는 것과 달라요.'],
+ ['세 그래프로 Statistical Significance를 판단할 수 있나요?','평균 외에 표본과 변동, 분석 정보가 필요해요.',['선이 떨어져 보이면 항상 유의해요.','가로축이 시간이면 항상 유의해요.','100% 선을 넘기만 하면 유의해요.'],'그래프는 가상의 평균만 보여 줘요.'],
+ ['AMPA receptor 변화까지 주장하려면?','Receptor 변화나 기능을 구분해 재는 추가 자료가 필요해요.',['같은 평균선을 한 번 더 그려요.','축을 확대해 이미지를 키워요.','행동 결과 없이 기억이 생겼다고 적어요.'],'같은 synaptic response 변화도 여러 기전에서 나타날 수 있어요.']
+]);
