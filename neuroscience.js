@@ -246,3 +246,90 @@ addStudy(synapseId,['Chemical synapse의 순서를 설명하고, 여러 postsyna
  ['Reuptake는 어떤 과정인가요?','Transporter가 방출된 neurotransmitter를 세포 쪽으로 가져와요.',['Vesicle이 cleft 전체를 가로질러요.','Presynaptic spike가 강해져요.','Receptor가 DNA를 복제해요.'],'Cleft에서 transmitter가 제거되는 경로 중 하나예요.'],
  ['Spike와 release는 같은데 postsynaptic response만 작아졌다면?','Postsynaptic receptor와 세포 상태를 점검해요.',['Spike가 도착하지 않았다고 결론 내요.','Ca²⁺ 유입이 반드시 0이라고 결론 내요.','모든 chemical synapse가 electrical synapse로 바뀌었어요.'],'이미 정상인 단계와 달라진 단계를 구분해요.']
 ]);
+
+const sensoryId = 'neu-101-sensory-coding';
+const touchPatterns = [
+  {spikes:[0.3,0.65,1.05,1.45,1.85], stronger:false},
+  {spikes:[0.24,0.41,0.58,0.75,0.92,1.09,1.26,1.43,1.60,1.77,1.94], stronger:true},
+  {spikes:[0.24,0.35,0.48,1.95,2.03,2.14], stronger:true}
+];
+neuroUnits.push({
+  id:'neu-101-sensory', title:'4단원 · Sensory Coding',
+  lessons:[{
+    id:sensoryId, theme:'sensory-coding', title:'피부를 누르는 힘은 어떻게 신경 신호가 될까?',
+    heading:'Sensory Transduction에서 Spike Pattern까지',
+    intro:'같은 손끝을 약하게 누를 때, 세게 누를 때, 세게 누른 채로 가만히 있을 때의 기록을 비교해요.',
+    opening:'', notes:[], labTitle:'압력과 Spike Train 비교',
+    instructions:'세 장면에서 압력이 유지되는 동안 spike의 크기, 개수, 타이밍을 각각 비교해 보세요.',
+    axis:'Time (s)', max:3,
+    states:[
+      {label:'Weak pressure', detail:'압력을 유지하는 동안 spike가 드문드문 이어져요. 이 예에서는 5개예요.', values:[0]},
+      {label:'Stronger pressure', detail:'같은 관측 시간에 spike 11개가 생겨요. 그래프에서 개별 spike 높이는 같아요.', values:[1]},
+      {label:'Rapidly adapting response', detail:'같은 강한 압력에서 다른 sensory neuron의 예예요. 누르기 시작할 때와 뗄 때 spike가 몰려요.', values:[2]}
+    ],
+    caption:'가상 기록이에요. 위쪽은 피부에 준 압력, 아래쪽은 한 sensory neuron의 spike timing이에요. 실제 개수는 세포와 자극에 따라 달라요.',
+    sources:[['OpenStax · Sensory Processes','https://openstax.org/books/biology-2e/pages/36-1-sensory-processes'],['OpenStax · Sensory Perception','https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception']],
+    takeaway:['기억할 것','Sensory system은 어떤 경로가 활성화됐는지, 어떤 세포가 함께 반응했는지, spike가 언제 얼마나 자주 생겼는지를 이용해 자극의 특징을 전달해요.'],
+    questions:[]
+  }]
+});
+
+function drawTouchCoding(ctx, [selected]) {
+  const {spikes, stronger} = touchPatterns[selected];
+  const x = seconds => 50 + seconds * 145;
+  const baseline = 113;
+  const pressure = stronger ? 75 : 96;
+  ctx.fillStyle = '#11223a';
+  ctx.fillRect(0, 0, 430, 280);
+  ctx.fillStyle = '#e7eef8';
+  ctx.font = '15px system-ui';
+  ctx.fillText('Pressure', 50, 43);
+  ctx.fillText('Spike train', 50, 160);
+
+  ctx.strokeStyle = '#87e1d1';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(x(0), baseline);
+  ctx.lineTo(x(0.2), baseline);
+  ctx.lineTo(x(0.2), pressure);
+  ctx.lineTo(x(1.95), pressure);
+  ctx.lineTo(x(1.95), baseline);
+  ctx.lineTo(x(2.4), baseline);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#627997';
+  ctx.beginPath();
+  ctx.moveTo(x(0), 209);
+  ctx.lineTo(x(2.4), 209);
+  ctx.stroke();
+  ctx.fillStyle = '#ffd176';
+  for (const time of spikes) ctx.fillRect(x(time) - 1, 178, 3, 31);
+  ctx.fillStyle = '#e7eef8';
+  ctx.textAlign = 'center';
+  for (const time of [0,0.5,1,1.5,2]) ctx.fillText(String(time), x(time), 240);
+  ctx.fillText('Time (s)', 224, 263);
+}
+
+addStudy(sensoryId,['Sensory Transduction을 설명하고, sensory signals에서 자극의 종류·세기·위치·시간에 관한 단서를 읽는다.'],[
+ ['1. 손끝을 누르면 어디서 전압이 바뀔까?','Stimulus는 감각을 일으킬 수 있는 변화예요. 손끝을 누르면 피부와 nerve ending이 변형돼요. 어떤 mechanoreceptor에서는 이 변형에 반응해 ion channels가 열리고 막을 가로지르는 전류가 바뀌어요. 물리적 자극을 세포의 전기적 변화로 바꾸는 과정을 Sensory Transduction이라고 해요.',
+  '처음 생기는 작은 전압 변화를 여기서는 receptor potential이라고 불러요. 이 변화는 자극에 따라 크기가 달라질 수 있어요. 피부의 nerve ending처럼 sensory neuron이 자극을 직접 받는 경우, 가까운 spike 생성 지점에서 threshold를 넘으면 Action Potential이 이어져요. 별도의 receptor cell이 자극을 감지하고 신호를 sensory neuron에 넘기는 감각도 있어요.'],
+ ['2. 얼마나 셌는지 · Firing Rate와 Recruitment','2단원에서 한 뉴런의 spike는 비슷한 조건에서 거의 일정한 크기였어요. 감각 자극이 강해지면 한 뉴런에서 일정 시간에 spike가 더 자주 생길 수 있어요. 이것이 firing rate예요. 예를 들어 0.5초 동안 10개라면 그 구간의 평균은 20 spikes/s예요. 같은 관측 길이로 세거나 초당 값으로 바꿔 비교해요.',
+  '더 강하게 누르면 이미 반응하던 뉴런의 firing rate가 올라가고, 조건에 따라 이전에는 threshold를 넘지 못했던 다른 뉴런도 반응하기 시작해요. 이를 recruitment라고 해요. 따라서 한 뉴런의 활동과 여러 뉴런의 활동을 살펴보면 세기에 관한 서로 다른 단서를 얻을 수 있어요.'],
+ ['3. 어떤 종류의 자극인지 · Sensory Modality','촉각과 온도처럼 감각의 종류를 sensory modality라고 해요. Mechanoreceptors는 변형에, thermoreceptors는 온도 변화에 민감한 예예요. 신호가 어디로 가는지도 중요해요. 여러 감각의 axon에서 Action Potential이 비슷한 모양이더라도 연결된 회로에 따라 전달되는 정보가 달라요.',
+  '가령 피부에 닿는 압력과 따뜻함이 동시에 느껴지면 한 종류의 채널이 두 경험을 모두 전달한다고 볼 필요가 없어요. 서로 다른 receptor와 경로가 함께 활동할 수 있어요. 어떤 modality가 들어왔는지는 spike 높이보다 어느 경로가 활성화되었는지에서 단서를 얻어요.'],
+ ['4. 어디를 눌렀는지 · Receptive Field','한 sensory neuron의 receptive field는 자극했을 때 그 뉴런의 반응을 바꿀 수 있는 영역이에요. 여러 receptive fields가 겹쳐 있는 피부에서는 어느 뉴런이 가장 활발하고 주변 뉴런은 얼마나 반응하는지 비교해 자극 위치를 더 잘 구분할 수 있어요.',
+  '손끝과 팔뚝에 같은 간격으로 두 점을 대어 보면 손끝에서 두 점을 구별하기 쉬운 경우가 많아요. 손끝은 작은 receptive fields와 높은 receptor 밀도가 위치 구분에 도움을 줘요. 실제 판별에는 여러 뉴런의 반응 패턴과 CNS의 처리도 관여해요.'],
+ ['5. 얼마나 오래 눌렀는지 · Adaptation','일정한 압력을 주어도 시간이 지나며 sensory neuron의 반응이 줄 수 있어요. 이를 sensory adaptation이라고 해요. Rapidly adapting response는 압력을 시작하거나 뗄 때처럼 변화가 생기는 순간을 잘 보여 줘요. Slowly adapting response는 압력을 유지하는 동안에도 spike가 이어져 계속 닿아 있다는 단서를 줘요.',
+  '그래프에서 두 번째와 세 번째 장면은 입력 압력이 같아요. 두 번째에서는 spike가 유지되는 반면, 세 번째에서는 시작과 끝에 몰려요. 따라서 중간 1초만 보면 세 번째 뉴런이 자극을 거의 받지 않은 것처럼 보이지만, 전체 기록을 보면 변화 순간에 반응한 것을 알 수 있어요.'],
+ ['6. 짧은 기록에서 무엇까지 말할 수 있을까?','두 기록의 firing rate를 비교하기 전에 같은 뉴런에서 잰 것인지, 관측 길이와 자극 지속 시간이 같은지 확인해요. 자극 직후 0.2초와 자극을 유지한 1초는 서로 다른 정보를 담아요. Spike가 줄었다면 자극이 약해졌을 수도 있고, 같은 자극에 adaptation이 생겼을 수도 있어요.',
+  '자극 세기 때문인지 알아보려면 같은 위치에서 두 세기를 각각 짧게 주고 같은 길이의 시간창에서 비교해요. Adaptation을 알아보려면 한 세기를 일정하게 유지하면서 시작 구간과 나중 구간을 비교해요. 어떤 조건을 바꿨고 어떤 값을 쟀는지 한 문장으로 구분하면 결론이 명확해져요.']
+],['압력은 그대로인데 spike가 줄어들었다면','압력을 2초간 일정하게 유지했어요. 기록 A는 처음과 끝에 spike가 몰리고, 기록 B는 중간에도 spike가 계속 나와요. 어떤 기록이 변화 순간에 더 민감한가요? A의 중간에 spike가 드물다는 이유만으로 실제 압력이 약했다고 말할 수 있을까요?','A는 변화 순간에 더 민감한 rapidly adapting response와 맞아요. B는 자극이 유지된다는 정보를 더 오래 전달해요. A의 중간 spike 수만으로 압력이 약했다고 판단하기 어려워요. 압력 기록과 함께 보고 시작·유지·종료 구간을 구분해야 해요.'],[
+ ['Sensory Transduction의 예는?','피부 변형으로 ion channel이 열리고 전압이 달라져요.',['Spike 모양이 다른 뉴런으로 그대로 복사돼요.','뼈가 muscle을 직접 자극해요.','손끝의 위치가 움직이지 않아요.'],'물리적 자극이 세포의 전기적 변화로 바뀌어요.'],
+ ['같은 뉴런에서 더 강한 압력이 주로 바꿀 수 있는 것은?','일정 시간 동안 생기는 spike의 개수',['모든 spike의 높이가 압력과 같은 비율로 증가','뉴런의 연결 위치가 즉시 바뀜','모든 spike의 종류가 달라짐'],'단계별 그래프에서 개별 spike 높이는 같아요.'],
+ ['0.5초 동안 10개의 spike가 생기면 평균 firing rate는?','20 spikes/s',['5 spikes/s','10 spikes/s','0.5 spikes/s'],'10을 0.5초로 나눠요.'],
+ ['Recruitment를 보여 주는 것은?','더 강한 압력에서 반응하는 뉴런 수가 늘어요.',['같은 뉴런의 spike 높이만 커져요.','한 뉴런의 모든 spike가 사라져요.','휴식 중 막전위가 항상 0이에요.'],'새로운 뉴런이 반응에 참여해요.'],
+ ['촉각과 온도를 구분하는 데 중요한 단서는?','어느 receptor와 sensory pathway가 활성화됐는지',['Spike 높이가 항상 몇 배 다른지','같은 장비로 재었는지','손끝을 누른 시간만'],'감각 경로는 서로 다른 종류의 입력을 전달해요.'],
+ ['Receptive field란 무엇인가요?','자극하면 해당 뉴런의 반응이 바뀔 수 있는 영역',['Spike 하나의 지속 시간','두 뉴런 사이의 틈','자극에 필요한 최소 압력 값'],'공간의 어디를 자극했는지와 관련 있어요.'],
+ ['압력의 시작과 끝에만 spike가 몰리는 반응은?','Rapidly adapting response',['꾸준한 slowly adapting response','항상 매우 약한 압력','Reuptake'],'자극이 변하는 순간에 반응이 두드러져요.'],
+ ['압력이 계속되는 중 spike가 줄면 무엇을 먼저 비교할까요?','압력 자체가 일정했는지와 기록한 구간',['항상 압력이 떨어졌다고 결론 내요.','Spike 개수 대신 피부색만 봐요.','모든 receptor가 고장 났다고 결론 내요.'],'자극 기록과 spike timing을 함께 보면 adaptation을 구분할 수 있어요.']
+]);
