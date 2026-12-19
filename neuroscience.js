@@ -333,3 +333,83 @@ addStudy(sensoryId,['Sensory Transduction을 설명하고, sensory signals에서
  ['압력의 시작과 끝에만 spike가 몰리는 반응은?','Rapidly adapting response',['꾸준한 slowly adapting response','항상 매우 약한 압력','Reuptake'],'자극이 변하는 순간에 반응이 두드러져요.'],
  ['압력이 계속되는 중 spike가 줄면 무엇을 먼저 비교할까요?','압력 자체가 일정했는지와 기록한 구간',['항상 압력이 떨어졌다고 결론 내요.','Spike 개수 대신 피부색만 봐요.','모든 receptor가 고장 났다고 결론 내요.'],'자극 기록과 spike timing을 함께 보면 adaptation을 구분할 수 있어요.']
 ]);
+
+const motorId = 'neu-101-motor-feedback';
+neuroUnits.push({
+  id:'neu-101-motor', title:'5단원 · Motor Control과 Feedback',
+  lessons:[{
+    id:motorId, theme:'motor-feedback', title:'예상보다 무거운 컵을 들면 손은 어떻게 힘을 맞출까?',
+    heading:'Feedforward, Sensory Feedback, Motor Adaptation',
+    intro:'컵을 들기 전에 힘을 예상하고, 들어 올리는 중에 결과를 느끼고, 다음 시도에 그 경험을 써요. 같은 동작 안에서 세 과정이 어떻게 이어지는지 살펴봐요.',
+    opening:'', notes:[], labTitle:'컵을 드는 동안 오가는 신호',
+    instructions:'세 장면을 바꾸며 처음 힘을 정하는 신호, 감각이 돌아오는 신호, 수정된 명령의 방향을 비교해 보세요.',
+    axis:'Motor command와 sensory feedback의 방향', max:3,
+    states:[
+      {label:'1. Feedforward', detail:'들기 전에 예상 무게에 맞춰 첫 motor command를 보내요.', values:[0]},
+      {label:'2. Sensory feedback', detail:'컵이 예상만큼 올라오지 않아요. 손과 팔에서 온 sensory feedback이 실제 움직임에 관한 단서를 줘요.', values:[1]},
+      {label:'3. Online correction', detail:'되돌아온 feedback을 바탕으로 motor command가 바뀌어 손과 팔의 힘을 조절해요.', values:[2]}
+    ],
+    caption:'신호 방향을 보여 주는 단순 모형이에요. 실제로는 brain과 spinal cord의 여러 회로가 동시에 작동해요.',
+    sources:[['OpenStax · Motor Responses','https://openstax.org/books/anatomy-and-physiology-2e/pages/14-3-motor-responses'],['Neuroscience · Feedforward and Feedback Control','https://www.ncbi.nlm.nih.gov/books/NBK11081/']],
+    takeaway:['기억할 것','Feedforward는 이번 움직임을 예상해 시작하고, feedback은 진행 중인 움직임을 조절하는 데 쓰여요. Motor adaptation은 경험에 따라 다음 시도의 명령을 바꿔요.'],
+    questions:[]
+  }]
+});
+
+function drawMotorFeedback(ctx, [step]) {
+  ctx.fillStyle = '#11223a';
+  ctx.fillRect(0, 0, 430, 280);
+  ctx.fillStyle = '#254768';
+  ctx.fillRect(65, 24, 300, 49);
+  ctx.fillStyle = '#27565d';
+  ctx.fillRect(65, 207, 300, 49);
+  ctx.textAlign = 'center';
+  ctx.font = '16px system-ui';
+  ctx.fillStyle = '#ecf5ff';
+  ctx.fillText('Brain & spinal cord', 215, 54);
+  ctx.fillText('Hand & arm', 215, 237);
+  const arrows = [
+    {x:130, start:84, end:196, label:step === 2 ? 'Adjusted command' : 'Motor command', active:step !== 1},
+    {x:300, start:196, end:84, label:'Sensory feedback', active:step === 1}
+  ];
+  for (const {x, start, end, label, active} of arrows) {
+    const head = end - Math.sign(end - start) * 9;
+    ctx.strokeStyle = active ? '#ffd176' : '#6883a3';
+    ctx.lineWidth = active ? 4 : 2;
+    ctx.beginPath();
+    ctx.moveTo(x, start);
+    ctx.lineTo(x, end);
+    ctx.lineTo(x - 6, head);
+    ctx.moveTo(x, end);
+    ctx.lineTo(x + 6, head);
+    ctx.stroke();
+    ctx.font = '13px system-ui';
+    ctx.fillStyle = active ? '#ffd176' : '#bdd0e6';
+    ctx.textAlign = end > start ? 'left' : 'right';
+    ctx.fillText(label, x + (end > start ? 12 : -12), end > start ? 120 : 166);
+  }
+}
+
+addStudy(motorId,['Feedforward, sensory feedback, online correction과 motor adaptation을 실제 움직임에 연결한다.'],[
+ ['1. 컵을 잡는 목표와 몸의 명령','같은 컵이라도 책상에서 조금 들어 올릴 때와 입까지 옮길 때 필요한 움직임이 달라요. Motor control은 목표에 맞춰 움직임을 계획하고 시작하고 조절하는 과정이에요. 여러 근육이 어깨, 팔꿈치, 손목과 손가락에서 함께 힘을 조절해요.',
+  'Motor cortex를 포함한 brain의 여러 영역이 움직임에 관여해요. Descending pathways는 brain에서 spinal cord 쪽으로 신호를 보내고, spinal circuits는 이 신호와 감각 입력을 통합해요. 근육에 직접 명령을 전달하는 세포는 alpha motor neuron이에요.'],
+ ['2. Feedforward · 컵을 들기 전에 힘을 정한다','겉보기에는 익숙한 빈 컵이라면 손은 비교적 작은 힘으로 들어 올리기 시작할 수 있어요. 이런 초기 명령에는 컵의 크기, 방금 든 경험, 지금 하려는 동작이 반영돼요. 움직인 뒤 결과를 느끼기 전에 예상으로 준비하는 과정이 feedforward control이에요.',
+  '손가락으로 컵을 쥐는 힘은 grip force이고, 컵을 위로 끌어올리는 방향의 힘은 이 예에서 load force라고 부를 수 있어요. 미끄러운 컵은 같은 무게라도 grip force를 더 써야 할 수 있어요. 무게와 표면의 마찰은 서로 다른 조건이에요.'],
+ ['3. Sensory Feedback · 실제로 얼마나 움직였을까?','컵이 예상보다 무거우면 처음 준 힘으로는 컵이 늦게 들리거나 팔이 예상만큼 움직이지 않아요. Proprioception은 팔을 직접 보고 있지 않아도 관절과 팔의 위치나 움직임을 느낄 수 있게 해요. Muscle spindles는 근육 길이와 그 길이의 변화에 민감해요.',
+  'Golgi tendon organs는 근육이 힘을 내면서 힘줄에 걸리는 장력에 관한 정보를 제공해요. 피부의 mechanoreceptors는 컵이 손가락에서 미끄러지기 시작하는 변화에 반응할 수 있어요. Vision도 컵이 얼마나 올라왔는지 확인하는 단서예요. 이 입력들을 함께 쓰면 실제 움직임을 더 잘 추정할 수 있어요.'],
+ ['4. Online Correction · 이번 동작의 오차를 줄인다','예상과 달리 컵이 덜 올라가면 돌아온 입력을 이용해 들어 올리는 힘을 더 낼 수 있어요. 손에서 컵이 미끄러지기 시작했다면 grip force를 늘려 대응할 수 있어요. 같은 동작을 하는 도중에 명령을 바꾸는 것을 online correction이라고 해요.',
+  'Feedback이 감지되고 근육 힘이 달라지기까지는 시간이 걸려요. 매우 빠른 동작의 첫 부분은 미리 준비한 명령에 더 의존할 수 있어요. 짧은 spinal reflex는 빠른 보정에 기여하며, 목표에 맞게 여러 관절을 조절하는 데는 brain의 경로도 관여해요.'],
+ ['5. Motor Adaptation · 다음에도 같은 힘으로 시작할까?','컵을 몇 번 들다 보면 이제 그 컵이 무겁다는 사실을 반영해 처음부터 힘을 더 줄 수 있어요. 같은 시도 안에서 힘을 보정하는 것과, 이전 결과를 이용해 다음 시도의 초기 명령을 바꾸는 것을 구분해요. 후자는 motor adaptation의 예예요.',
+  'Cerebellum은 움직임의 감각 결과를 예측하고 오차를 바탕으로 조절하는 데 관여하는 여러 구조 중 하나예요. 무거운 컵에 익숙해진 직후 같은 모양의 가벼운 컵을 들면 처음 힘이 지나쳐 컵이 예상보다 빨리 올라올 수 있어요. 이전 조건에 맞춰 바뀐 명령이 잠깐 남은 결과예요.'],
+ ['6. 기록에서 세 가지를 구분하기','동작 전과 동작 중, 그리고 다음 시도의 시작을 비교해요. 첫 시도에서 컵이 거의 안 움직이다가 힘이 늘었다면 진행 중의 조절을 의심할 수 있어요. 다음 시도에서 컵이 움직이기도 전에 더 큰 힘을 준비했다면 예상이 달라졌다는 근거가 돼요.',
+  '기록을 비교할 때 컵의 손잡이와 표면을 같게 두고 무게만 바꾸면 어떤 변화 때문인지 판단하기 쉬워요. 각 시도에서 처음 힘, 컵이 움직이기 시작한 시각, 움직인 뒤의 힘을 구분해 적어 보세요. 관찰한 결과와 원인에 대한 해석을 함께 쓰되 두 내용을 구별해요.']
+],['한 번은 늦게, 다음에는 바로 올라온 컵','첫 시도에 컵이 거의 움직이지 않다가 손과 팔의 힘이 늘었어요. 두 번째에는 컵이 움직이기 전부터 더 큰 힘을 줬어요. 이 두 변화를 각각 설명하고, 같은 모양의 빈 컵으로 바꿨을 때 첫 움직임을 예측해 보세요.','첫 시도에서 움직임 결과를 느낀 뒤 힘을 더 준 것은 online correction에 해당해요. 두 번째의 큰 초기 힘은 이전 경험을 반영한 feedforward command와 맞아요. 무거운 조건에 맞춰 계속 들어 왔다면 빈 컵은 처음에 예상보다 빠르게 올라갈 수 있어요.'],[
+ ['컵을 움직이기 전에 무게를 예상해 힘을 정하는 것은?','Feedforward control',['Sensory feedback만','Reuptake','Muscle spindle 자체'],'결과를 아직 느끼기 전의 준비예요.'],
+ ['Muscle spindle이 주로 알려 주는 것은?','근육 길이와 길이의 변화',['컵의 색','피부의 온도만','컵 표면의 재질 이름'],'팔을 직접 보지 않아도 움직임을 느끼는 단서예요.'],
+ ['Golgi tendon organ이 제공하는 정보는?','힘줄에 걸리는 장력',['컵의 밝기','소리의 주파수','시냅스 간격'],'근육이 내는 힘과 관련된 단서예요.'],
+ ['같은 무게의 컵이 더 미끄러워졌다면?','미끄러짐을 막으려 grip force를 더 쓸 수 있어요.',['무게가 반드시 두 배예요.','Grip force와 load force가 항상 같아요.','피부 정보가 사라져요.'],'표면 마찰과 컵 무게는 다른 조건이에요.'],
+ ['컵이 늦게 들린 것을 느끼고 지금 힘을 늘리는 것은?','Online correction',['다음 시도의 motor adaptation만','Receptor potential 자체','아무 감각 없이 한 예측'],'진행 중인 움직임을 보정해요.'],
+ ['다음 시도의 초기 힘이 이전 결과에 맞게 바뀌면?','Motor adaptation의 예예요.',['한 번의 spinal reflex만 확인했어요.','감각은 운동과 무관해요.','근육 길이를 잴 수 없어요.'],'이전 결과가 새 시도의 명령에 반영됐어요.'],
+ ['빠른 동작에서 미리 준비하는 것이 중요한 이유는?','Feedback을 받아 힘을 조절하는 데 시간이 걸려요.',['Feedback은 언제나 즉시 도착해요.','감각 신호는 늘 근육에서 시작해요.','모든 동작은 결과가 나온 뒤 시작해요.'],'초기 동작에는 이전 경험과 예상이 중요해요.'],
+ ['무게가 초기 명령을 바꿨는지 비교하려면?','표면과 손잡이를 같게 하고 무게만 바꿔 움직이기 전 힘을 비교해요.',['컵의 색과 손잡이와 무게를 같이 바꿔요.','동작 뒤의 위치만 기록해요.','한 번의 기록으로 원인을 확정해요.'],'바꾼 조건과 측정 시점을 통제해요.']
+]);
