@@ -58,7 +58,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const unit = units[unitIndex];
   const course = unit.lessons;
   const unitId = unit.id;
-  const english = Boolean(element('unit-board')) && unitIndex < 8;
+  const english = Boolean(element('unit-board')) && unitIndex < 10;
   if (element('unit-board')) document.documentElement.lang = english ? 'en' : 'ko';
   const copy = (ko, en) => english ? en : ko;
   const unitBoard = element('unit-board');
@@ -71,7 +71,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const courseCode = neuroPage ? 'NEU 101' : astronomyPage ? 'AST 101' : atmosphericPhysicsPage ? 'MET 201' : apBiologyPage ? 'BIO 150' : anatomyPage ? 'BIO 120' : volleyballPage ? 'VBA 101' : 'MET 101';
   function unitLabel(entry, index) {
     const name = entry.title.replace(/^(?:\d+단원|Unit \d+) · /, '');
-    const title = english ? ({ 'surface-weather': 'The Atmosphere and Surface Weather Maps', convection: 'Surface Heating and Convection', forecast: 'Weather Observations and Forecasts', synthesis: 'Large-Scale Winds and Weather Maps', hazards: 'Everyday Weather Hazards', climate: 'From Weather to Climate', 'forecast-practice': 'Forecast Reading: Applied Practice', 'forecast-review': 'Verifying a Forecast' }[entry.id] || name) : name;
+    const title = english ? ({ 'surface-weather': 'The Atmosphere and Surface Weather Maps', convection: 'Surface Heating and Convection', forecast: 'Weather Observations and Forecasts', synthesis: 'Large-Scale Winds and Weather Maps', hazards: 'Everyday Weather Hazards', climate: 'From Weather to Climate', 'forecast-practice': 'Forecast Reading: Applied Practice', 'forecast-review': 'Verifying a Forecast', 'regional-weather': 'Coastal and Mountain Weather', 'tropical-weather': 'Tropical Cyclones and Regional Hazards' }[entry.id] || name) : name;
     return (english ? 'Unit ' + (index + 1) : (index + 1) + '단원') + ' · ' + title;
   }
   const position = course.findIndex(item => item.id === lesson.id);
@@ -321,13 +321,13 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     ctx.fillRect(213, 174, 191, 49);
     ctx.fillStyle = '#b9e0ec';
     ctx.fillRect(26, 174, 187, 49);
-    text('바다 ' + water, 40, 206);
-    text('육지 ' + land, 265, 206);
-    const towardLand = rows[2][1].startsWith('바다');
-    const color = rows[2][0] === '배경 바람' ? '#8a4727' : '#216685';
+    text('Water ' + water, 40, 206);
+    text('Land ' + land, 265, 206);
+    const towardLand = rows[2][1].startsWith('Water');
+    const color = rows[2][0] === 'Background wind' ? '#8a4727' : '#216685';
     arrow(towardLand ? [75, 134] : [355, 134], towardLand ? [355, 134] : [75, 134], color);
     text(rows[2][0] + ' · ' + rows[2][1], 32, 60, '#183954', 17);
-    text('낮은 층의 바람', 32, 253, '#445e71', 13);
+    text('Low-level wind', 32, 253, '#445e71', 13);
   }
 
   function terrainFlow(rows) {
@@ -342,17 +342,17 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     ctx.lineTo(25, 230);
     ctx.closePath();
     ctx.fill();
-    const fromWest = rows[0][1] === '서풍';
+    const fromWest = rows[0][1] === 'West wind';
     arrow(fromWest ? [63, 167] : [366, 167], fromWest ? [181, 85] : [251, 85], '#216685');
     arrow(fromWest ? [247, 94] : [183, 94], fromWest ? [365, 174] : [64, 174], '#8a4727');
-    text(rows[0][1] + ' · ' + rows[1][1] + '에서 상승', 27, 40);
-    text('서쪽', 31, 254, '#183954', 15);
-    text('동쪽', 359, 254, '#183954', 15);
+    text(rows[0][1] + ' · ' + rows[1][1] + ' rises first', 27, 40);
+    text('West', 31, 254, '#183954', 15);
+    text('East', 359, 254, '#183954', 15);
     text(rows[2][0] + ' · ' + rows[2][1], 137, 254, '#445e71', 14);
   }
 
   function stormStructure(rows) {
-    const focus = ['중심 가까이', '눈을 둘러싼 띠', '중심에서 멂'].indexOf(rows[0][1]);
+    const focus = ['Near the centre', 'Around the eye', 'Far from centre'].indexOf(rows[0][1]);
     for (const [index, radius] of [93, 55, 27].entries()) {
       dot(175, 143, radius, ['#ccdfeb', '#67afbe', '#e9f3f3'][index]);
     }
@@ -367,8 +367,8 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     const points = [175, 215, 259];
     dot(points[focus], 143, 7, '#8a4727');
     line([[points[focus], 143], [275, 143]], '#8a4727', 2);
-    text(['눈', '눈벽', '바깥 비 띠'][focus], 284, 148, '#183954', 16);
-    text('열대저기압 개념도', 25, 30);
+    text(['Eye', 'Eyewall', 'Outer rainbands'][focus], 284, 148, '#183954', 16);
+    text('Tropical cyclone structure', 25, 30);
     text(rows[2][0] + ' · ' + rows[2][1], 27, 260, '#183954', 15);
   }
 
@@ -383,21 +383,21 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     ctx.fill();
     line(center, '#216685', 3);
     center.forEach(([x, y]) => dot(x, y, 4, '#216685'));
-    if (overlay !== '중심 진로') {
-      ctx.fillStyle = overlay === '강풍 범위' ? '#e8a15e88' : '#58a88b77';
+    if (overlay !== 'Centre track') {
+      ctx.fillStyle = overlay === 'Strong-wind extent' ? '#e8a15e88' : '#58a88b77';
       ctx.beginPath();
       ctx.ellipse(287, 147, 71, 34, -0.32, 0, Math.PI * 2);
       ctx.fill();
     }
     dot(325, 152, 6, '#783e25');
-    text('항구', 337, 159, '#783e25', 14);
-    text('중심 진로와 영향 범위', 22, 30);
-    text('파란 음영: 중심 위치 범위', 22, 253, '#183954', 13);
-    if (overlay !== '중심 진로') text(overlay, 307, 253, '#183954', 14);
+    text('Port', 337, 159, '#783e25', 14);
+    text('Centre track and hazard extent', 22, 30);
+    text('Blue shading: possible centre positions', 22, 253, '#183954', 13);
+    if (overlay !== 'Centre track') text(overlay, 307, 253, '#183954', 14);
   }
 
   function waterLevel(rows) {
-    if (rows[0][0] === '내륙 예보') return forecastRows(rows);
+    if (rows[0][0] === 'Inland forecast') return forecastRows(rows);
     const tide = Number.parseFloat(rows[0][1]);
     const surge = Number.parseFloat(rows[1][1]);
     const y = metres => 221 - metres * 36;
@@ -406,10 +406,10 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     ctx.fillRect(79, y(tide), 135, tide * 36);
     ctx.fillStyle = '#2d789b';
     ctx.fillRect(79, y(tide + surge), 135, surge * 36);
-    text('조위와 해일의 단순 합', 24, 32);
-    text('수위 ' + rows[2][1], 233, y(tide + surge) + 4, '#183954', 15);
-    text('조위 ' + rows[0][1], 233, y(tide) + 17, '#183954', 15);
-    text('공통 기준면', 233, 242, '#183954', 13);
+    text('Tide plus surge', 24, 32);
+    text('Water level ' + rows[2][1], 233, y(tide + surge) + 4, '#183954', 15);
+    text('Tide ' + rows[0][1], 233, y(tide) + 17, '#183954', 15);
+    text('Common datum', 233, 242, '#183954', 13);
   }
 
   function stationExposure(rows) {

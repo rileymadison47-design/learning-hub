@@ -6,9 +6,9 @@ const radarReference = ['미국 기상청 · 레이더 강수 추정의 한계',
 const verificationReference = ['ECMWF · 예보 평가', 'https://www.ecmwf.int/en/research/modelling-and-prediction/forecast-evaluation'];
 const probabilityReference = ['ECMWF · 확률 예보 검증', 'https://confluence.ecmwf.int/pages/viewpage.action?pageId=255090983'];
 
-function addPracticeLesson(group, theme, title, intro, labTitle, states, caption, sources, chapters, guided, questions) {
+function addPracticeLesson(group, theme, title, intro, labTitle, states, caption, sources, chapters, guided, questions, translate = false) {
   const id = 'met-101-' + theme;
-  const english = group === forecastPracticeLessons || group === forecastReviewLessons;
+  const english = translate || group === forecastPracticeLessons || group === forecastReviewLessons;
   group.push({
     id, theme, title, intro, heading: english ? 'Read the evidence' : '예보 자료 읽기', opening: '', notes: [],
     labTitle, instructions: english ? 'Switch scenarios and compare the data.' : '상황을 바꾸고 어떤 값이 달라졌는지 확인하세요.',
