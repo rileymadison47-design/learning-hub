@@ -58,7 +58,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const unit = units[unitIndex];
   const course = unit.lessons;
   const unitId = unit.id;
-  const english = Boolean(element('unit-board')) && unitIndex < 4;
+  const english = Boolean(element('unit-board')) && unitIndex < 6;
   if (element('unit-board')) document.documentElement.lang = english ? 'en' : 'ko';
   const copy = (ko, en) => english ? en : ko;
   const unitBoard = element('unit-board');
@@ -71,7 +71,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const courseCode = neuroPage ? 'NEU 101' : astronomyPage ? 'AST 101' : atmosphericPhysicsPage ? 'MET 201' : apBiologyPage ? 'BIO 150' : anatomyPage ? 'BIO 120' : volleyballPage ? 'VBA 101' : 'MET 101';
   function unitLabel(entry, index) {
     const name = entry.title.replace(/^(?:\d+단원|Unit \d+) · /, '');
-    const title = english ? ({ 'surface-weather': 'The Atmosphere and Surface Weather Maps', convection: 'Surface Heating and Convection', forecast: 'Weather Observations and Forecasts', synthesis: 'Large-Scale Winds and Weather Maps' }[entry.id] || name) : name;
+    const title = english ? ({ 'surface-weather': 'The Atmosphere and Surface Weather Maps', convection: 'Surface Heating and Convection', forecast: 'Weather Observations and Forecasts', synthesis: 'Large-Scale Winds and Weather Maps', hazards: 'Everyday Weather Hazards', climate: 'From Weather to Climate' }[entry.id] || name) : name;
     return (english ? 'Unit ' + (index + 1) : (index + 1) + '단원') + ' · ' + title;
   }
   const position = course.findIndex(item => item.id === lesson.id);
@@ -1095,31 +1095,31 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     'probability-score': forecastProbability,
     'forecast-audit': forecastRows,
     normals([normal, observed]) {
-      compareBars([['평년', normal], ['관측', observed]], 0, 25, '기온 (°C)');
+      compareBars([['Normal', normal], ['Observed', observed]], 0, 25, 'Air temperature (°C)');
       const difference = observed - normal;
-      text('관측 − 평년 = ' + (difference >= 0 ? '+' : '−') + Math.abs(difference) + '°C', 20, 263);
+      text('Observed − normal = ' + (difference >= 0 ? '+' : '−') + Math.abs(difference) + '°C', 20, 263);
     },
     'climate-graph'(values) {
       const months = values.map((_, index) => index + 1);
-      const { x, y } = climateAxes([0, 25, 50, 75, 100], '월 강수 (mm)', months);
+      const { x, y } = climateAxes([0, 25, 50, 75, 100], 'Monthly precipitation (mm)', months);
       ctx.fillStyle = '#216685';
       values.forEach((value, index) => ctx.fillRect(x(index) - 9, y(value), 18, y(0) - y(value)));
-      text('월', 394, 255, '#183954', 13);
+      text('Month', 394, 255, '#183954', 13);
     },
     'climate-trend'([start, end]) {
       const values = [-0.3, 0.1, -0.4, 0.2, -0.3, 0.1, -0.2, 0.4, 0.4, 0.8, 0.5, 0.2];
       const years = values.map((_, index) => index + 1);
-      const { x, y } = climateAxes([-0.5, 0, 0.5, 1], '연평균 편차 (°C)', years);
+      const { x, y } = climateAxes([-0.5, 0, 0.5, 1], 'Annual anomaly (°C)', years);
       const points = values.map((value, index) => [x(index), y(value)]);
       line(points, '#a3b7c2', 2);
       line(points.slice(start, end + 1), '#125b78', 3);
       points.forEach(([pointX, pointY], index) =>
         dot(pointX, pointY, 4, index >= start && index <= end ? '#125b78' : '#a3b7c2'));
-      text('관측 연차', 331, 255, '#183954', 13);
+      text('Year', 331, 255, '#183954', 13);
     },
     enso(values) {
       const colors = ['#216685', '#5e737d', '#8a4727'];
-      const labels = ['낮음', '비슷함', '높음'];
+      const labels = ['Below', 'Near', 'Above'];
       let left = 28;
       values.forEach((value, index) => {
         const width = value * 3.74;
@@ -1132,7 +1132,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
         ctx.restore();
         left += width;
       });
-      text('한 계절 평균 기온의 범주 확률', 28, 73);
+      text('Seasonal temperature probabilities', 28, 73);
     },
     'winter-precip'(temperatures) {
       const x = temperature => 257 + temperature * 13;
@@ -1143,27 +1143,27 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       ctx.fillRect(257, 46, 117, 174);
       line([[x(0), 46], [x(0), 220]], '#496677', 2);
       line([[98, 220], [374, 220]], '#496677', 2);
-      text('높이 ↑', 20, 39, '#183954', 14);
-      text('지표', 38, 224, '#183954', 14);
-      text('구름', 38, 57, '#183954', 14);
+      text('Height ↑', 20, 39, '#183954', 14);
+      text('Surface', 38, 224, '#183954', 14);
+      text('Cloud', 38, 57, '#183954', 14);
       for (const value of [-10, -5, 0, 5]) text(String(value), x(value) - 8, 240, '#183954', 13);
-      text('온도 (°C)', 317, 264, '#183954', 13);
+      text('Temperature (°C)', 317, 264, '#183954', 13);
       const points = temperatures.map((temperature, index) => [x(temperature), y(index)]);
       line(points, '#205779', 4);
       points.forEach(([pointX, pointY]) => dot(pointX, pointY, 5, '#205779'));
     },
     fog([temperature, dew, visibility]) {
-      text('포화까지의 간격', 20, 40);
-      compareBars([['기온', temperature], ['이슬점', dew]], 0, 15, '온도 (°C)');
-      text('관측 시정 ' + visibility + ' km', 20, 262, '#183954', 17);
+      text('Temperature and dew point', 20, 40);
+      compareBars([['Temperature', temperature], ['Dew point', dew]], 0, 15, 'Temperature (°C)');
+      text('Observed visibility: ' + visibility + ' km', 20, 262, '#183954', 17);
     },
     gusts([average, gust]) {
-      text('같은 관측 구간의 두 값', 20, 40);
-      compareBars([['평균풍', average], ['최대 돌풍', gust]], 0, 75, '풍속 (km/h)');
+      text('Same observation interval', 20, 40);
+      compareBars([['Mean wind', average], ['Peak gust', gust]], 0, 75, 'Wind speed (km/h)');
     },
     'hazard-briefing'([hour, visibility, gust, precipitation]) {
-      text(hour + '시 · 가상 관측', 24, 43);
-      for (const [index, [label, value]] of [['시정', visibility + ' km'], ['강수', precipitation], ['최대 돌풍', gust + ' km/h']].entries()) {
+      text(hour + ':00 · Example observations', 24, 43);
+      for (const [index, [label, value]] of [['Visibility', visibility + ' km'], ['Precipitation', precipitation], ['Peak gust', gust + ' km/h']].entries()) {
         const y = 68 + index * 60;
         ctx.fillStyle = index % 2 ? '#f9e8d8' : '#e4f2f8';
         ctx.fillRect(24, y, 382, 47);
