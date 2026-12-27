@@ -58,7 +58,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const unit = units[unitIndex];
   const course = unit.lessons;
   const unitId = unit.id;
-  const english = Boolean(element('unit-board')) && unitIndex < 6;
+  const english = Boolean(element('unit-board')) && unitIndex < 8;
   if (element('unit-board')) document.documentElement.lang = english ? 'en' : 'ko';
   const copy = (ko, en) => english ? en : ko;
   const unitBoard = element('unit-board');
@@ -71,7 +71,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const courseCode = neuroPage ? 'NEU 101' : astronomyPage ? 'AST 101' : atmosphericPhysicsPage ? 'MET 201' : apBiologyPage ? 'BIO 150' : anatomyPage ? 'BIO 120' : volleyballPage ? 'VBA 101' : 'MET 101';
   function unitLabel(entry, index) {
     const name = entry.title.replace(/^(?:\d+단원|Unit \d+) · /, '');
-    const title = english ? ({ 'surface-weather': 'The Atmosphere and Surface Weather Maps', convection: 'Surface Heating and Convection', forecast: 'Weather Observations and Forecasts', synthesis: 'Large-Scale Winds and Weather Maps', hazards: 'Everyday Weather Hazards', climate: 'From Weather to Climate' }[entry.id] || name) : name;
+    const title = english ? ({ 'surface-weather': 'The Atmosphere and Surface Weather Maps', convection: 'Surface Heating and Convection', forecast: 'Weather Observations and Forecasts', synthesis: 'Large-Scale Winds and Weather Maps', hazards: 'Everyday Weather Hazards', climate: 'From Weather to Climate', 'forecast-practice': 'Forecast Reading: Applied Practice', 'forecast-review': 'Verifying a Forecast' }[entry.id] || name) : name;
     return (english ? 'Unit ' + (index + 1) : (index + 1) + '단원') + ' · ' + title;
   }
   const position = course.findIndex(item => item.id === lesson.id);
@@ -222,19 +222,28 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   }
 
   function forecastRows(rows) {
-    text('선택한 상황의 가상 자료', 24, 37, '#183954', 17);
+    text(copy('선택한 상황의 가상 자료', 'Scenario data'), 24, 37, '#183954', 17);
     for (const [index, [label, value]] of rows.entries()) {
       const y = 57 + 63 * index;
       ctx.fillStyle = index === 2 ? '#d8ecec' : '#eaf2f9';
       ctx.fillRect(24, y, 382, 48);
       line([[24, y], [24, y + 48]], index === 2 ? '#187476' : '#2d6790', 3);
-      text(label, 37, y + 30, '#183954', 15);
-      text(value, 199, y + 30, '#123c55', 18);
+      if (english) {
+        ctx.fillStyle = '#183954';
+        ctx.font = '600 15px system-ui';
+        ctx.fillText(label, 37, y + 30, 153);
+        ctx.fillStyle = '#123c55';
+        ctx.font = '600 17px system-ui';
+        ctx.fillText(value, 199, y + 30, 196);
+      } else {
+        text(label, 37, y + 30, '#183954', 15);
+        text(value, 199, y + 30, '#123c55', 18);
+      }
     }
   }
 
   function forecastClock(rows) {
-    text('하루 안에서 시각 맞추기', 24, 34);
+    text('Forecast timeline', 24, 34);
     const x = hour => 42 + hour * 14.4;
     line([[x(0), 157], [x(24), 157]], '#607787', 2);
     for (const hour of [0, 6, 12, 18, 24]) {
@@ -253,27 +262,27 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   function movingRain(rows) {
     forecastRows(rows);
     const distances = rows.slice(0, 2).map(([label, value]) =>
-      label.endsWith('거리') ? Number.parseFloat(value) : NaN);
+      label.endsWith('distance') ? Number.parseFloat(value) : NaN);
     if (!distances.every(Number.isFinite)) return;
     const city = 390;
     const x = km => city - km * 5.3;
     line([[68, 251], [city, 251]], '#819bad', 2);
     distances.forEach((km, index) => dot(x(km), 251, 6, index ? '#187476' : '#7a9cad'));
     dot(city, 251, 7, '#8a4727');
-    text('서쪽', 24, 255, '#183954', 13);
-    text('도시', 374, 274, '#183954', 13);
+    text('West', 24, 255, '#183954', 13);
+    text('Town', 374, 274, '#183954', 13);
     arrow([x(distances[0]), 236], [x(distances[1]), 236], '#187476');
   }
 
   function eventForecastMap(rows) {
-    if (rows[0][0] !== '지상 일기도') return forecastRows(rows);
-    text('15시 지상 전선과 레이더', 24, 36);
+    if (rows[0][0] !== 'Surface map') return forecastRows(rows);
+    text('15:00 · Surface front and radar', 24, 36);
     text('N ↑', 367, 36, '#183954', 14);
     ctx.fillStyle = '#d0e9dc';
     ctx.beginPath();
     ctx.ellipse(266, 95, 124, 27, -0.28, 0, Math.PI * 2);
     ctx.fill();
-    text('레이더 비 띠', 245, 96, '#245b4b', 15);
+    text('Radar rainband', 245, 96, '#245b4b', 15);
     line([[105, 71], [130, 119], [154, 170], [181, 223]], '#216685', 3);
     for (const [x, y] of [[126, 112], [146, 154], [169, 199]]) {
       ctx.fillStyle = '#216685';
@@ -284,18 +293,18 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       ctx.closePath();
       ctx.fill();
     }
-    text('한랭전선', 33, 213, '#216685', 15);
+    text('Cold front', 33, 213, '#216685', 15);
     arrow([283, 70], [348, 52], '#336a56');
     dot(307, 186, 7, '#8a4727');
-    text('행사장', 262, 213, '#783e25', 16);
-    text('가상 지도 · 거리와 형상은 축척에 맞지 않아요.', 24, 261, '#183954', 12);
+    text('Venue', 262, 213, '#783e25', 16);
+    text('Illustrative map · Not to scale', 24, 261, '#183954', 12);
   }
 
   function forecastProbability(rows) {
     forecastRows(rows);
     const probability = Number(rows[0][1]);
     const outcome = Number(rows[1][1]);
-    if (!Number.isFinite(probability) || rows[0][0] !== '예보 확률') return;
+    if (!Number.isFinite(probability) || rows[0][0] !== 'Forecast probability') return;
     const x = value => 40 + value * 350;
     line([[x(0), 246], [x(1), 246]], '#819bad', 2);
     line([[x(probability), 246], [x(outcome), 246]], '#9bc8d2', 7);
