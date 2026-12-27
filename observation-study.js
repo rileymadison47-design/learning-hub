@@ -2,127 +2,1019 @@
 
 const observingLessons = [];
 const airQualityLessons = [];
-const sondeSource = ['미국 기상청 · 라디오존데 관측', 'https://www.weather.gov/upperair/factsheet'];
-const stationSource = ['미국 기상청 · 지상 관측 지침', 'https://www.weather.gov/media/directives/010_pdfs/pd01013002curr.pdf'];
-const airSensorSource = ['미국 EPA · 대기 관측 가이드', 'https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1017AWL.TXT'];
-const ozoneSource = ['미국 EPA · 오존과 미세 입자의 형성', 'https://www.epa.gov/sites/default/files/2020-09/documents/epa-454_r-19-003.pdf#page=27'];
 
-addPracticeLesson(observingLessons,'station-exposure','관측소는 어떤 장소를 대표할까?','기온계 숫자를 보기 전에 기기 높이, 주변 시설과 비교 목적을 확인해요.','같은 시각의 세 가지 노출 환경',[
- ['잔디 위 관측','통풍되는 차광막 안에서 잔디 위 공기를 관측했어요. 표준에 가까운 주변 대기 비교 기준입니다.',['주변','개방 잔디'],['기온','23°C'],['측정 대상','주변 공기']],
- ['햇빛 받는 벽 앞','벽과 직사광선에 가까운 센서가 30°C를 표시했어요. 실제 국지 가열과 기기 노출 효과를 구분할 자료가 필요해요.',['주변','햇빛 받는 벽'],['기온','30°C'],['확인','차광과 통풍']],
- ['나무 아래 의자','그늘의 이용 환경을 보는 목적이라면 그 장소의 공기를 측정하는 값도 유용해요. 지역 표준 기온과는 비교 범위가 달라요.',['주변','나무 그늘'],['기온','21°C'],['측정 대상','국지 환경']]
- ],'가상 비교입니다. 세 값은 동시에 기록했지만 센서가 대표하는 환경이 다릅니다.',[stationSource],[
- ['관측값에는 주소가 있어요','같은 오후에도 운동장 가운데, 건물 옥상, 나무 그늘은 열을 주고받는 방식이 달라요. 같은 도시라는 이유로 세 값이 같을 필요는 없습니다. 값을 적을 때 기기 자체의 위치와 주변 환경을 같이 기록하면 값이 대표하는 공간을 설명할 수 있어요.'],
- ['센서가 데워지는 것과 공기가 데워지는 것','햇빛은 공기 온도가 변하지 않아도 센서 표면을 직접 데울 수 있어요. 차광막은 직사광선을 막으면서 공기는 지나게 합니다. 반대로 공기가 충분히 통하지 않으면 센서가 주변 공기 변화에 늦게 반응할 수 있어요. 정상적인 노출의 다른 센서와 나란히 비교하면 두 영향을 구분하는 데 도움이 됩니다.'],
- ['풍속과 강수도 사정을 봐요','건물 바로 뒤의 풍속은 장애물 앞보다 작거나 방향이 불규칙할 수 있어요. 우량계 주변의 나무나 벽은 비를 가리거나 바람을 바꿀 수 있습니다. 장소의 실제 불편을 알고 싶을 때는 그 자리 측정이 유용하지만 서로 다른 두 관측소를 비교할 때는 노출 조건의 차이를 남겨야 해요.'],
- ['변경 날짜가 관측 기록의 일부','센서를 벽 앞에서 잔디로 옮긴 날 기온 그래프가 갑자기 내려가면, 날씨 변화와 측정 환경 변경이 같은 날 겹쳤을 수 있어요. 이동 날짜 이전과 이후를 인근의 변하지 않은 관측소와 대조합니다. 한 지점이 다른 자료와 다르다는 이유만으로 값부터 지우지 않습니다.']
- ],['관측 목적에 맞는 지점을 고르고 차광·통풍·노출을 확인한다.','햇빛 받는 벽 앞 30°C는 차광된 잔디 관측 23°C보다 높아요. 공기가 7°C 따뜻했다고 바로 결론 내릴 수 있나요?','벽 주변의 공기 자체가 따뜻할 가능성과 햇빛이 센서를 데운 가능성이 둘 다 있어요. 같은 높이에서 차광·통풍된 두 센서를 나란히 비교합니다.'],[
- ['같은 시각 벽 30°C, 잔디 23°C의 숫자 차이는?','7°C',['−7°C','23°C','53°C'],'두 값의 차이이며 원인은 추가 자료로 판단해요.'],
- ['벽 앞 기기가 높게 읽을 수 있는 이유는?','직사광선이 센서를 데울 수 있다.',['공기는 벽을 만나면 언제나 7°C 데워진다.','햇빛이 기온계의 측정 단위를 자동 변경한다.','기온계와 지면은 항상 같은 온도다.'],'기기의 가열과 공기의 가열은 달라요.'],
- ['지역의 일반적인 기온 비교에 가장 가까운 배치는?','개방된 곳의 통풍되는 차광막 안',['검은 차 위','벽에 맞닿은 직사광선','밀폐된 검은 상자'],'복사와 환기의 영향을 줄인 곳에서 공기 온도를 비교합니다.'],
- ['그늘 의자 21°C 관측이 답하기 좋은 질문은?','그늘 의자 근처 공기 상태는 어떠한가?',['도시 모든 위치의 평균은?','높은 산의 기온은?','계기 높이가 달라도 전국 평년은?'],'측정하려는 공간과 센서 위치가 맞아요.'],
- ['건물 뒤 바람이 약하게 측정됐어요. 무엇을 확인할까요?','장애물 위치와 센서 높이, 개방 지점의 동시 관측',['제일 큰 돌풍만 임의로 추가','풍속 단위를 기온으로 바꿈','도시의 장기 기후가 갑자기 바뀌었다고 확정'],'장애물에 의한 국지 영향과 지역 풍장을 구분해요.'],
- ['기기를 옮긴 날 기록이 뚝 떨어졌어요. 먼저 할 일은?','이동 기록과 일정한 인근 관측을 확인한다.',['모든 이전 값을 삭제한다.','그날 전국이 급격히 식었다고 본다.','이동 전후 중 높은 값만 채택한다.'],'관측 이력 변화를 날씨와 분리합니다.'],
- ['벽 앞의 공기 가열과 센서 가열을 확인하는 실험은?','같은 위치와 높이에서 차광·통풍 조건을 비교한다.',['다른 계절의 도시 평균과 비교한다.','차광 센서를 건물 반대쪽에 두고 차이의 원인을 하나로 단정한다.','온도에 관계없는 풍향만 센다.'],'여러 조건이 동시에 바뀌면 원인을 분리하기 어렵습니다.'],
- ['재현 가능한 관측 기록으로 좋은 것은?','기온, 시각, 높이, 차광과 주변 환경을 남긴다.',['온도 숫자만 남긴다.','가장 높은 장소만 선택한 뒤 장소를 빼고 기록한다.','날짜는 적으나 위치는 해안·산을 구별하지 않는다.'],'수치가 대표하는 곳과 조건이 기록에 있어야 해요.']
- ]);
+addPracticeLesson(observingLessons,
+"station-exposure",
+"What Does a Weather Station Represent?",
+"Compare station exposure and identify what a reading represents.",
+"Explore: What Does a Weather Station Represent?",
+[
+  [
+    "Open grass",
+    "The shielded sensor measures 23°C.",
+    [
+      "Surroundings",
+      "Open grass"
+    ],
+    [
+      "Temperature",
+      "23°C"
+    ],
+    [
+      "Target",
+      "Ambient air"
+    ]
+  ],
+  [
+    "Sunlit wall",
+    "The reading is 30°C. Check shielding and ventilation.",
+    [
+      "Surroundings",
+      "Sunlit wall"
+    ],
+    [
+      "Temperature",
+      "30°C"
+    ],
+    [
+      "Check",
+      "Shielding and ventilation"
+    ]
+  ],
+  [
+    "Tree shade",
+    "The reading is 21°C and describes the local setting.",
+    [
+      "Surroundings",
+      "Tree shade"
+    ],
+    [
+      "Temperature",
+      "21°C"
+    ],
+    [
+      "Target",
+      "Local environment"
+    ]
+  ]
+],
+"Illustrative sensor readings at three exposures. Compare like measurements.",
+[
+  [
+    "NWS · Surface observations",
+    "https://www.weather.gov/media/directives/010_pdfs/pd01013002curr.pdf"
+  ]
+],
+[
+  [
+    "Measure the air you intend to sample",
+    "A thermometer can respond to air, direct sunlight and nearby surfaces. A ventilated radiation shield limits heating by direct sunlight while allowing air to pass."
+  ],
+  [
+    "Read the surroundings",
+    "Open grass, a sunny wall and tree shade are different environments. A warm wall can heat a sensor and the nearby air. Note surface cover, obstacles, sensor height and airflow."
+  ],
+  [
+    "Choose a fair comparison",
+    "If your question is how people feel on a shaded bench, measure there. For a representative comparison across stations, use matching exposure, height and time."
+  ],
+  [
+    "Check a change in the record",
+    "If readings jump after relocation, inspect station metadata and compare nearby unchanged stations. Preserve both the readings and the conditions under which they were taken."
+  ]
+],
+[
+  "Compare station exposure and identify what a reading represents.",
+  "Open grass reads 23°C and a sunny wall 30°C. What do you need before calling the whole district 7°C warmer?",
+  "Compare sensor height, shielding, ventilation and nearby sites at the same time."
+],
+[
+  [
+    "How much higher is 30°C than 23°C?",
+    "7°C",
+    [
+      "3°C",
+      "23°C",
+      "53°C"
+    ],
+    "Subtract 23 from 30."
+  ],
+  [
+    "What can direct sunlight do to an exposed sensor?",
+    "Warm the sensor itself",
+    [
+      "Always cool it",
+      "Set its height",
+      "Change Celsius to Fahrenheit"
+    ],
+    "Heating of the instrument can affect the reading."
+  ],
+  [
+    "Which setup is a good starting point for measuring air temperature consistently?",
+    "A ventilated radiation shield in open exposure",
+    [
+      "An unshielded sensor on a sunny wall",
+      "A sensor resting on asphalt",
+      "A sensor inside a closed hot car"
+    ],
+    "Shielding and ventilation limit radiative bias."
+  ],
+  [
+    "What does the tree-shade reading best describe?",
+    "Air near the shaded bench",
+    [
+      "The entire city at once",
+      "The temperature inside a wall",
+      "The afternoon maximum at every station"
+    ],
+    "The measurement represents its actual exposure."
+  ],
+  [
+    "What helps explain a gap between two sites?",
+    "Obstacles, sensor height and simultaneous open-site readings",
+    [
+      "Only station names",
+      "Only today's date",
+      "A different colour for each sensor"
+    ],
+    "Matched readings and site details help isolate exposure."
+  ],
+  [
+    "A station jumps after a move. What next?",
+    "Check relocation records and nearby stable stations",
+    [
+      "Delete the entire record",
+      "Assume a regional heat wave",
+      "Ignore the timing"
+    ],
+    "A site change can introduce a step."
+  ],
+  [
+    "How can you test shielding itself?",
+    "Compare shielded and unshielded sensors at the same position and height",
+    [
+      "Change height and time as well",
+      "Compare different days and cities",
+      "Use only one sensor reading"
+    ],
+    "Hold other factors as similar as possible."
+  ],
+  [
+    "What goes into a field log?",
+    "Temperature, time, height, shielding and surroundings",
+    [
+      "Temperature alone",
+      "Only the model name",
+      "Annual rainfall"
+    ],
+    "Context determines what the reading represents."
+  ]
+], true);
 
-addPracticeLesson(observingLessons,'sounding','기상풍선으로 온도·습도 단면 읽기','기온과 이슬점 선이 어느 높이에서 벌어지고 가까워지는지 직접 읽어 봐요.','높이별 두 온도선 비교',[
- ['건조한 하층','지표 16°C와 이슬점 8°C는 8°C 차이예요. 하층의 간격이 비교적 큽니다.',['기온','16,12,8,4'],['이슬점','8,4,0,−4'],['가까운 층','뚜렷하지 않음']],
- ['습한 중층','1km에서 기온과 이슬점 차가 1°C대로 좁혀져 구름 가능성을 볼 층이에요.',['기온','16,12,8,4'],['이슬점','5,6,7,−2'],['가까운 층','1.0 km']],
- ['얕은 기온 역전','지표 8°C에서 0.5km의 12°C로 기온이 올라갑니다. 첫 0.5km에 역전층이 있어요.',['기온','8,12,9,5'],['이슬점','7,6,2,−3'],['역전층','0–0.5 km']]
- ],'가상의 고도별 값입니다. 높이는 지표, 0.5km, 1.0km, 1.5km입니다.',[sondeSource],[
- ['한 번 띄우면 높이별로 무엇을 알까요?','풍선 아래의 라디오존데는 올라가며 기압·기온·습도를 보내요. 위치를 계속 추적하면 풍선이 어느 방향으로 얼마나 움직이는지로 상층 바람을 추정할 수 있습니다. 풍선은 바람에 따라 옆으로도 움직여서 모든 점이 두 발을 딛고 선 바로 위에서 측정된 것은 아니에요.'],
- ['가로축과 세로축부터 읽어요','이 실습은 가로축이 °C, 세로축이 지표 위 높이예요. 1km에서 기온 8°C와 이슬점 7°C면 차이는 1°C입니다. 실제 상층 일기도는 기압과 기울어진 눈금을 쓸 수 있으므로 연습 그래프와 축 형태가 같다고 가정하지 마세요.'],
- ['두 선이 가까워지는 층','기온과 이슬점이 가까우면 공기가 포화에 가까울 수 있어요. 중간 고도에서 두 선만 가까워지는 경우 지표는 건조하면서 그 위에 구름이 있을 수 있습니다. 간격만 보고 구름 종류나 지상 강수를 확정하려면 자료가 부족해요. 레이더·위성·지상 관측과 대조합니다.'],
- ['기온이 오르는 층','일반적인 대류권에서는 높을수록 기온이 내려가는 곳이 많지만 어떤 층은 거꾸로 올라가요. 지표 8°C에서 0.5km 12°C이면 +4°C의 역전이 있고, 그 위에서 9°C로 떨어지면 역전 범위를 그 아래 부분에 표시합니다. 한 시각의 풍선 단면이 하루 종일 그대로인 것은 아니에요.']
- ],['기온과 이슬점 간격 및 역전층 높이를 찾는다.','지표 T/Td가 16/5°C, 1km에서 8/7°C예요. 더 포화에 가까운 층은 어디일까요?','1km의 간격이 1°C로 지표의 11°C보다 작아요. 그 층의 구름 가능성을 위성 등 다른 자료로 확인할 수 있습니다.'],[
- ['풍선의 이동 경로로 어떤 자료를 추정하나요?','상층 풍향과 풍속',['도로 온도','지면 강수 누계','관측소의 월평년'],'위치가 시간에 따라 어떻게 이동하는지로 바람을 추정합니다.'],
- ['T=8°C, Td=7°C의 간격은?','1°C',['15°C','−1°C','7°C'],'기온에서 이슬점을 뺍니다.'],
- ['지표 16/5°C, 1km 8/7°C 중 포화에 가까운 곳은?','1km',['지표','두 곳이 같다.','절대기온 16°C인 곳은 언제나 포화다.'],'간격 1°C가 11°C보다 작아요.'],
- ['지표 8°C, 0.5km 12°C, 1km 9°C일 때 역전 구간은?','지표부터 0.5km',['0.5–1km','지표부터 1km 전체','역전 없음'],'높이와 함께 기온이 올라가는 구간을 찾습니다.'],
- ['지표는 건조하고 위쪽 두 선은 가까워졌어요. 합리적인 해석은?','상층 구름 후보를 관측으로 확인한다.',['지상에서 반드시 비가 온다.','중층도 반드시 건조하다.','지표 이슬점만 보면 상층이 확정된다.'],'층마다 습도 조건이 달라요.'],
- ['풍선이 동쪽으로 멀리 흘렀어요. 단면의 한계는?','높은 층 관측은 출발점에서 옆으로 떨어진 위치일 수 있다.',['모든 고도 관측이 손실된다.','높이 눈금이 자동으로 0으로 바뀐다.','바람은 풍선이 멀어져도 추정할 수 없다.'],'실제 풍선 궤적은 수직선이 아닙니다.'],
- ['1km 근처 구름 가능성을 더 확인할 자료는?','같은 시간대 위성 영상이나 구름 높이 관측',['지난달 지상 기압만','내일 관측 예정 시각만','도시의 인구 지도'],'다른 자료로 습한 층의 결과를 확인해요.'],
- ['실제 기압 단면도를 볼 때 첫 행동은?','세로축의 단위·방향과 기온 눈금을 확인한다.',['여기 높이 눈금을 그대로 옮긴다.','1km와 1hPa를 같은 값으로 계산한다.','모든 직선을 기온으로 간주한다.'],'제품마다 축과 좌표가 다를 수 있습니다.']
- ]);
+addPracticeLesson(observingLessons,
+"sounding",
+"Reading a Weather Balloon Sounding",
+"Use temperature and dew point profiles to locate moist layers and inversions.",
+"Explore: Reading a Weather Balloon Sounding",
+[
+  [
+    "Dry profile",
+    "Temperature and dew point stay well apart.",
+    [
+      "Temperature",
+      "16,12,8,4"
+    ],
+    [
+      "Dew point",
+      "8,4,0,−4"
+    ],
+    [
+      "Closest layer",
+      "No clear layer"
+    ]
+  ],
+  [
+    "Moist layer",
+    "Temperature and dew point are closest near 1 km.",
+    [
+      "Temperature",
+      "16,12,8,4"
+    ],
+    [
+      "Dew point",
+      "5,6,7,−2"
+    ],
+    [
+      "Closest layer",
+      "1.0 km"
+    ]
+  ],
+  [
+    "Low inversion",
+    "Temperature rises from 8°C at the surface to 12°C at 0.5 km.",
+    [
+      "Temperature",
+      "8,12,9,5"
+    ],
+    [
+      "Dew point",
+      "7,6,2,−3"
+    ],
+    [
+      "Inversion",
+      "0–0.5 km"
+    ]
+  ]
+],
+"Simplified temperature and dew point profiles. Heights are shown in kilometres.",
+[
+  [
+    "NWS · Radiosonde observations",
+    "https://www.weather.gov/upperair/factsheet"
+  ]
+],
+[
+  [
+    "Read the axes",
+    "The vertical axis in this simplified chart is height. At each level, compare the temperature and dew point on the horizontal axis. A full radiosonde can also report wind direction and speed."
+  ],
+  [
+    "Locate near saturation",
+    "A small temperature–dew point spread suggests moist air near saturation. A 1°C spread at 1 km highlights that layer. It does not establish that rain reaches the surface."
+  ],
+  [
+    "Locate the inversion",
+    "An inversion is a layer where temperature rises with height. If the surface is 8°C and the air at 0.5 km is 12°C, the lowest half-kilometre has an inversion."
+  ],
+  [
+    "Remember balloon drift",
+    "A sounding samples a path while the balloon rises and can drift downwind. Check a nearby cloud-height observation or satellite image from the same time to assess cloud near the highlighted layer."
+  ]
+],
+[
+  "Use temperature and dew point profiles to locate moist layers and inversions.",
+  "At 1 km, temperature is 8°C and dew point 7°C. What does this show?",
+  "A 1°C spread suggests air close to saturation at that level. Confirm clouds with other observations."
+],
+[
+  [
+    "What can a full radiosonde measure besides temperature and moisture?",
+    "Winds aloft",
+    [
+      "Exact future rainfall",
+      "Sea-surface wave period",
+      "Road temperature everywhere"
+    ],
+    "A radiosonde can report wind direction and speed."
+  ],
+  [
+    "Temperature 8°C and dew point 7°C. Spread?",
+    "1°C",
+    [
+      "7°C",
+      "8°C",
+      "15°C"
+    ],
+    "Subtract the dew point."
+  ],
+  [
+    "Where is the closest approach in the moist example?",
+    "1 km",
+    [
+      "Surface",
+      "0.5 km",
+      "Every height"
+    ],
+    "The two curves are closest at 1 km."
+  ],
+  [
+    "Where is the inversion in the third example?",
+    "Surface to 0.5 km",
+    [
+      "Above 1.5 km only",
+      "At every height",
+      "There is no inversion"
+    ],
+    "Temperature increases through the lowest layer."
+  ],
+  [
+    "How should you interpret a small spread aloft?",
+    "Check observations for a possible cloud layer",
+    [
+      "Declare surface rain immediately",
+      "Assume air is dry",
+      "Infer exact visibility at the ground"
+    ],
+    "Near saturation supports a cloud hypothesis."
+  ],
+  [
+    "What can balloon drift mean?",
+    "Upper samples may be horizontally displaced from launch",
+    [
+      "All levels are directly above launch",
+      "The altitude axis disappears",
+      "Dew point becomes wind speed"
+    ],
+    "The balloon follows the wind while rising."
+  ],
+  [
+    "Which source could cross-check a possible cloud layer?",
+    "Contemporaneous satellite or cloud-height observations",
+    [
+      "An unrelated monthly rainfall total",
+      "A station name",
+      "Yesterday's sunrise time"
+    ],
+    "Use an observation of clouds near the sounding time."
+  ],
+  [
+    "What do you read before interpreting a sounding?",
+    "Vertical-axis units and direction, and the temperature scale",
+    [
+      "Only the curve colours",
+      "Only the file name",
+      "Only the highest temperature"
+    ],
+    "The axes identify the variables and scales."
+  ]
+], true);
 
-addPracticeLesson(observingLessons,'observation-qc','종합 실습 · 이상한 관측값 다루기','숫자가 갑자기 튀었을 때 진짜 기상 변화인지, 누락인지, 센서 문제인지 확인해요.','같은 한 지점에서 서로 다른 단서 비교',[
- ['여러 센서가 함께 변함','기온이 5°C 떨어지고 풍향이 바뀌었으며 옆 지점도 차례로 식었어요. 실제 기상 변화와 잘 맞는 패턴입니다.',['기온','23 → 18°C'],['바람','남풍 → 북서풍'],['이웃','뒤따라 냉각']],
- ['기온만 한 번 튐','기온 한 건만 23→39→23°C로 튀었어요. 주변 관측과 장비 기록을 확인하기 전에는 원인을 확정하지 않습니다.',['기온','23 → 39 → 23°C'],['다른 변수','변화 미미'],['점검','기기·시각 기록']],
- ['값이 누락됨','센서가 보고하지 않은 공란은 0°C가 아니에요. 시간별 표에서는 값 없음으로 표시합니다.',['13시','23°C'],['14시','값 없음'],['15시','21°C']]
- ],'가상 자료입니다. 한 줄이 이상해 보여도 원본을 보존하고 검토 표시를 남겨요.',[stationSource,sondeSource],[
- ['첫 점검은 형식과 범위','−40°C는 한 지역에서 낯설지만 어떤 환경에서는 실제일 수 있어요. 값이 가능한지 판단하려면 단위, 관측 지역, 시간대, 변수 종류를 확인합니다. 39라는 숫자가 화씨인지 섭씨인지, 또는 최고기온과 현재 기온이 전환된 것인지 먼저 보세요.'],
- ['연속성만으로 삭제하지 않아요','풍향이 갑자기 바뀌고 비 띠가 지나가면 기온이 빠르게 떨어질 수 있어요. 기온 한 건이 튀었는지 주변 변수와 지점에서 함께 변했는지 비교하세요. 급변을 무조건 오류로 처리하면 실제 작은 규모 기상 현상을 놓칠 수 있습니다.'],
- ['0과 빈칸은 다른 정보','관측 0mm는 지정된 기간에 측정 가능한 강수가 없었다는 뜻이고 빈칸은 값이 보고되지 않았다는 뜻이에요. 누락을 0으로 채워 평균을 내면 온도나 강수 모두 잘못된 결과로 갈 수 있어요. 예시의 보고 두 건만 평균하면 22°C이며 전체 세 시각 평균은 직접 구할 수 없어요.'],
- ['검토 기록은 원래 값과 따로','“14시 39°C, 인근 변화 없음, 센서 교체일 확인 필요”처럼 이유를 남기고 원본을 보존해요. 분석에서 빼야 한다면 사용 여부와 근거를 표시합니다. 나중에 사진이나 장비 로그가 발견되면 처음 판단을 다시 검토할 수 있어요.']
- ],['다른 변수·지점·관측 이력으로 이상값을 검토한다.','한 관측소의 14시 기온만 39°C로 튀고 13시와 15시는 23°C예요. 어떤 정보를 확인하고 표에는 어떻게 남길까요?','단위, 시각, 같은 지점 다른 변수와 인근 관측, 장비 이력을 확인해요. 원본 39°C를 보존하되 검토 대상이라고 표시합니다.'],[
- ['14시 공란을 무엇으로 기록하나요?','누락',['0°C','13시보다 낮은 값','장기 평균으로 확정'],'미보고 값과 관측된 0은 달라요.'],
- ['23°C와 21°C 두 보고의 평균은?','22°C',['14.7°C','0°C','44°C'],'값이 있는 두 건을 더해 2로 나눕니다.'],
- ['기온이 하락하며 여러 관측소에서 풍향도 바뀌었어요. 가능성은?','실제 기상 경계가 이동했을 수 있다.',['모든 계기가 반드시 동시에 고장났다.','누계를 0으로 바꿔야 한다.','그날 값을 모두 삭제한다.'],'여러 독립적인 단서가 변화를 지지해요.'],
- ['23→39→23°C의 한 점만 튀었어요. 첫 행동은?','시각, 단위, 인근 관측과 장비 이력을 확인한다.',['무조건 가장 큰 값을 최고기온으로 채택한다.','39를 자동 삭제하고 흔적을 없앤다.','다른 모든 값을 39로 맞춘다.'],'검증 후 수정하거나 제외할 근거를 남겨요.'],
- ['동시에 기온만 높아진 한 지점이 정말일 수 있나요?','국지 변화 가능성도 있어서 다른 증거로 확인한다.',['다른 지점이 같지 않으면 반드시 오류다.','지점별 비교는 불가능하다.','같은 도시의 기온은 항상 같다.'],'실제 장소에 따른 차이가 있을 수 있어요.'],
- ['관측 누락을 0으로 평균 내면 어떤 문제가 생기나요?','측정되지 않은 값을 실제 관측처럼 섞는다.',['표본 수가 더 정확해진다.','모든 기온은 바뀌지 않는다.','0을 넣어야 관측기 단위가 맞는다.'],'임의의 0은 측정값이 아닙니다.'],
- ['예상한 범위를 벗어난 값의 첫 질문은?','변수·단위·위치·시간이 맞나요?',['어떻게 값을 빨리 없앨까요?','어떤 인근 관측을 원본에 덮어쓸까요?','모든 날짜에 평균을 더할까요?'],'형식 문제와 실제 환경을 먼저 확인해요.'],
- ['나중에 판단을 다시 검토하기 좋은 기록은?','원본과 이상 표시, 분석 제외 여부와 근거',['수정된 숫자만','이상값은 전부 사라진 표','그날의 결론만 적은 파일'],'다른 사람이 판단을 재현할 수 있어야 해요.']
- ]);
+addPracticeLesson(observingLessons,
+"observation-qc",
+"Quality-Checking an Unusual Observation",
+"Separate missing data, plausible weather changes and possible sensor errors.",
+"Explore: Quality-Checking an Unusual Observation",
+[
+  [
+    "Weather boundary",
+    "Temperature falls and wind shifts, followed by cooling at a nearby station.",
+    [
+      "Temperature",
+      "23 → 18°C"
+    ],
+    [
+      "Wind",
+      "South → Northwest"
+    ],
+    [
+      "Nearby stations",
+      "Cooling follows"
+    ]
+  ],
+  [
+    "Isolated spike",
+    "Temperature briefly jumps to 39°C with little change in other variables.",
+    [
+      "Temperature",
+      "23 → 39 → 23°C"
+    ],
+    [
+      "Other variables",
+      "Little change"
+    ],
+    [
+      "Check",
+      "Instrument and timestamps"
+    ]
+  ],
+  [
+    "Missing entry",
+    "No value is available at 14:00.",
+    [
+      "13:00",
+      "23°C"
+    ],
+    [
+      "14:00",
+      "Missing"
+    ],
+    [
+      "15:00",
+      "21°C"
+    ]
+  ]
+],
+"Synthetic quality-control examples. A blank represents missing data.",
+[
+  [
+    "NWS · Surface observations",
+    "https://www.weather.gov/media/directives/010_pdfs/pd01013002curr.pdf"
+  ],
+  [
+    "NWS · Radiosonde observations",
+    "https://www.weather.gov/upperair/factsheet"
+  ]
+],
+[
+  [
+    "Read missing values correctly",
+    "A blank means that the data stream did not supply a usable value. It does not mean zero. Mark an estimate separately if you interpolate."
+  ],
+  [
+    "Look for a physical sequence",
+    "A temperature drop with a wind shift and a similar change at nearby stations can trace a passing boundary. Compare the sequence and timing before interpreting a single reading."
+  ],
+  [
+    "Investigate an isolated spike",
+    "A jump from 23°C to 39°C and back, without other changes, calls for checks on units, timestamp and equipment. Local changes are still possible, so use independent evidence."
+  ],
+  [
+    "Keep an audit trail",
+    "Keep the original value, add a quality flag, and document any exclusion. Check variable, unit, place and time before combining observations."
+  ]
+],
+[
+  "Separate missing data, plausible weather changes and possible sensor errors.",
+  "One station spikes to 39°C while nearby stations stay steady. How should you handle the report?",
+  "Flag it and check equipment and independent observations. Preserve the original entry and the reason for any exclusion."
+],
+[
+  [
+    "What does a blank observation mean?",
+    "Missing data",
+    [
+      "Zero temperature",
+      "Zero rainfall automatically",
+      "A confirmed sensor reading"
+    ],
+    "A blank does not specify a value."
+  ],
+  [
+    "What is the midpoint estimate between 23°C at 13:00 and 21°C at 15:00?",
+    "22°C",
+    [
+      "21°C",
+      "23°C",
+      "44°C"
+    ],
+    "A linear midpoint is 22°C and should be marked as estimated."
+  ],
+  [
+    "Cooling and wind shifts move from one station to another. What could explain this?",
+    "A real weather boundary moved through",
+    [
+      "All stations necessarily failed",
+      "Values must be missing",
+      "The units changed everywhere"
+    ],
+    "An ordered sequence supports a moving feature."
+  ],
+  [
+    "What should you check after a 23→39→23°C spike?",
+    "Time, units, neighbours and instrument history",
+    [
+      "Only the maximum",
+      "Only the graph colour",
+      "Nothing after it returns"
+    ],
+    "A quality check needs context and independent evidence."
+  ],
+  [
+    "A spike appears at only one station. Does that prove error?",
+    "No; check other evidence for a possible local change",
+    [
+      "Yes in every case",
+      "No, it proves a heat wave",
+      "It means the data are zero"
+    ],
+    "A genuinely local change can affect one site."
+  ],
+  [
+    "What is wrong with treating an interpolated value as measured?",
+    "It mixes an estimate with actual observations",
+    [
+      "Interpolation is always exact",
+      "Interpolation preserves sensor evidence",
+      "It changes only the display colour"
+    ],
+    "Label inferred values so readers can distinguish them."
+  ],
+  [
+    "What should match before merging two records?",
+    "Variable, units, location and time",
+    [
+      "Only Fahrenheit or Celsius lettering",
+      "Only file size",
+      "Only the station colour"
+    ],
+    "The records must describe comparable observations."
+  ],
+  [
+    "What should a quality-control log preserve?",
+    "Original value, flag, inclusion decision and evidence",
+    [
+      "Only the replacement value",
+      "Only the cleanest graph",
+      "Only the day of the week"
+    ],
+    "An audit trail makes the decision reproducible."
+  ]
+], true);
 
-addPracticeLesson(airQualityLessons,'mixing-layer','기온 역전과 오염의 수직 혼합','같은 양의 오염물질이 서로 다른 높이까지 섞일 때 농도가 어떻게 달라지는지 계산해요.','같은 양, 다른 혼합층',[
- ['얕은 혼합층','농도 모형의 높이는 200m예요. 같은 양이 좁은 부피에 섞이면 상대 농도가 올라갑니다.',['혼합 높이','200 m'],['상대 농도','3배'],['배출량','같음']],
- ['깊은 혼합층','600m까지 같은 양이 균일하게 섞였다면 200m 사례보다 농도가 3분의 1이에요.',['혼합 높이','600 m'],['상대 농도','1배'],['배출량','같음']],
- ['밤의 기온 역전','지표 근처가 차고 그 위가 따뜻하면 연직 혼합이 억제될 수 있어요. 관측 농도 증가의 가능한 이유 중 하나입니다.',['지표','6°C'],['200m 높이','10°C'],['연직 혼합','억제 가능']]
- ],'균일 혼합 상자 모형입니다. 수평 면적과 오염물질 양은 같고 이동·반응은 제외합니다.',[airSensorSource],[
- ['기온 역전과 혼합','기온 역전은 높이가 올라갈수록 기온이 높아지는 층이에요. 지표 가까운 공기가 차고 그 위가 상대적으로 따뜻하면 찬 공기가 위로 섞이기 어려워지기 쉬워요. 배출이 계속된다면 낮은 영역에 농도가 쌓일 수 있습니다.'],
- ['상자 안에 같은 양 넣기','같은 넓이의 두 상자에 같은 양을 넣고 높이만 200m에서 600m로 늘리면 부피가 세 배입니다. 균일하게 섞였다는 가정에서는 농도가 3분의 1이 돼요. 어느 경우에도 이 계산만으로 실제 입자의 질량이나 시각별 농도를 알아낼 수는 없어요.'],
- ['밤과 낮에 바뀌는 조건','맑고 바람 약한 밤에는 지표가 주변보다 빠르게 식을 수 있고, 낮에는 햇빛이 지표를 데우며 공기의 혼합을 늘릴 수 있어요. 구름, 바람과 대규모 하강도 층의 구조를 바꿉니다. 낮이라고 언제나 역전이 해소된다고 확정하지 마세요.'],
- ['높아진 농도에는 여러 원인','온도 역전과 함께 농도가 올랐다면 혼합 저하와 일치하지만 배출 증가나 외부 유입도 후보예요. 풍향·풍속, 높이별 기온과 주변 측정소를 비교하면 가설을 좁힐 수 있어요. 면적이 작거나 지형이 복잡하면 한 센서 값을 지역 전체로 일반화하지 않습니다.']
- ],['같은 양이 섞이는 부피와 농도의 관계를 계산한다.','혼합 높이가 300m에서 900m로 늘고 양과 수평 면적은 그대로예요. 단순 모형의 농도는?', '부피가 3배이므로 농도는 이전의 3분의 1이에요. 실제로는 배출, 반응, 수평 이동도 함께 변할 수 있습니다.'],[
- ['지표 6°C에서 200m 10°C로 올라가는 층은?','기온 역전층',['기온이 감소하는 층','포화가 확정된 층','기압이 증가하는 층'],'높아질수록 기온이 오르는 구간입니다.'],
- ['같은 양을 같은 넓이에서 200m 대신 600m 높이에 섞으면?','농도가 3분의 1',['농도가 3배','농도가 동일','농도가 2배'],'부피가 세 배이고 양은 같습니다.'],
- ['같은 양, 같은 면적의 혼합 높이가 절반으로 줄면?','단순 모형에서 농도가 2배',['항상 절반','0으로 감소','측정 단위가 바뀐다.'],'농도는 양을 부피로 나눈 값이에요.'],
- ['기온 역전이 농도에 영향을 주는 과정은?','연직 혼합을 줄여 지표층에 축적되기 쉽다.',['곧바로 오염물질이 생성된다.','모든 수평 바람이 멈춘다.','입자의 질량을 즉시 두 배로 만든다.'],'새 배출과 혼합 조건은 다른 과정입니다.'],
- ['역전층이 있고 농도가 늘었어요. 다음 확인은?','풍향, 배출 변화와 주변 관측',['역전이 원인이라고 확정하고 끝낸다.','이전 관측을 지운다.','하루 평균 기압만 본다.'],'유입이나 배출 증가도 같은 결과를 만들 수 있어요.'],
- ['햇빛으로 지표가 데워지면 어떤 변화가 가능할까요?','수직 혼합이 늘 수 있다.',['역전이 어떤 날에도 반드시 강화된다.','입자의 개수가 항상 0이 된다.','기상 조건은 혼합에 영향을 주지 않는다.'],'지표 가열은 상승과 혼합을 도울 수 있습니다.'],
- ['모형에서 고정한 조건은?','수평 면적과 오염물질 양',['배출량이 반드시 두 배','수평 유입과 화학 반응','공기 이동 속도가 반드시 증가'],'높이만 바꿔 부피 변화의 효과를 봅니다.'],
- ['한 지점의 농도를 도시 전체로 넓혀 읽기 전에?','여러 장소와 시간의 관측을 맞춰 본다.',['가장 높은 수치만 대표로 고른다.','센서 높이와 지역은 무시한다.','한 시각만 보면 항상 충분하다.'],'농도는 위치와 시간에 따라 다를 수 있어요.']
- ]);
+addPracticeLesson(airQualityLessons,
+"mixing-layer",
+"Temperature Inversions and Vertical Mixing",
+"Explain why a shallower mixing layer can raise near-surface concentration.",
+"Explore: Temperature Inversions and Vertical Mixing",
+[
+  [
+    "Shallow mixing",
+    "The same mass is mixed through 200 m, giving three times the reference concentration.",
+    [
+      "Mixing height",
+      "200 m"
+    ],
+    [
+      "Relative concentration",
+      "3×"
+    ],
+    [
+      "Emissions",
+      "Unchanged"
+    ]
+  ],
+  [
+    "Deep mixing",
+    "The same mass is mixed through 600 m, giving the reference concentration.",
+    [
+      "Mixing height",
+      "600 m"
+    ],
+    [
+      "Relative concentration",
+      "1×"
+    ],
+    [
+      "Emissions",
+      "Unchanged"
+    ]
+  ],
+  [
+    "Low inversion",
+    "Temperature increases from 6°C near the ground to 10°C at 200 m.",
+    [
+      "Surface",
+      "6°C"
+    ],
+    [
+      "At 200 m",
+      "10°C"
+    ],
+    [
+      "Vertical mixing",
+      "May be suppressed"
+    ]
+  ]
+],
+"Illustrative mixing depths. The dilution comparison holds pollutant mass and horizontal area fixed.",
+[
+  [
+    "EPA · Air sensor guide",
+    "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1017AWL.TXT"
+  ]
+],
+[
+  [
+    "Identify an inversion",
+    "Temperature normally falls through much of the lower atmosphere but can rise through a shallow layer. Air at 6°C near the ground and 10°C at 200 m marks an inversion."
+  ],
+  [
+    "Compare equal pollutant amounts",
+    "If the same mass is mixed over the same horizontal area, volume increases with mixing height. Changing the depth from 200 to 600 m triples the volume and gives one third the concentration."
+  ],
+  [
+    "Why stable layers matter",
+    "An inversion can limit vertical exchange. With ongoing emissions and weak ventilation, pollutants may accumulate near the surface. Daytime heating can deepen mixing."
+  ],
+  [
+    "Check the other variables",
+    "This is a simple dilution model. Wind can bring material in or take it away, and emissions may change. Compare several locations and times before attributing a measured change to mixing alone."
+  ]
+],
+[
+  "Explain why a shallower mixing layer can raise near-surface concentration.",
+  "With equal pollutant mass and area, what happens when mixing depth halves?",
+  "The mixed volume halves and average concentration doubles in the simple model."
+],
+[
+  [
+    "What is air warming with height in a shallow layer called?",
+    "Temperature inversion",
+    [
+      "Rain shadow",
+      "Sea breeze",
+      "Dry deposition"
+    ],
+    "Temperature increases through the layer."
+  ],
+  [
+    "Mixing depth triples at fixed mass and area. Concentration?",
+    "One third",
+    [
+      "Three times",
+      "Unchanged",
+      "Zero"
+    ],
+    "Concentration is mass divided by volume."
+  ],
+  [
+    "Mixing depth halves at fixed mass and area. Concentration?",
+    "Doubles",
+    [
+      "Halves",
+      "Stays unchanged",
+      "Quadruples"
+    ],
+    "Half the volume holds the same mass."
+  ],
+  [
+    "Why can an inversion favour accumulation?",
+    "It can suppress vertical mixing near the surface",
+    [
+      "It eliminates all emissions",
+      "It guarantees rain",
+      "It triples pollutant mass by itself"
+    ],
+    "Less vertical dilution can raise concentration."
+  ],
+  [
+    "What helps distinguish mixing from transported pollution?",
+    "Wind direction, emissions and nearby observations",
+    [
+      "Only the chart title",
+      "Only the clock time",
+      "Only sea-level pressure"
+    ],
+    "Multiple processes can change local concentration."
+  ],
+  [
+    "What can daytime surface heating do?",
+    "Increase vertical mixing",
+    [
+      "Always suppress all mixing",
+      "Remove every particle",
+      "Force a new inversion in every case"
+    ],
+    "Heating can promote turbulence and a deeper mixed layer."
+  ],
+  [
+    "What must stay fixed for the simple depth comparison?",
+    "Horizontal area and pollutant mass",
+    [
+      "Only the concentration",
+      "Only the date",
+      "Only the monitor brand"
+    ],
+    "Depth represents volume only when area is fixed."
+  ],
+  [
+    "What helps test the model in reality?",
+    "Observations matched across places and times",
+    [
+      "One unmatched reading",
+      "Only a theoretical diagram",
+      "A record without timestamps"
+    ],
+    "Matched measurements can expose transport or emission effects."
+  ]
+], true);
 
-addPracticeLesson(airQualityLessons,'particle-transport','바람·비와 미세 입자의 이동','측정소의 미세 입자 농도가 높아지거나 낮아질 때, 이동·희석·제거를 구별해요.','관측소 상류의 바람과 강수 비교',[
- ['약한 바람','배출이 계속되고 바람과 혼합이 약하면 지역 내에 입자가 쌓일 수 있어요.',['풍속','4 km/h'],['상류 상황','유입 단서 없음'],['가설','지역 축적 가능']],
- ['바람과 외부 연무','바람이 강해져도 그 방향에서 입자가 들어오면 농도가 높아질 수 있어요.',['풍속','24 km/h'],['상류 상황','연무 접근'],['가설','외부 이류 가능']],
- ['비가 지난 뒤','일부 입자는 비에 의해 제거될 수 있어요. 농도 하락의 다른 원인으로 풍향 변화도 확인합니다.',['현지 관측','강수 통과'],['PM₂.₅ 농도','45 → 18 µg/m³'],['가설','빗물 제거·바람 변화']]
- ],'가상 관측입니다. 입자 농도이며 대기질 지수나 건강 판단 기준이 아닙니다.',[airSensorSource],[
- ['농도는 공기 부피당 질량','PM₂.₅는 공기 중에 떠 있는 작은 입자 집합을 나타내는 분류입니다. 측정값 30µg/m³는 공기 1m³에 입자 질량이 30µg이라는 뜻이에요. 같은 농도라도 입자의 구성이나 배출원, 농도가 높았던 시간 길이는 다를 수 있습니다.'],
- ['바람을 속도와 방향으로 읽어요','바람은 한 지점에서 정체된 공기를 내보내 희석을 도울 수 있고, 다른 위치의 오염된 공기를 끌어올 수도 있어요. 예를 들어 풍향이 서풍인 경우 서쪽 자료를 먼저 살펴 같은 신호가 앞서 나타났는지 확인합니다. 풍속이 빠를수록 모든 지점에서 농도가 내려간다는 규칙은 없어요.'],
- ['비는 일부 입자를 씻어 내릴 수 있어요','공중 입자는 물방울에 포함되어 떨어지거나, 이미 떨어지는 빗방울에 잡힐 수 있습니다. 하지만 농도가 줄어든 모든 변화가 비 때문이라고 결론 내리기 어려워요. 비와 동시에 공기 덩어리가 바뀌었다면 배경 공기의 이동도 고려해야 합니다.'],
- ['경쟁하는 가설을 관측에 연결','상류 관측소의 농도가 먼저 올라가고 한 시간 뒤 우리 지점이 올랐다면 이류 가설과 맞아요. 우리 지점만 큰 값이면 국지 배출과 센서 환경도 확인합니다. 농도의 평균 기간과 풍향 추세가 같은 시간 범위를 가리키는지도 비교 전에 정리하세요.']
- ],['상류와 하류 관측을 맞춰 이동·희석·제거 가능성을 평가한다.','서풍이 강해진 뒤 서쪽 지점부터 우리 지점까지 농도가 차례로 올랐어요. 우선 확인할 가설은?', '서쪽에서 입자가 유입되었는지 확인해요. 같은 시간대 풍향·농도와 가능한 다른 배출 요인을 함께 봅니다.'],[
- ['30µg/m³가 표현하는 것은?','공기 1m³당 입자의 질량',['기상 경보 단계','입자에 대한 강수 확률','공기 1m³에 비가 고인 깊이'],'질량을 공기 부피로 나눈 수치예요.'],
- ['서풍에서 상류 지점은 어디인가요?','서쪽',['동쪽','항상 남쪽','풍향과 무관하게 도시 중심'],'바람이 서쪽에서 나에게 와요.'],
- ['바람이 강해지면서 입자 농도도 올랐어요. 가능한 설명은?','오염된 공기가 상류에서 유입됐다.',['강풍에는 농도가 항상 감소하므로 불가능하다.','농도가 올라가면 풍향이 무효가 된다.','모든 입자가 그 자리에서 새로 만들어졌다.'],'수평 바람은 희석과 유입 모두에 영향을 줘요.'],
- ['적어도 이류 가설을 지지하는 관측은?','상류 농도 상승이 하류보다 먼저 나타났고 바람도 그쪽에서 왔다.',['두 지점의 날짜가 다르다.','하류 지점 숫자 하나만 크다.','풍향이 반대인데 선행 순서도 없다.'],'관측의 공간·시간 순서가 이동 경로와 맞아요.'],
- ['비 뒤 45→18µg/m³로 변했어요. 차는?','27µg/m³ 감소',['63µg/m³ 증가','18µg/m³ 증가','45µg/m³ 감소'],'45에서 18까지 27만큼 낮아졌어요.'],
- ['비 뒤 농도가 낮아지면 원인을 확정할 수 있나요?','제거와 풍향 변화, 배출 변화도 함께 확인한다.',['감소분 전체가 반드시 빗물 제거다.','농도는 비와 무관하다고 확정한다.','비가 오면 입자는 언제나 0이다.'],'같은 시간에 여러 변화가 함께 일어날 수 있어요.'],
- ['한 지점만 잠깐 튀었다면?','주변 센서와 그 위치의 국지 배출 또는 계기 상태를 비교한다.',['지역 전체의 변화로 바로 확정한다.','상류 자료의 시각을 임의로 바꾼다.','비가 내리지 않아도 빗물 제거라고 쓴다.'],'국지적 영향과 이동하는 넓은 신호를 구분합니다.'],
- ['관측소 두 곳의 PM₂.₅를 비교하기 전에?','측정 단위와 평균 기간을 맞춘다.',['높은 값이 있는 날짜만 고른다.','하나는 최대 풍속으로 대체한다.','누락 값을 모두 0으로 넣는다.'],'시간당 평균과 하루 평균은 다를 수 있어요.']
- ]);
+addPracticeLesson(airQualityLessons,
+"particle-transport",
+"Wind, Rain and Fine Particles",
+"Distinguish transport, dilution and wet removal of fine particles.",
+"Explore: Wind, Rain and Fine Particles",
+[
+  [
+    "Light winds",
+    "At 4 km/h without an upstream plume, local accumulation is possible.",
+    [
+      "Wind speed",
+      "4 km/h"
+    ],
+    [
+      "Upwind conditions",
+      "No transport signal"
+    ],
+    [
+      "Hypothesis",
+      "Local buildup possible"
+    ]
+  ],
+  [
+    "Upstream haze",
+    "At 24 km/h, approaching haze supports transport.",
+    [
+      "Wind speed",
+      "24 km/h"
+    ],
+    [
+      "Upwind conditions",
+      "Haze approaching"
+    ],
+    [
+      "Hypothesis",
+      "Transport possible"
+    ]
+  ],
+  [
+    "Rain passes",
+    "The concentration falls from 45 to 18 µg/m³ as rain passes.",
+    [
+      "Local observation",
+      "Rain band passes"
+    ],
+    [
+      "PM₂.₅ concentration",
+      "45 → 18 µg/m³"
+    ],
+    [
+      "Hypothesis",
+      "Wet removal or wind shift"
+    ]
+  ]
+],
+"Illustrative PM₂.₅ observations. A change in concentration alone does not identify its cause.",
+[
+  [
+    "EPA · Air sensor guide",
+    "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1017AWL.TXT"
+  ]
+],
+[
+  [
+    "Read the concentration",
+    "PM₂.₅ measures the mass of fine particles per volume of air, often in µg/m³. A monitor samples one location over an averaging interval."
+  ],
+  [
+    "Follow the air upstream",
+    "A west wind arrives from the west. An upstream particle increase followed by a downstream increase supports transport if the wind connects the sites. Local emissions can also raise concentrations."
+  ],
+  [
+    "Rain can remove particles",
+    "Drops capture some particles; rain can also coincide with a wind shift or changes in emissions. A fall from 45 to 18 µg/m³ is 27 µg/m³, but the numbers alone do not identify the cause."
+  ],
+  [
+    "Compare monitors fairly",
+    "Match units, time windows and sensor exposure. If only one sensor spikes, compare its surroundings and instrument quality with the other sites."
+  ]
+],
+[
+  "Distinguish transport, dilution and wet removal of fine particles.",
+  "PM₂.₅ falls from 45 to 18 µg/m³ as a rain band passes. What can you report?",
+  "A 27 µg/m³ drop. Wet removal is possible, and wind and source changes should also be checked."
+],
+[
+  [
+    "What does µg/m³ represent here?",
+    "Particle mass per cubic metre of air",
+    [
+      "Number of particles per day",
+      "Wind speed",
+      "Rainfall depth"
+    ],
+    "The units express mass concentration."
+  ],
+  [
+    "Where does a west wind come from?",
+    "West",
+    [
+      "East",
+      "North",
+      "South"
+    ],
+    "Wind direction is named for its origin."
+  ],
+  [
+    "Why might a monitor rise as an upstream plume arrives?",
+    "Polluted air was transported into the area",
+    [
+      "Every particle formed at the monitor",
+      "Rain always creates dust",
+      "The units must have changed"
+    ],
+    "Advection can deliver particles from elsewhere."
+  ],
+  [
+    "What evidence best supports transport?",
+    "The upwind rise came first and wind connected the sites",
+    [
+      "Only a downstream rise with no wind data",
+      "The sites share a name",
+      "The monitors use different time zones"
+    ],
+    "Timing and direction support the path."
+  ],
+  [
+    "How much did 45→18 µg/m³ decline?",
+    "27 µg/m³",
+    [
+      "18 µg/m³",
+      "45 µg/m³",
+      "63 µg/m³"
+    ],
+    "Subtract the later concentration from the earlier one."
+  ],
+  [
+    "A decline coincides with rain. What else matters?",
+    "Wind, emissions and other possible changes alongside wet removal",
+    [
+      "Assume rain was the only cause",
+      "Ignore wind data",
+      "Treat the fall as zero"
+    ],
+    "Multiple processes can act together."
+  ],
+  [
+    "Only one monitor spikes. What should you check?",
+    "Neighbouring monitors, local sources and instrument status",
+    [
+      "Assume all sites rose equally",
+      "Discard all data",
+      "Only the daily maximum"
+    ],
+    "A local source or instrument issue could explain the difference."
+  ],
+  [
+    "What makes two PM₂.₅ reports comparable?",
+    "Matching units and averaging intervals",
+    [
+      "Only matching graph colours",
+      "Only their locations' names",
+      "Using a peak and a daily mean interchangeably"
+    ],
+    "Different averaging windows can describe different behaviour."
+  ]
+], true);
 
-addPracticeLesson(airQualityLessons,'ozone-daily','햇빛과 지표 오존의 하루 변화','지표 오존과 입자 농도가 같은 시간에 함께 높아질 필요가 없는 이유를 비교해요.','하루 중 두 오염물질의 변화',[
- ['08시 · 정체','아침은 입자 농도가 높고 오존이 낮은 가상 사례예요. 얕은 혼합층과 햇빛의 시간 차이를 생각해요.',['시각','08:00'],['PM₂.₅','28 µg/m³'],['지표 오존','20 ppb']],
- ['15시 · 맑은 오후','혼합이 깊어져 입자는 낮고, 햇빛 속 반응으로 지표 오존이 높은 가상 사례예요.',['시각','15:00'],['PM₂.₅','12 µg/m³'],['지표 오존','65 ppb']],
- ['19시 · 햇빛 약해짐','새로 만드는 데 필요한 햇빛이 약해지며 이 사례의 지표 오존은 내려갔어요. 실제 시간 패턴은 지역마다 달라요.',['시각','19:00'],['PM₂.₅','15 µg/m³'],['지표 오존','38 ppb']]
- ],'가상 시간대별 농도입니다. µg/m³와 ppb를 같은 척도로 비교하지 않습니다.',[ozoneSource,airSensorSource],[
- ['지표 오존과 입자는 다른 변수','지표 오존은 가스이고 PM₂.₅는 작은 고체 또는 액체 입자의 집합이에요. 농도 단위도 표에서 다를 수 있습니다. 지표 오존 값이 65ppb, 입자가 12µg/m³라고 해서 지표 오존이 질량 기준으로 약 다섯 배라고 쓰면 안 돼요.'],
- ['햇빛과 재료가 필요해요','지표 오존은 일반적으로 질소산화물과 휘발성 유기 화합물 같은 전구물질이 햇빛이 있는 대기에서 반응하며 생기는 2차 오염물질입니다. 반응과 이동에 시간이 걸리므로 낮 이후에 높은 값이 나타나는 경우가 있어요. 바람이 불면 도시에서 멀리 떨어진 곳으로 생성 재료나 오존이 이동할 수 있습니다.'],
- ['낮에 입자는 줄고 오존은 늘 수 있어요','아침에는 얕은 혼합층으로 지표에서 입자가 상대적으로 많고 오후 지표 가열로 혼합이 깊어지면 농도가 내려갈 수 있어요. 같은 오후의 햇빛은 오존이 생성되는 데 필요한 조건 중 하나예요. 두 변수를 별도 선과 단위로 보면 이런 패턴을 설명하기 쉽습니다.'],
- ['하루 패턴을 규칙으로 고정하지 않기','맑아도 전구물질의 양·화학·이동이 달라지면 오존 피크가 다르게 나타날 수 있어요. 예보와 관측 비교에서는 같은 시간 평균과 지점, 변수 단위를 먼저 맞춥니다. 지표 오존 그래프를 높은 대기의 오존층 관측과 혼동하지 말고 필요한 높이의 자료를 확인하세요.']
- ],['지표 오존과 입자의 시간 변화를 따로 해석한다.','08시와 15시를 비교할 때 입자 농도와 오존 농도가 어느 방향으로 변했나요? 시각별로 왜 다를까요?', '입자는 28에서 12µg/m³로 낮아졌고 오존은 20에서 65ppb로 높아졌어요. 깊어진 혼합과 햇빛 속 화학 반응이 서로 다르게 작용할 수 있습니다.'],[
- ['지표 오존의 대표적인 생성 과정은?','햇빛 속에서 전구물질이 반응한다.',['기존 입자와 항상 같은 질량으로 나온다.','햇빛이 없을 때만 생성된다.','성층권에서 하강할 때만 만들어진다.'],'지표 오존은 흔히 광화학 반응으로 만들어집니다.'],
- ['15시 오존 65ppb, 08시 20ppb의 차이는?','45ppb 증가',['85ppb 감소','65µg/m³ 증가','20ppb 증가'],'같은 변수와 단위끼리 빼요.'],
- ['입자 12µg/m³와 오존 65ppb를 비교할 때?','다른 변수와 단위이므로 수치의 직접 배율을 말하지 않는다.',['오존 입자가 약 다섯 배 많다고 쓴다.','숫자를 단위 없이 더한다.','ppb와 µg/m³는 모든 물질에서 같은 값이다.'],'농도가 표현되는 방식과 물질 종류가 달라요.'],
- ['오후 지표 가열로 혼합이 깊어질 때 지역 입자에는?','같은 양이라면 더 큰 부피에 희석될 수 있다.',['항상 지표에서 두 배로 쌓인다.','모든 오존이 동시에 없어진다.','풍향이 반드시 북쪽이 된다.'],'혼합층이 깊으면 희석이 가능해요.'],
- ['입자가 낮아지고 오존이 높아졌어요. 적절한 해석은?','입자 혼합과 오존의 화학 생성은 서로 다르게 작용할 수 있다.',['둘은 반드시 같은 방향이어야 한다.','둘 중 하나는 무조건 센서 오류다.','입자가 감소하면 오존만 같은 질량만큼 생긴다.'],'두 오염물질의 변화 과정이 다릅니다.'],
- ['오존이 오후에 높은 날의 추가 자료는?','일사·풍향과 전구물질에 관한 자료',['일몰 시각만 보고 농도를 확정','입자의 질량 단위만','지난해 비 온 날 개수'],'햇빛뿐 아니라 재료와 이동도 관련됩니다.'],
- ['오늘 두 물질을 비교할 때 공통으로 맞출 것은?','관측 장소, 시각과 평균 기간',['숫자 단위는 무시하고 색만','오존과 입자의 단위를 한 값으로 합치기','두 센서는 다른 날짜의 최대값을 써도 된다.'],'같은 시공간의 변화를 비교해야 해요.'],
- ['지표 오존 그래프에서 높은 숫자가 나왔어요. 직접 말할 수 있는 것은?','그 지표 관측 장소에서 해당 시각의 농도가 높았다.',['성층권 오존층이 두꺼워졌다.','도시 전체 모든 높이의 오존이 높다.','같은 시각 PM₂.₅도 반드시 높다.'],'관측 높이와 변수에서 결론의 범위를 정합니다.']
- ]);
+addPracticeLesson(airQualityLessons,
+"ozone-daily",
+"Sunlight and Ground-Level Ozone",
+"Read daily ozone and particle measurements without confusing their units or mechanisms.",
+"Explore: Sunlight and Ground-Level Ozone",
+[
+  [
+    "08:00",
+    "Ozone 20 ppb; PM₂.₅ 28 µg/m³.",
+    [
+      "Time",
+      "08:00"
+    ],
+    [
+      "PM₂.₅",
+      "28 µg/m³"
+    ],
+    [
+      "Ground-level ozone",
+      "20 ppb"
+    ]
+  ],
+  [
+    "15:00",
+    "Ozone 65 ppb; PM₂.₅ 12 µg/m³.",
+    [
+      "Time",
+      "15:00"
+    ],
+    [
+      "PM₂.₅",
+      "12 µg/m³"
+    ],
+    [
+      "Ground-level ozone",
+      "65 ppb"
+    ]
+  ],
+  [
+    "19:00",
+    "Ozone 38 ppb; PM₂.₅ 15 µg/m³.",
+    [
+      "Time",
+      "19:00"
+    ],
+    [
+      "PM₂.₅",
+      "15 µg/m³"
+    ],
+    [
+      "Ground-level ozone",
+      "38 ppb"
+    ]
+  ]
+],
+"Illustrative daily readings. The two panels use different units and scales.",
+[
+  [
+    "EPA · Ozone and fine particles",
+    "https://www.epa.gov/sites/default/files/2020-09/documents/epa-454_r-19-003.pdf#page=27"
+  ],
+  [
+    "EPA · Air sensor guide",
+    "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1017AWL.TXT"
+  ]
+],
+[
+  [
+    "How ground-level ozone forms",
+    "Sunlight drives reactions involving nitrogen oxides and volatile organic compounds. Ozone can accumulate as this chemistry proceeds, while wind and mixing also change what the monitor sees."
+  ],
+  [
+    "Read each unit separately",
+    "Ground-level ozone is shown in ppb and PM₂.₅ in µg/m³. In this example ozone rises from 20 to 65 ppb while particles fall from 28 to 12 µg/m³. The numbers cannot be compared as a ratio."
+  ],
+  [
+    "Mixing and chemistry can differ",
+    "A deeper mixed layer can dilute a fixed particle mass. Ozone can rise at the same time if chemical production or transport offsets dilution."
+  ],
+  [
+    "Keep conclusions local",
+    "Match monitor location, observation time and averaging interval. To test a cause for an ozone rise, examine sunlight, winds and precursor measurements."
+  ]
+],
+[
+  "Read daily ozone and particle measurements without confusing their units or mechanisms.",
+  "Ozone rises from 20 to 65 ppb, while PM₂.₅ falls from 28 to 12 µg/m³. How should you explain it?",
+  "Ozone rose by 45 ppb. The different day patterns are compatible with chemical production, mixing and transport acting differently."
+],
+[
+  [
+    "How can ground-level ozone form?",
+    "Precursors react in sunlight",
+    [
+      "Rain directly creates all ozone",
+      "Ozone is identical to dust",
+      "Air pressure alone makes it"
+    ],
+    "Photochemistry involving precursor gases can produce ozone."
+  ],
+  [
+    "How much did ozone rise from 20 to 65 ppb?",
+    "45 ppb",
+    [
+      "20 ppb",
+      "65 ppb",
+      "85 ppb"
+    ],
+    "65 − 20 = 45 ppb."
+  ],
+  [
+    "Can you compare ozone and PM₂.₅ as a direct ratio of displayed values?",
+    "No, they are different variables and units",
+    [
+      "Yes, the raw ratio is always meaningful",
+      "Only by ignoring units",
+      "Yes, both values measure mass per cubic metre"
+    ],
+    "The reported scales differ."
+  ],
+  [
+    "How can deeper mixing affect particles at fixed mass?",
+    "Dilute them through more air",
+    [
+      "Create more particle mass by itself",
+      "Force concentrations to double",
+      "Guarantee a particular ozone value"
+    ],
+    "Larger volume lowers average concentration in the simple model."
+  ],
+  [
+    "Why can PM₂.₅ fall while ozone rises?",
+    "Particle mixing and ozone chemistry can act differently",
+    [
+      "Both measures always describe the same pollutant",
+      "One instrument must be broken",
+      "Sunlight affects all pollutants identically"
+    ],
+    "Different processes determine the two concentrations."
+  ],
+  [
+    "What helps explain an ozone increase?",
+    "Sunlight, winds and precursor information",
+    [
+      "Only the station name",
+      "Only yesterday's temperature",
+      "Only ocean tide"
+    ],
+    "The data help distinguish chemistry from transport."
+  ],
+  [
+    "What should match when comparing measurements?",
+    "Location, time and averaging period",
+    [
+      "Only forecast colours",
+      "Only sensor serial number",
+      "Only the day number"
+    ],
+    "Compare values on matching scales."
+  ],
+  [
+    "What can a high reading directly establish?",
+    "Concentration was high at that surface site and time",
+    [
+      "Every part of the region was equally high",
+      "It predicts tomorrow exactly",
+      "It proves the source"
+    ],
+    "One monitor describes a particular place and interval."
+  ]
+], true);

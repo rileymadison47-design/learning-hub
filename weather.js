@@ -58,7 +58,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const unit = units[unitIndex];
   const course = unit.lessons;
   const unitId = unit.id;
-  const english = Boolean(element('unit-board')) && unitIndex < 10;
+  const english = Boolean(element('unit-board')) && unitIndex < 14;
   if (element('unit-board')) document.documentElement.lang = english ? 'en' : 'ko';
   const copy = (ko, en) => english ? en : ko;
   const unitBoard = element('unit-board');
@@ -71,7 +71,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const courseCode = neuroPage ? 'NEU 101' : astronomyPage ? 'AST 101' : atmosphericPhysicsPage ? 'MET 201' : apBiologyPage ? 'BIO 150' : anatomyPage ? 'BIO 120' : volleyballPage ? 'VBA 101' : 'MET 101';
   function unitLabel(entry, index) {
     const name = entry.title.replace(/^(?:\d+단원|Unit \d+) · /, '');
-    const title = english ? ({ 'surface-weather': 'The Atmosphere and Surface Weather Maps', convection: 'Surface Heating and Convection', forecast: 'Weather Observations and Forecasts', synthesis: 'Large-Scale Winds and Weather Maps', hazards: 'Everyday Weather Hazards', climate: 'From Weather to Climate', 'forecast-practice': 'Forecast Reading: Applied Practice', 'forecast-review': 'Verifying a Forecast', 'regional-weather': 'Coastal and Mountain Weather', 'tropical-weather': 'Tropical Cyclones and Regional Hazards' }[entry.id] || name) : name;
+    const title = english ? ({ 'surface-weather': 'The Atmosphere and Surface Weather Maps', convection: 'Surface Heating and Convection', forecast: 'Weather Observations and Forecasts', synthesis: 'Large-Scale Winds and Weather Maps', hazards: 'Everyday Weather Hazards', climate: 'From Weather to Climate', 'forecast-practice': 'Forecast Reading: Applied Practice', 'forecast-review': 'Verifying a Forecast', 'regional-weather': 'Coastal and Mountain Weather', 'tropical-weather': 'Tropical Cyclones and Regional Hazards', 'field-observations': 'Reading Weather Observations', 'air-quality': 'Weather and Air Quality', 'cloud-particles': 'How Cloud Particles Become Precipitation', 'urban-weather': 'Urban Heat by Day and Night' }[entry.id] || name) : name;
     return (english ? 'Unit ' + (index + 1) : (index + 1) + '단원') + ' · ' + title;
   }
   const position = course.findIndex(item => item.id === lesson.id);
@@ -416,13 +416,13 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     const setting = rows[0][1];
     ctx.fillStyle = '#dae9d5';
     ctx.fillRect(24, 188, 382, 33);
-    if (setting === '햇빛 받는 벽') {
+    if (setting === 'Sunlit wall') {
       ctx.fillStyle = '#c59171';
       ctx.fillRect(235, 60, 116, 128);
       for (const y of [87, 114, 141, 168]) line([[235, y], [351, y]], '#ab785d', 2);
       dot(80, 79, 16, '#f5b94e');
       line([[98, 88], [179, 127]], '#d29535', 2);
-    } else if (setting === '나무 그늘') {
+    } else if (setting === 'Tree shade') {
       ctx.fillStyle = '#7e6749';
       ctx.fillRect(263, 98, 15, 90);
       dot(265, 82, 50, '#7aab77');
@@ -436,7 +436,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     line([[175, 137], [175, 188]], '#405c6b', 3);
     dot(175, 134, 5, '#9a4a22');
     text(setting, 24, 37);
-    text('센서 ' + rows[1][1], 25, 250, '#153d52', 16);
+    text('Sensor ' + rows[1][1], 25, 250, '#153d52', 16);
   }
 
   function soundingProfile(rows) {
@@ -456,14 +456,14 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       const points = parse(value).map((temperature, index) => [x(temperature), y(index)]);
       line(points, color, 4);
       points.forEach(([pointX, pointY]) => dot(pointX, pointY, 5, color));
-      text(label, 240 + i * 66, 37, color, 16);
+      text(label, 215 + i * 110, 37, color, 14);
     });
-    text('높이 (km)', 25, 36, '#183954', 14);
-    text('온도 (°C)', 325, 260, '#183954', 14);
+    text('Height (km)', 25, 36, '#183954', 14);
+    text('Temperature (°C)', 325, 260, '#183954', 14);
   }
 
   function mixingLayer(rows) {
-    if (rows[0][0] !== '혼합 높이') return forecastRows(rows);
+    if (rows[0][0] !== 'Mixing height') return forecastRows(rows);
     const height = Number.parseInt(rows[0][1], 10) * 0.23;
     const bottom = 214;
     ctx.fillStyle = '#d8eaf4';
@@ -473,16 +473,16 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     for (let i = 0; i < 16; i++) {
       dot(88 + (i * 61) % 254, bottom - 6 - (i * 13) % (height - 12), 3.1, '#8a4727');
     }
-    text('같은 양을 서로 다른 높이에 섞기', 24, 34, '#183954', 17);
-    text(rows[0][1] + ' · 상대 농도 ' + rows[1][1], 31, 256, '#183954', 17);
+    text('Equal mass, different mixing depths', 24, 34, '#183954', 17);
+    text(rows[0][1] + ' · Relative concentration ' + rows[1][1], 31, 256, '#183954', 17);
   }
 
   function dailyAirChart(rows) {
-    const times = ['08시', '15시', '19시'];
+    const times = ['08:00', '15:00', '19:00'];
     const selection = ['08:00', '15:00', '19:00'].indexOf(rows[0][1]);
     const series = [
       ['PM₂.₅ (µg/m³)', [28, 12, 15], 30, '#216685'],
-      ['지표 오존 (ppb)', [20, 65, 38], 70, '#9a502b']
+      ['Ground-level ozone (ppb)', [20, 65, 38], 70, '#9a502b']
     ];
     for (const [panel, [label, values, maximum, color]] of series.entries()) {
       const left = 29 + panel * 199;
@@ -518,8 +518,8 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     const value = rows[0][1];
     const warm = lesson.theme === 'warm-rain';
     const hail = lesson.theme === 'hail-growth';
-    const fall = ['구름 아래 낙하', '눈 결정', '낙하'].includes(value);
-    const growth = ['큰 방울이 추월', '물방울과 얼음', '성장'].includes(value);
+    const fall = ['Falling below cloud base', 'Snow crystals', 'Fall'].includes(value);
+    const growth = ['Large drops overtake', 'Droplets and ice', 'Growth'].includes(value);
     ctx.fillStyle = '#dbeaf4';
     ctx.beginPath();
     ctx.roundRect(24, 62, 382, 105, 32);
@@ -534,7 +534,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       ctx.fillStyle = '#f1e6d7';
       ctx.fillRect(25, 173, 380, 54);
       particleSymbol(x, 195, warm ? 5 : 8, hail);
-      if (!(warm && value === '구름 아래 낙하')) particleSymbol(x, 218, 5, hail);
+      if (!(warm && value === 'Falling below cloud base')) particleSymbol(x, 218, 5, hail);
       arrow([x + 28, 116], [x + 28, 210], '#547b95');
     } else if (growth && hail) {
       arrow([287, 147], [287, 81], '#a65d37');
@@ -547,25 +547,25 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   }
 
   function surfaceAir(rows) {
-    if (rows[0][0] !== '표면 온도') return forecastRows(rows);
-    compareBars([['표면', Number.parseInt(rows[0][1], 10)], ['공기', Number.parseInt(rows[1][1], 10)]], 0, 55, '온도 (°C)');
+    if (rows[0][0] !== 'Surface temperature') return forecastRows(rows);
+    compareBars([['Surface', Number.parseInt(rows[0][1], 10)], ['Air', Number.parseInt(rows[1][1], 10)]], 0, 55, 'Temperature (°C)');
     text(rows[2][1], 25, 44, '#183954', 18);
   }
 
   function cityNight(rows) {
-    const points = ['18시', '22시', '02시'];
+    const points = ['18:00', '22:00', '02:00'];
     const selected = points.indexOf(rows[0][1]);
-    const { x, y } = climateAxes([20, 23, 26, 29, 32], '공기 온도 (°C)', points);
+    const { x, y } = climateAxes([20, 23, 26, 29, 32], 'Air temperature (°C)', points);
     ctx.fillStyle = '#e5f1f5';
     ctx.fillRect(x(selected) - 21, 53, 42, 159);
-    for (const [series, color, label] of [[[31, 28, 25], '#a64c28', '도시'], [[29, 23, 23], '#216685', '교외']]) {
+    for (const [series, color, label] of [[[31, 28, 25], '#a64c28', 'City'], [[29, 23, 23], '#216685', 'Suburb']]) {
       const plot = series.map((value, index) => [x(index), y(value)]);
       line(plot, color, 3);
       plot.forEach(([pointX, pointY], index) => dot(pointX, pointY, index === selected ? 7 : 4, color));
-      text(label, label === '도시' ? 250 : 316, 28, color, 15);
+      text(label, label === 'City' ? 250 : 316, 28, color, 15);
     }
     const difference = Number.parseInt(rows[1][1], 10) - Number.parseInt(rows[2][1], 10);
-    text('선택한 시각의 도시 − 교외: ' + difference + '°C', 26, 263, '#183954', 15);
+    text('City − suburb: ' + difference + '°C', 26, 263, '#183954', 15);
   }
 
   function snowWater(rows) {
