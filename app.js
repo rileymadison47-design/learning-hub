@@ -23,7 +23,7 @@ lesson.questions.forEach(({ prompt, points, answer, rubric }, index) => {
   card.className = 'question';
   const label = document.createElement('label');
   label.htmlFor = `answer-${index}`;
-  label.textContent = `${index + 1}. ${prompt} (${points}점)`;
+  label.textContent = `${index + 1}. ${prompt} (${points}${languageCopy('점', ' points')})`;
   const input = document.createElement('textarea');
   input.id = label.htmlFor;
   input.rows = 3;
@@ -37,13 +37,13 @@ lesson.questions.forEach(({ prompt, points, answer, rubric }, index) => {
   byId('questions').append(card);
 
   const model = document.createElement('p');
-  model.textContent = `${index + 1}. ${answer} 채점 기준 — ${rubric}`;
+  model.textContent = `${index + 1}. ${answer} ${languageCopy('채점 기준', 'Scoring guide')} — ${rubric}`;
   byId('rubrics').append(model);
   const scoreLabel = document.createElement('label');
   scoreLabel.textContent = `${index + 1}번`;
   const select = document.createElement('select');
-  select.setAttribute('aria-label', `${index + 1}번 점수`);
-  select.add(new Option('선택', ''));
+  select.setAttribute('aria-label', `${languageCopy(index + 1 + '번 점수', 'Score for question ' + (index + 1))}`);
+  select.add(new Option(languageCopy('선택', 'Select'), ''));
   for (let point = 0; point <= points; point++) select.add(new Option(`${point} / ${points}`, String(point)));
   scores.push(select);
   scoreLabel.append(select);

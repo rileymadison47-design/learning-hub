@@ -14,7 +14,7 @@
     });
     byId('layer-buttons').append(button);
     const row = byId('layer-table').insertRow();
-    const range = index === 4 ? '약 600 km 이상' : `약 ${layer.min}–${layer.max} km`;
+    const range = index === 4 ? 'About 600 km and above' : `About ${layer.min}–${layer.max} km`;
     for (const content of [`${layer.name} (${layer.english})`, range, layer.trend]) {
       row.insertCell().textContent = content;
     }
@@ -26,10 +26,10 @@
     const selected = lesson.layers.findLastIndex(layer => km >= layer.min);
     const layer = lesson.layers[selected];
     byId('height').textContent = `${km} km`;
-    altitude.setAttribute('aria-valuetext', `${km} 킬로미터, ${layer.name}`);
+    altitude.setAttribute('aria-valuetext', `${km} kilometres, ${layer.name}`);
     layerButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === selected)));
     const heading = document.createElement('h4');
-    heading.textContent = `${layer.name} · ${layer.english}`;
+    heading.textContent = `${layer.name}`;
     const fact = document.createElement('p');
     fact.textContent = `${layer.trend}. ${layer.detail}`;
     byId('layer-fact').replaceChildren(heading, fact);
@@ -54,9 +54,9 @@
       ctx.fillText(`${item.min} km`, 6, y(index) - 6);
     });
     ctx.fillStyle = '#203759';
-    ctx.fillText('차가움', 10, height - 7);
+    ctx.fillText('Colder', 10, height - 7);
     ctx.textAlign = 'right';
-    ctx.fillText('따뜻함 →', width - 8, height - 7);
+    ctx.fillText('Warmer →', width - 8, height - 7);
     ctx.strokeStyle = '#101f31';
     ctx.lineWidth = 3;
     ctx.beginPath();

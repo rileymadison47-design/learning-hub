@@ -1,178 +1,784 @@
 'use strict';
 
 const metStudy = {
-  'met-101-atmosphere': {
-    goals: ['고도-온도 자료에서 네 층의 온도 변화 방향을 읽는다.', '기온과 기압의 높이에 따른 변화를 구분한다.', '관측값으로 대류권계면을 추정하되 한계도 설명한다.'],
-    chapters: [
-      ['1. 대기는 위로 갈수록 왜 희박할까?',
-        '지구의 중력은 공기를 지표 쪽에 모읍니다. 낮은 곳에는 그 위로 공기가 많이 쌓여 있어 기압이 큽니다. 산으로 올라가면 머리 위의 공기 기둥이 짧아지므로 기압이 낮아져요. 이 변화는 기온과 따로 생각해야 합니다. 높은 곳의 기온이 일정하거나 이전보다 높아지는 층에서도, 공기 기둥은 계속 줄어들어 기압은 대체로 낮아집니다.',
-        '해수면에 가까운 곳에서 압력이 약 1000 hPa인 예를 떠올려 보세요. 더 높은 산의 압력이 800 hPa라면 그곳의 온도가 800이라는 뜻은 아니에요. hPa는 압력, °C는 온도의 단위입니다. 풍선 그림에 온도 선이 왼쪽으로 움직인다는 사실만으로 기압 값을 읽을 수도 없어요.'],
-      ['2. 풍선 그래프는 위로 한 줄씩 읽어요',
-        '그림에서 세로 방향은 고도이고, 가로 방향은 상대적인 온도입니다. 볼펜으로 온도선을 밑에서 위로 따라가 보세요. 위로 가며 선이 왼쪽으로 움직이면 기온이 낮아지고 오른쪽이면 높아져요. 맨 밑 대류권은 대체로 왼쪽, 성층권은 대체로 오른쪽, 중간권은 다시 왼쪽, 열권은 다시 오른쪽으로 갑니다.',
-        '층 구분에는 온도의 경향을 사용하지만, 대류권에서 작은 구간이 따뜻해졌다고 바로 성층권이 되는 건 아니에요. 예를 들어 맑은 밤 지표가 빠르게 식으면 300 m 높이의 공기가 바로 아래보다 따뜻할 수 있습니다. 이런 국지적인 기온 역전이 있어도 여전히 대류권일 수 있어요.'],
-      ['3. 대류권에 날씨가 집중되는 이유',
-        '태양 에너지의 일부는 지표에 흡수되고, 지표는 바로 위 공기와 에너지를 주고받습니다. 따뜻하고 습한 공기 일부가 올라가면 주변 기압이 낮아져 팽창하며 식습니다. 온도가 포화에 가까워지면 수증기가 응결해 구름 방울이 생길 수 있지요. 수증기의 많은 부분이 낮은 대기에 있어서 우리가 일상에서 보는 구름과 강수도 주로 이곳에서 일어납니다.',
-        '성층권에서는 다른 가열 과정이 중요합니다. 오존이 자외선을 흡수하면서 위쪽이 더 따뜻해지는 경향이 생겨요. 일반적으로 이런 온도 구조에서는 공기가 위아래로 크게 섞이기 어려워집니다. 키가 큰 뇌우 구름이 대류권 꼭대기 가까이에서 모루처럼 퍼지는 사진을 여기와 연결할 수 있어요. 강한 상승이 경계를 잠깐 넘는 경우도 있습니다.'],
-      ['4. 관측 자료에서 경계를 찾는 예',
-        '가상 관측에서 0 km의 기온이 16°C, 5 km가 −17°C, 10 km가 −48°C, 12 km가 −54°C, 15 km가 −51°C라고 해볼게요. 5→10 km에서 31°C 낮아졌고 12→15 km에서 3°C 높아졌습니다. 이 자료로는 12 km 안팎이 온도 경향이 바뀌는 후보예요. 관측점 사이를 촘촘히 재면 후보를 좁힐 수 있어요.',
-        '이 그림의 각 층을 같은 높이로 그린 것은 온도 경향을 읽기 쉽게 하려는 선택입니다. 12–50 km 구간과 85–600 km 구간의 그림 높이가 같아도 실제 두께는 크게 달라요. 경계 높이 역시 장소와 계절에 따라 바뀝니다. 교과 그림의 대표 수치 하나로 특정 장소의 층 경계를 확정하지 마세요.']
+  "met-101-atmosphere": {
+    "goals": [
+      "Read a temperature profile",
+      "distinguish temperature from pressure",
+      "estimate the tropopause."
     ],
-    guided: ['풍선으로 경계 양쪽을 비교해요', '풍선을 5 km, 10 km, 20 km, 40 km로 옮겨 보세요. 움직이기 전에 5→10 km와 20→40 km에서 온도 방향이 같을지 예상해 보고, 두 구간을 따로 기록하세요. 마지막으로 같은 이동에서 기압이 어떻게 바뀔지 추론해 보세요.', '5→10 km는 냉각, 20→40 km는 가열 경향입니다. 기압은 위쪽에 놓인 공기의 무게와 연결되므로 두 구간 모두 고도 상승과 함께 낮아지는 쪽입니다.'],
-    sources: [['NOAA 대기의 층','https://www.noaa.gov/jetstream/atmosphere/layers-of-atmosphere'], ['NOAA 기압과 고도','https://www.noaa.gov/jetstream/atmosphere/air-pressure']],
-    quiz: [
-      ['풍선을 20 km에서 40 km로 올렸습니다. 모형에서 기대하는 기온과 기압 변화 조합은?', ['기온 하강·기압 하강','기온 상승·기압 하강','기온 상승·기압 상승','기온 일정·기압 상승'], 1, '성층권은 온도가 높아지는 경향이 있고 기압은 고도가 높아지며 감소합니다.'],
-      ['온도선이 위로 올라가며 왼쪽으로 기웁니다. 그래프에서 직접 읽을 수 있는 것은?', ['그 층의 실제 두께','기압이 감소하는 속도','그 구간의 기온 하강','층 안에 물방울이 생긴다는 사실'], 2, '가로축은 온도이고 고도축도 그림에서 단순화되었어요. 다른 변수는 직접 읽을 수 없습니다.'],
-      ['지표 0°C, 300 m 3°C, 2 km −5°C입니다. 가장 타당한 설명은?', ['300 m에서 성층권 시작','300 m에서 기압이 지표보다 증가','2 km에서 다시 대류권 시작','대류권 안에 낮은 기온 역전이 있을 수 있음'], 3, '짧은 구간의 역전은 대류권 안에서도 생길 수 있습니다.'],
-      ['기온이 10 km −48°C, 12 km −54°C, 15 km −51°C입니다. 기온 경향만 볼 때 경계 후보는?', ['12 km 부근','10 km 아래 전체','15 km 위라고 확정','세 지점의 평균 고도에 항상 있음'], 0, '12 km 부근까지 냉각되다 이후 가열된다는 단서예요. 더 촘촘한 관측이 필요합니다.'],
-      ['성층권의 위쪽이 따뜻해지는 경향과 가장 관련 있는 과정은?', ['기압이 고도와 함께 증가','오존의 자외선 흡수','차가운 지표의 직접 냉각','수증기 증가로 빗방울 생성'], 1, '성층권 오존이 태양 자외선을 흡수하며 열을 전달합니다.'],
-      ['공기가 상승해 구름이 생기는 설명 중 가장 적절한 것은?', ['기압 감소 → 팽창 냉각 → 포화에 가까워지면 응결','기압 증가 → 팽창 → 수증기 사라짐','기압 감소 → 압축 → 가열','수증기가 많을수록 냉각 없이 바로 강수'], 0, '상승하는 공기는 낮은 압력에서 팽창·냉각하고, 조건이 맞으면 응결합니다.'],
-      ['두 층이 그림에서 같은 높이를 차지합니다. 이 그림으로 말할 수 있는 것은?', ['두 층의 실제 두께가 같다','두 층의 기압 차가 같다','온도 증가·감소 방향을 비교할 수 있다','두 층에 포함된 공기 질량이 같다'], 2, '그림의 고도축은 층마다 펼친 것으로 실제 기하학적 두께와 같지 않습니다.'],
-      ['기온 경계가 적도 쪽에서는 더 높고 극 쪽에서는 더 낮게 관측됐습니다. 다음 분석은?', ['두 위치 기압을 같다고 가정','둘 중 하나의 관측을 버림','모든 곳에 12 km를 적용','장소별 온도 경향을 사용해 각 경계를 다시 추정'], 3, '대류권계면의 실제 고도는 장소와 계절에 따라 달라집니다.']
+    "chapters": [
+      [
+        "Why pressure drops with height",
+        "Gravity holds the atmosphere close to Earth. At sea level, air supports the weight of a taller column above it than at a mountain summit. This is why pressure falls with height even in a layer where temperature rises. A reading in hPa measures pressure, while °C measures temperature."
+      ],
+      [
+        "Follow the balloon profile",
+        "Read altitude vertically and temperature horizontally. Moving left as you climb means cooling. The general pattern is cooling in the troposphere, warming in the stratosphere, cooling in the mesosphere and warming in the thermosphere. A shallow nighttime inversion can still be part of the troposphere."
+      ],
+      [
+        "Why weather is concentrated near the ground",
+        "The surface absorbs sunlight and exchanges energy with nearby air. As moist air rises, it expands in lower pressure and cools. At saturation, water vapor can condense into cloud droplets. In the stratosphere, ozone absorbs ultraviolet radiation, contributing to a temperature profile that discourages vertical mixing."
+      ],
+      [
+        "Estimate a boundary from measurements",
+        "Suppose temperatures at 10, 12 and 15 km are −48, −54 and −51°C. The change from cooling to warming suggests a boundary near 12 km. More measurements would narrow that estimate. The diagram stretches layers for clarity, and the actual tropopause varies with latitude and season."
+      ]
+    ],
+    "guided": [
+      "Compare the two layers",
+      "Move the balloon from 5 to 10 km and from 20 to 40 km. Predict temperature and pressure changes for each interval.",
+      "The first interval cools and the second warms. Pressure falls in both intervals."
+    ],
+    "sources": [
+      [
+        "NOAA · Layers of the Atmosphere",
+        "https://www.noaa.gov/jetstream/atmosphere/layers-of-atmosphere"
+      ],
+      [
+        "NOAA · Air Pressure",
+        "https://www.noaa.gov/jetstream/atmosphere/air-pressure"
+      ]
+    ],
+    "quiz": [
+      [
+        "Balloon rises from 20 to 40 km. What happens?",
+        [
+          "Temperature and pressure fall",
+          "Temperature rises and pressure falls",
+          "Temperature and pressure rise",
+          "Temperature stays constant and pressure rises"
+        ],
+        1,
+        "In the stratosphere temperature generally rises with height while pressure falls."
+      ],
+      [
+        "The line slopes left as altitude rises. What can you read directly?",
+        [
+          "Actual layer thickness",
+          "Rate of pressure decrease",
+          "Temperature falls",
+          "Cloud droplets form"
+        ],
+        2,
+        "The horizontal axis shows temperature."
+      ],
+      [
+        "The surface is 0°C, 300 m is 3°C and 2 km is −5°C. What could explain this?",
+        [
+          "The stratosphere starts at 300 m",
+          "Pressure increases at 300 m",
+          "The troposphere restarts at 2 km",
+          "A shallow inversion in the troposphere"
+        ],
+        3,
+        "A local inversion does not change the identity of the layer."
+      ],
+      [
+        "At 10, 12 and 15 km temperatures are −48, −54 and −51°C. Where is the likely boundary?",
+        [
+          "Near 12 km",
+          "Everywhere below 10 km",
+          "Definitely above 15 km",
+          "Always the mean altitude"
+        ],
+        0,
+        "The temperature trend changes near 12 km."
+      ],
+      [
+        "What helps explain warming with height in the stratosphere?",
+        [
+          "Pressure increases with height",
+          "Ozone absorbs ultraviolet radiation",
+          "The cold ground directly cools it",
+          "More water vapor creates rain"
+        ],
+        1,
+        "Ozone absorbs solar ultraviolet energy."
+      ],
+      [
+        "Which sequence explains cloud formation in rising air?",
+        [
+          "Lower pressure → expansion and cooling → condensation near saturation",
+          "Higher pressure → expansion → vapor disappears",
+          "Lower pressure → compression → warming",
+          "More vapor → immediate rain without cooling"
+        ],
+        0,
+        "Rising air expands and cools in lower surrounding pressure."
+      ],
+      [
+        "Two layers look equally tall. What comparison does this diagram support?",
+        [
+          "Equal actual thickness",
+          "Equal pressure differences",
+          "Direction of temperature change",
+          "Equal mass of air"
+        ],
+        2,
+        "The diagram stretches the altitude axis to show each trend."
+      ],
+      [
+        "The boundary is higher near the equator than near the poles. What should you do?",
+        [
+          "Assume pressure is identical",
+          "Discard one observation",
+          "Use 12 km everywhere",
+          "Estimate each boundary from its own temperature profile"
+        ],
+        3,
+        "The tropopause varies with place and season."
+      ]
     ]
   },
-  'met-101-wind': {
-    goals: ['같은 기준 높이의 기압을 비교해야 하는 이유를 설명한다.', '등압선의 값 차와 거리로 기압 경도의 크기를 비교한다.', '기압 차로 생기는 힘과 실제 지표 바람을 구분한다.'],
-    chapters: [
-      ['1. 기압 값은 어떤 높이를 기준으로 했나요?',
-        '같은 날에 산 정상과 해안에서 재면 산 정상은 보통 압력이 낮습니다. 그 위에 남은 공기의 양이 적기 때문이에요. 산 정상에서 850 hPa, 해안에서 1015 hPa가 측정됐어도 하나의 지도에서 그대로 저기압과 고기압을 비교할 수 없습니다. 높이의 효과가 값의 차이에 들어 있기 때문이에요.',
-        '지상 분석 지도에서는 관측 기압을 공통의 해수면 높이로 보정한 해면기압을 사용합니다. 이렇게 하면 서로 다른 높이에서 관측한 장소들도 날씨와 관련된 수평 기압 차를 비교하기 쉬워져요. 지도 제목에서 해면기압인지, 다른 고도의 분석인지 먼저 확인하세요.'],
-      ['2. 등압선 간격을 수치로 바꿔 보기',
-        '등압선은 지도 위에서 같은 기압 값을 이은 선입니다. 두 선의 값이 1016 hPa와 1012 hPa라면 차이는 4 hPa예요. 두 선을 가로질러 50 km가 걸린다면 100 km당 8 hPa, 200 km가 걸린다면 100 km당 2 hPa만큼 달라집니다. 앞쪽의 기압 경도가 네 배인 셈입니다.',
-        '선의 간격을 비교할 때 두 지도의 기압 표시 간격과 지도의 거리 축척이 같은지 확인하세요. A에서 2 hPa가 50 km에 걸쳐 바뀌고 B에서 8 hPa가 100 km에 걸쳐 바뀌면, B의 선이 두 배 멀어도 B의 경도가 더 큽니다. 숫자 없이 선 모양만 보는 습관으로는 이런 자료를 놓치기 쉬워요.'],
-      ['3. 압력의 힘과 바람의 방향',
-        '압력이 더 높은 쪽의 공기는 낮은 쪽보다 더 세게 밀어요. 그 차이로 생긴 기압 경도력은 등압선에 직각으로 높은 기압에서 낮은 기압 쪽을 향합니다. 공기가 움직이면 지구 자전에 따른 코리올리 효과가 나타나 북반구에서 진행 방향의 오른쪽으로 휘는 경향이 생깁니다.',
-        '지표 마찰은 바람을 늦춥니다. 그래서 북반구 낮은 층의 공기는 저기압 주변을 대체로 반시계 방향으로 돌며 중심 쪽으로 비스듬히 들어가요. 산이나 해안 부근의 실제 바람은 이 모형과 다를 수 있습니다. 지도에 그린 기압 경도력의 화살표를 지상 바람의 화살표로 그대로 복사하지 마세요.'],
-      ['4. 중심 기압보다 내가 선 곳의 간격',
-        '낮은 중심 기압이 표시된 기압계라도 중심 부근 등압선이 듬성듬성하면 그 지점의 바람이 가장 강하다고 단정할 수 없어요. 반대로 중심에서 떨어진 부분에 등압선이 빽빽하게 몰릴 수 있습니다. 원하는 지점에서 이웃한 선의 값, 간격, 지형을 읽는 순서를 기억하세요.',
-        '지도를 보고 추정한 강한 바람과 실제 관측소 풍속이 어긋날 때는 분석 시각이 같은지, 지도에서 비교한 곳과 관측소 사이에 지형 차가 있는지 확인합니다. 경도는 좋은 첫 단서이지만 관측을 대체하지는 않아요.']
+  "met-101-wind": {
+    "goals": [
+      "Compare pressure at a common reference level",
+      "calculate gradients",
+      "distinguish pressure force from actual wind."
     ],
-    guided: ['그림의 4 hPa를 다른 숫자로 바꿔요', '장면 하나에서는 기압 차 2 hPa가 50 km에 걸쳐, 다른 장면에서는 8 hPa가 100 km에 걸쳐 나타난다고 가정해 보세요. 둘을 100 km당 변화량으로 바꾼 뒤 더 큰 경도를 고르세요.', '첫 장면은 4 hPa/100 km, 둘째는 8 hPa/100 km입니다. 같은 단위로 바꾸면 선이 더 멀리 떨어진 둘째 장면의 경도가 오히려 더 큽니다.'],
-    sources: [['NOAA 기압 기준','https://www.noaa.gov/jetstream/atmosphere/air-pressure'],['NOAA 바람의 원인','https://www.noaa.gov/jetstream/synoptic/origin-of-wind']],
-    quiz: [
-      ['산 850 hPa, 해안 1015 hPa의 관측 기압을 비교하려고 합니다. 먼저 필요한 것은?', ['해면기압처럼 기준 높이를 맞춘 값','둘의 기온 차만 비교','산 기압값을 저기압 중심값으로 사용','두 기압을 평균한 값'], 0, '기압은 높이와 함께 낮아지므로 동일 기준으로 보정한 값부터 읽습니다.'],
-      ['4 hPa 차이가 50 km에서 나타납니다. 100 km당 기압 차는?', ['2 hPa','4 hPa','8 hPa','12 hPa'], 2, '거리 100 km는 50 km의 두 배이므로 변화량도 두 배로 환산합니다.'],
-      ['A는 4 hPa/100 km, B는 6 hPa/200 km입니다. 어느 경도가 더 큽니까?', ['B가 더 큼','서로 같음','절대 기압을 몰라 비교 불가','A가 더 큼'], 3, 'B는 100 km당 3 hPa이므로 A보다 작습니다.'],
-      ['등압선에 직각으로 향하는 힘의 방향은?', ['낮은 기압에서 높은 기압','높은 기압에서 낮은 기압','언제나 동쪽','등압선과 나란함'], 1, '기압 경도력은 더 높은 기압에서 낮은 기압 쪽을 향해 등압선에 직각입니다.'],
-      ['북반구 저기압 부근의 지표 바람은 보통 어떻게 붑니까?', ['시계 방향으로 돌며 중심에서 멀어짐','저기압으로 항상 직선 이동','반시계로 돌며 중심 쪽으로 조금 들어감','등압선의 간격이 언제나 방향만 결정'], 2, '북반구 저기압 순환과 지표 마찰의 효과가 함께 나타납니다.'],
-      ['중심값 985 hPa인 곳과 주변 1000 hPa인 띠를 비교합니다. 강풍 후보를 찾는 새 단서는?', ['각 지점 주변 등압선의 값 차와 간격','985와 1000의 차만 사용','지도에서 L 글자의 크기','가장 낮은 값인 지점을 무조건 선택'], 0, '바람과 연관된 것은 중심값 자체보다 관심 지점의 거리당 기압 차입니다.'],
-      ['서로 다른 축척의 두 지도에서 선 간격만 눈으로 비교하면 어떤 문제가 있나요?', ['두 지도의 등압선은 온도선으로 바뀜','같은 화면 간격이 실제로는 다른 거리일 수 있음','모든 기압 단위가 Pa로 바뀜','보정된 기압은 서로 비교 불가'], 1, '지도상 간격을 실제 거리로 바꾸고 이웃한 선의 기압 값 차도 확인해야 해요.'],
-      ['지도에서 바람이 강할 것으로 봤지만 관측이 약합니다. 가장 좋은 후속 확인은?', ['관측 시각과 지형, 관측소 위치를 맞춰 비교','지도 기압 숫자를 지상 풍속으로 고침','한 개의 중심값으로 결론 확정','현장 관측은 전부 무시'], 0, '시간과 위치·지형을 먼저 점검하면 모델이 놓친 국지 차이를 설명할 수 있어요.']
+    "chapters": [
+      [
+        "Compare pressures fairly",
+        "A summit reading of 850 hPa and a coastal reading of 1015 hPa include the effect of elevation. A surface analysis usually uses sea-level pressure so horizontal differences are easier to compare. Check the reference level on the map first."
+      ],
+      [
+        "Turn isobar spacing into a gradient",
+        "Isobars connect equal pressure. A difference of 4 hPa across 50 km is 8 hPa per 100 km. Across 200 km it is 2 hPa per 100 km. When comparing maps, check both contour intervals and map scale."
+      ],
+      [
+        "Force is not the same as wind direction",
+        "The pressure gradient force points across the isobars from higher pressure to lower pressure. The Coriolis effect deflects moving air to the right in the Northern Hemisphere. With surface friction, wind around a Northern Hemisphere low generally spirals inward counterclockwise."
+      ],
+      [
+        "Look at the gradient where you are",
+        "The lowest central pressure does not automatically identify the strongest local wind. Read the nearby change in pressure over distance. If a station reports weaker winds than expected, check the observation time, exposure and local terrain."
+      ]
+    ],
+    "guided": [
+      "Compare two gradients",
+      "Compare a 2 hPa change over 50 km and an 8 hPa change over 100 km.",
+      "They are 4 and 8 hPa per 100 km. The second gradient is stronger."
+    ],
+    "sources": [
+      [
+        "NOAA · Air Pressure",
+        "https://www.noaa.gov/jetstream/atmosphere/air-pressure"
+      ],
+      [
+        "NOAA · Origin of Wind",
+        "https://www.noaa.gov/jetstream/synoptic/origin-of-wind"
+      ]
+    ],
+    "quiz": [
+      [
+        "What do you need to compare 850 hPa at a summit with 1015 hPa at the coast?",
+        [
+          "Pressures adjusted to a common level",
+          "Only the temperature difference",
+          "Treat the summit as a low centre",
+          "Average the two values"
+        ],
+        0,
+        "Pressure normally falls with elevation."
+      ],
+      [
+        "What is 4 hPa over 50 km per 100 km?",
+        [
+          "2 hPa",
+          "4 hPa",
+          "8 hPa",
+          "12 hPa"
+        ],
+        2,
+        "Doubling the distance doubles the equivalent pressure change."
+      ],
+      [
+        "Which gradient is larger, A at 4 hPa per 100 km or B at 6 hPa per 200 km?",
+        [
+          "B",
+          "They are equal",
+          "The absolute pressure is required",
+          "A"
+        ],
+        3,
+        "B is only 3 hPa per 100 km."
+      ],
+      [
+        "Which direction does the pressure gradient force point?",
+        [
+          "Low pressure to high pressure",
+          "High pressure to low pressure",
+          "Always east",
+          "Along the isobars"
+        ],
+        1,
+        "It points perpendicular to the isobars toward lower pressure."
+      ],
+      [
+        "How does surface wind typically move near a Northern Hemisphere low?",
+        [
+          "Clockwise and outward",
+          "Straight toward the centre",
+          "Counterclockwise and slightly inward",
+          "Isobar spacing sets direction by itself"
+        ],
+        2,
+        "Coriolis deflection and friction shape the circulation."
+      ],
+      [
+        "What helps locate stronger winds around a 985 hPa low?",
+        [
+          "Local isobar interval and spacing",
+          "Only the difference from 1000 hPa",
+          "The size of the L label",
+          "Always choose the lowest pressure"
+        ],
+        0,
+        "The local gradient matters more than the centre value alone."
+      ],
+      [
+        "Why not compare the apparent isobar gaps on maps of different scales?",
+        [
+          "Isobars become temperature contours",
+          "The same on-screen gap may represent different distances",
+          "All units change to Pa",
+          "Adjusted pressures cannot be compared"
+        ],
+        1,
+        "Check actual distance and contour interval."
+      ],
+      [
+        "The map suggests strong winds but a station reports weak winds. What should you check?",
+        [
+          "Timing, station location and terrain",
+          "Replace pressure values with wind speeds",
+          "Use only the centre pressure",
+          "Ignore the station"
+        ],
+        0,
+        "Observations and maps can differ in time, exposure and scale."
+      ]
     ]
   },
-  'met-101-humidity': {
-    goals: ['기온, 이슬점, 상대습도가 각각 어떤 물음에 답하는지 구분한다.', '가열·냉각·수증기 공급을 분리해 상대습도 변화를 예상한다.', '온도와 이슬점의 차를 계산하고 이슬·안개 가능성을 해석한다.'],
-    chapters: [
-      ['1. 이슬점과 상대습도 비교',
-        '이슬점은 현재 공기의 수분 상태에서 어느 온도까지 식으면 포화되는지 말해 줘요. 상대습도는 지금 온도에서 포화에 얼마나 가까운지를 비율로 나타냅니다. 기압이 비슷한 두 장소에서 이슬점이 더 높으면 보통 수증기가 더 많은 상태예요. 상대습도가 더 높다고 수증기 양도 무조건 더 많은 것은 아닙니다.',
-        '예를 들어 A의 기온/이슬점이 12/11°C, B는 28/16°C라고 합시다. A는 기온과 이슬점이 1°C 차이로 포화에 가깝습니다. 하지만 B가 이슬점 16°C로 A의 11°C보다 높으므로, 기압이 비슷하면 B에 수증기가 더 많을 수 있어요. “어느 공기가 포화에 가까운가?”와 “어느 공기가 수증기를 더 많이 포함하는가?”를 따로 물어야 합니다.'],
-      ['2. 같은 공기를 데울 때와 식힐 때',
-        '공기 중 수증기가 거의 그대로이고 기압이 같다면, 기온이 올라갈수록 포화 수증기압이 높아져 상대습도는 낮아집니다. 반대로 냉각하면 포화 수증기압이 낮아지고 상대습도는 올라가요. 이때 이슬점은 수증기 상태가 같다는 가정에서 거의 일정해요.',
-        '대기 중 실제 관측에서는 냉각뿐 아니라 바람도 중요합니다. 밤새 기온이 18→15°C, 이슬점이 12→14°C로 바뀌었다면 단순히 같은 공기가 식은 모형과 달라요. 습한 공기가 들어오거나 수증기가 공급됐을 가능성이 있습니다. 급격한 관측값 변화나 장비 조건도 같이 확인하세요.'],
-      ['3. 포화가 되기 전과 된 뒤',
-        '기온 20°C, 이슬점 12°C인 공기를 기압과 수분 조건을 거의 유지하며 식힌다면 8°C 더 낮아져야 포화에 가까워져요. 이 지점에서 상대습도는 약 100%입니다. 그 이후까지 수증기 양이 처음과 똑같다고 가정하면 현실적이지 않아요. 일부 수증기가 응결할 수 있기 때문입니다.',
-        '기온과 이슬점의 차는 포화까지의 냉각 폭을 살피는 방법이에요. 차가 4°C라고 해서 상대습도가 4% 또는 96%라는 뜻은 아닙니다. 상대습도를 숫자로 구하려면 온도에 따른 포화 수증기압이 어떻게 달라지는지 고려해야 해요.'],
-      ['4. 이슬과 안개를 관측으로 구분하기',
-        '잔디나 차창이 주위 공기보다 차가워지면 표면에 닿은 공기 일부가 포화에 이르러 물방울이 맺힐 수 있습니다. 기상 관측 장비가 지표 위 일정 높이에서 잰 기온보다 잔디 표면 온도는 더 낮을 수 있어요. 관측 기온이 이슬점과 다르다는 이유만으로 잔디에 이슬이 맺힐 수 없다고 결론 내리지 마세요.',
-        '안개는 지표 부근의 공기 중에 작은 물방울이 떠서 시야를 줄이는 현상입니다. 밤에 공기가 식어 생길 수 있고, 습한 공기가 차가운 표면 위로 이동하며 식어 생기기도 해요. 이슬 사진과 안개 사진이 모두 포화와 연관될 수 있지만, 물이 어디에 있는지가 다릅니다.']
+  "met-101-humidity": {
+    "goals": [
+      "Compare moisture measurements",
+      "predict the effect of heating",
+      "distinguish dew and fog."
     ],
-    guided: ['온도 차를 계산한 뒤 열을 가해요', '12°C의 이슬점과 16°C의 기온을 가진 공기를 24°C로 데웁니다. 기압과 수증기 양은 유지된다고 가정하세요. 가열 전후의 기온−이슬점과 상대습도의 변화 방향을 예측한 뒤 그림의 두 장면을 비교하세요.', '기온−이슬점은 4°C에서 12°C로 늘어나고 상대습도는 약 77%에서 약 47%로 줄어요.'],
-    sources: [['NWS 이슬점과 상대습도','https://www.weather.gov/arx/why_dewpoint_vs_humidity']],
-    quiz: [
-      ['기온 19°C, 이슬점 12°C인 공기가 포화되려면 기압과 수분을 유지하며 몇 도 냉각해야 하나요?', ['19°C','12°C','7°C','31°C'], 2, '포화 온도인 이슬점까지 내려가므로 19−12=7°C입니다.'],
-      ['기압과 수증기가 같은 공기를 16°C에서 24°C로 데웠습니다. 일반적인 변화는?', ['이슬점 유지·상대습도 감소','이슬점 상승·상대습도 유지','이슬점 하강·상대습도 증가','둘 다 24°C가 됨'], 0, '온도가 높아지면 포화 수증기압이 커져 비율이 낮아져요.'],
-      ['같은 기압에서 A는 12/11°C, B는 28/16°C(기온/이슬점)입니다. 가장 타당한 비교는?', ['B가 포화에 가깝고 A가 수증기가 많음','A가 포화에 가깝고 B가 수증기가 많음','둘 다 상대습도 동일','A가 포화에 가깝고 수증기도 반드시 더 많음'], 1, '온도와 이슬점의 간격은 A에서 더 작고, 수증기 양을 가리키는 이슬점은 B에서 높아요.'],
-      ['기온과 이슬점의 차가 4°C입니다. 상대습도가 96%라고 볼 수 있나요?', ['항상 그렇다','아니요. 4°C는 포화까지의 온도 차다','기압이 해면 기준이면 그렇다','4°C는 습도가 40%라는 뜻이다'], 1, '온도 차의 단위는 °C이며 상대습도 비율과 일대일로 환산할 수 없습니다.'],
-      ['수증기를 더하지 않고 공기를 냉각해 이슬점에 도달했습니다. 이어지는 냉각에서 기대할 수 있는 것은?', ['기압이 갑자기 0으로 감소','상대습도가 0%에 접근','수증기 일부가 응결할 수 있음','이슬점 온도가 반드시 처음보다 10°C 증가'], 2, '포화 이후 냉각이 이어지면 수증기 일부가 액체 등으로 바뀔 수 있어요.'],
-      ['해 뜨기 전 관측 기온은 9°C, 이슬점은 7°C인데 잔디에 이슬이 있습니다. 가능한 설명은?', ['잔디 표면이 관측 높이보다 차가웠음','공기 중 습도는 전날에 반드시 0%','이슬은 기온이 오를 때만 생김','측정 단위를 hPa로 바꿔야 함'], 0, '잔디 표면이 7°C 부근까지 식으면 표면 공기가 포화될 수 있습니다.'],
-      ['아침에 물이 지표 부근 공기에 작은 방울로 떠 있습니다. 어떤 현상에 해당하나요?', ['비로만 분류','이슬','기압 역전','안개'], 3, '이슬은 표면의 물방울이고, 안개는 지표 부근 공기 중에 떠 있는 물방울입니다.'],
-      ['밤새 기온은 18→15°C, 이슬점은 12→14°C였습니다. 가정으로 가장 적절한 것은?', ['온도 변화만으로 이슬점 상승이 자동 발생','수증기 공급이나 다른 공기 유입도 확인','이슬점이 높아졌으니 반드시 강수','상대습도 하락이 확정'], 1, '이슬점 변화는 단순 냉각 외에 수분 상태 변화가 있었을 가능성을 보여 줍니다.']
+    "chapters": [
+      [
+        "Two different moisture measurements",
+        "Relative humidity is actual vapor pressure divided by saturation vapor pressure at the air temperature, expressed as a percentage. Dew point is the temperature to which air must cool to reach saturation at unchanged vapor content. At the same pressure, a higher dew point generally indicates more water vapor."
+      ],
+      [
+        "Heating and cooling the same air",
+        "When air warms without gaining moisture, its saturation vapor pressure increases, so relative humidity falls. Cooling does the reverse. If the dew point stays at 12°C, cooling from 24°C to 16°C shrinks the temperature–dew point spread from 12°C to 4°C."
+      ],
+      [
+        "What changes at saturation",
+        "At the dew point, relative humidity is about 100%. Further cooling can condense some vapor. A spread of 4°C says how much cooling is needed, not that relative humidity is 96%."
+      ],
+      [
+        "Dew or fog?",
+        "Grass can cool faster than the air at thermometer height. A moist layer next to the grass can reach saturation and produce dew even when the station temperature is above the dew point. Fog is made of droplets suspended in air near the ground."
+      ]
+    ],
+    "guided": [
+      "Warm a parcel without adding moisture",
+      "Air starts at 16°C with a dew point of 12°C. Warm it to 24°C without changing pressure or moisture. Predict the spread and relative humidity.",
+      "The spread grows from 4°C to 12°C. Relative humidity drops from about 77% to about 47%."
+    ],
+    "sources": [
+      [
+        "NOAA · Station Plot Symbols",
+        "https://www.weather.gov/arx/why_dewpoint_vs_humidity"
+      ]
+    ],
+    "quiz": [
+      [
+        "Air is 19°C with a dew point of 12°C. How much cooling reaches saturation?",
+        [
+          "19°C",
+          "12°C",
+          "7°C",
+          "31°C"
+        ],
+        2,
+        "Subtract the dew point from the air temperature."
+      ],
+      [
+        "Warm air from 16°C to 24°C at fixed pressure and moisture. What changes?",
+        [
+          "Dew point stays steady; relative humidity falls",
+          "Dew point rises; relative humidity stays steady",
+          "Dew point falls; relative humidity rises",
+          "Both become 24°C"
+        ],
+        0,
+        "The saturation vapor pressure increases as air warms."
+      ],
+      [
+        "At the same pressure, A is 12/11°C and B is 28/16°C (temperature/dew point). What is true?",
+        [
+          "B is closer to saturation; A has more vapor",
+          "A is closer to saturation; B has more vapor",
+          "Both have the same relative humidity",
+          "A is closer to saturation and must have more vapor"
+        ],
+        1,
+        "A has the smaller spread, B the higher dew point."
+      ],
+      [
+        "Does a 4°C spread mean 96% relative humidity?",
+        [
+          "Always",
+          "No; it is the cooling needed to reach saturation",
+          "Yes, if pressure is adjusted to sea level",
+          "It means 40% humidity"
+        ],
+        1,
+        "Degrees and percentages are different quantities."
+      ],
+      [
+        "Air cools to its dew point without gaining vapor. What can further cooling cause?",
+        [
+          "Pressure instantly reaches zero",
+          "Relative humidity approaches zero",
+          "Some water vapor condenses",
+          "Dew point must rise 10°C"
+        ],
+        2,
+        "Further cooling beyond saturation can change vapor into liquid water."
+      ],
+      [
+        "A station reports 9°C and a dew point of 7°C, but grass is wet with dew. Why?",
+        [
+          "The grass was colder than the sensor height",
+          "Humidity had to be zero yesterday",
+          "Dew forms only as temperature rises",
+          "The unit must be hPa"
+        ],
+        0,
+        "Air beside the cooler grass can reach saturation first."
+      ],
+      [
+        "What are droplets suspended in air near the ground called?",
+        [
+          "Rain only",
+          "Dew",
+          "A pressure inversion",
+          "Fog"
+        ],
+        3,
+        "Dew sits on a surface, while fog is suspended."
+      ],
+      [
+        "Overnight air cools from 18°C to 15°C and the dew point rises from 12°C to 14°C. What should you investigate?",
+        [
+          "Cooling automatically raises the dew point",
+          "Moisture added or a different air mass arrived",
+          "Precipitation must occur",
+          "Relative humidity must fall"
+        ],
+        1,
+        "Cooling alone does not explain the rise in dew point."
+      ]
     ]
   },
-  'met-101-clouds': {
-    goals: ['상승, 팽창, 냉각, 포화, 응결을 연결한다.', '구름 형성과 지상 강수 사이에 필요한 조건을 구분한다.', '같은 구름 아래 두 관측의 차이를 증발과 연결해 설명한다.'],
-    chapters: [
-      ['1. 보이는 구름과 보이지 않는 수증기',
-        '공기 안의 수증기는 기체라서 직접 눈에 보이지 않습니다. 하늘의 흰 구름은 물방울이나 얼음 입자가 빛을 산란해 보이는 모습이에요. 공기 중에 떠 있는 먼지, 바다에서 나온 소금 입자 등은 물방울이 형성되기 시작하는 표면을 제공할 수 있습니다.',
-        '예를 들어 맑은 하늘이라고 해서 공기 안에 수증기가 없는 것은 아니에요. 포화에 미달하는 습한 공기는 구름으로 보이지 않을 수 있습니다. 반대로 구름이 보인다고 지상까지 떨어지는 비가 있다는 뜻도 아니에요. 구름 방울의 생성을 첫 단계, 지상 강수를 다음 단계로 나눠 생각하세요.'],
-      ['2. 공기 덩어리를 들어 올리면',
-        '따뜻해진 지표 위에서 부력을 받아 상승하거나 산과 전선이 공기를 위로 들어 올릴 수 있어요. 원인은 여러 가지지만, 공기가 위로 이동하면 주변 기압이 낮아져 팽창하고 식는다는 부분은 같습니다. 식으며 공기 덩어리의 기온과 이슬점 차가 좁아지고, 포화에 가까워지면 응결이 일어날 수 있어요.',
-        '회색 구름 아래가 편평하게 보이는 장면을 떠올려 보세요. 여러 공기 덩어리가 비슷한 높이에서 포화에 도달하면 비슷한 고도에서 구름 방울이 생기기 시작할 수 있어요. 다만 섞이는 건조한 공기나 지형에 따라 구름 밑면은 울퉁불퉁하거나 곳마다 다를 수도 있습니다.'],
-      ['3. 물방울이 커져야 강수가 된다',
-        '따뜻한 구름에서 크기가 다른 방울은 떨어지는 속도가 달라 서로 만날 수 있어요. 부딪힌 작은 방울 일부가 큰 방울과 합쳐지면 더 큰 입자가 만들어집니다. 구름의 차가운 부분에서는 얼음 결정이 자랄 수도 있어요. 어떤 경로로 시작하든 지상에 닿는 강수 종류는 떨어지는 동안 지나온 온도 구조의 영향을 받아요.',
-        '얼음으로 출발한 입자가 충분히 따뜻한 공기층에서 모두 녹으면 지상에서는 비가 될 수 있어요. 반대로 차가운 공기층을 지나 눈 결정이 유지되면 눈으로 관측할 수 있습니다. 지상 온도 하나만으로 공중 전체의 강수 경로를 확정하기 어려운 이유입니다.'],
-      ['4. 강수가 증발하는 경로를 추론해요',
-        '구름 아래 건조한 공기층에서는 떨어지는 방울이 증발합니다. 비줄기처럼 보이지만 땅에 닿기 전에 사라지는 것은 버가의 한 예예요. 레이더는 공중의 입자를 볼 수 있으므로 화면에 강수 신호가 있고 지상의 우량계에는 0이 찍히는 상황도 가능합니다.',
-        '그 차이가 있다고 버가라고 바로 확정할 수는 없어요. 레이더 관측 높이, 관측소 위치와 시각, 강수대 이동을 먼저 맞춰 보세요. 그다음 사진이나 도달 전에 사라지는 빗줄기, 구름 아래의 건조한 공기 관측이 있는지 확인하면 증발 설명을 점검할 수 있습니다.']
+  "met-101-clouds": {
+    "goals": [
+      "Distinguish clouds from vapor",
+      "explain cooling and particle growth",
+      "interpret virga."
     ],
-    guided: ['구름이 된 시점과 비가 닿는 시점을 나눠요','그림에서 구름 형성 장면이 보일 때 빗방울이 지면에 도착했다고 말할 수 있는지 먼저 적어 보세요. 다음으로 강수 장면의 아래 공기를 아주 건조하게 바꾸면 지상 우량계와 공중 관측이 각각 어떻게 보일지 예상해 보세요.','구름 형성은 작은 입자가 보이기 시작하는 단계예요. 강수가 만들어져도 아래층에서 증발하면 공중 신호와 지상 우량이 다를 수 있어요.'],
-    sources: [['NOAA 구름 형성','https://www.noaa.gov/jetstream/clouds/how-clouds-form'], ['NWS 강수 과정','https://www.weather.gov/crp/weather_education'], ['NWS 버가 용어','https://marine.weather.gov/glossary.php?word=virga']],
-    quiz: [
-      ['흰 구름에서 직접 보이는 것은 무엇인가요?', ['물방울 또는 얼음 결정','보이지 않는 수증기 기체','기압이 선으로 그어진 것','공기 중 산소와 질소만'], 0, '물방울과 얼음 결정이 빛을 흩어 구름이 보입니다.'],
-      ['공기 상승 직후 가능한 순서를 고르세요.', ['압축 → 냉각 → 포화','팽창 → 가열 → 포화','팽창 → 냉각 → 포화 도달 가능','응결 → 기압 증가 → 상승'], 2, '낮은 주변 기압으로 올라가면 팽창해 식고 포화에 접근합니다.'],
-      ['구름에 방울이 생겼는데도 지면에 강수가 없을 수 있는 이유는?', ['구름 방울이 항상 우박임','입자가 충분히 자라지 않거나 아래에서 증발할 수 있음','기압이 낮으면 물이 못 떨어짐','응결이 생기면 공중의 물은 모두 사라짐'], 1, '작은 방울의 성장과 지면까지의 이동은 구름 형성 이후에 필요한 과정입니다.'],
-      ['따뜻한 구름에서 큰 물방울이 성장하는 대표 과정은?', ['온도만 올라가며 모든 방울이 커짐','수증기가 사라지고 먼지만 남음','큰 방울이 위쪽 기압을 올림','작은 방울과 충돌해 일부가 합쳐짐'], 3, '다른 속도로 움직이는 방울이 만나 합쳐질 수 있습니다.'],
-      ['공중의 눈 결정이 충분히 두꺼운 따뜻한 층을 지나며 완전히 녹았습니다. 아래도 따뜻하다면 지상 관측 후보는?', ['비','녹지 않은 눈','반드시 우박','이슬만 가능'], 0, '입자가 따뜻한 층에서 모두 녹고 다시 얼지 않으면 지상에 비로 도달할 수 있습니다.'],
-      ['구름 밑 줄이 땅에 닿기 전에 사라지고 아래 공기가 건조합니다. 가장 가능성 높은 설명은?', ['대기층이 끝났음','강수가 땅에 닿기 전에 증발하는 버가','지표에서만 구름 방울이 생김','지상 우량이 지표 전체에서 높음'], 1, '버가는 구름에서 떨어지는 강수가 지상에 이르기 전에 사라지는 경우입니다.'],
-      ['레이더에는 비가 표시되는데 지상 우량계는 0입니다. 좋은 첫 확인은?', ['공중 신호만으로 폭우 확정','우량계 값을 반사도 값으로 고침','레이더와 우량계의 관측 위치·시각·높이 확인','충돌 합체 과정을 배제'], 2, '위치와 시각이 맞는지 확인한 뒤 증발 같은 물리 과정을 검토하는 것이 좋아요.'],
-      ['유사한 공기 덩어리가 비슷한 고도에서 포화됩니다. 예상되는 그림 단서는?', ['구름 밑면이 일정한 높이 부근에 나타날 수 있음','모든 곳에서 바로 동일한 양의 비가 내림','공기 중 수증기가 모두 사라짐','그 고도 위에는 기압이 없음'], 0, '비슷한 높이에서 구름 입자가 만들어지기 시작하면 밑면 높이도 유사할 수 있어요.']
+    "chapters": [
+      [
+        "What makes a cloud visible?",
+        "Water vapor is invisible. A cloud consists of liquid droplets, ice crystals or both, which scatter light."
+      ],
+      [
+        "Cooling on the way up",
+        "A rising parcel encounters lower pressure, expands and cools. At saturation, droplets can form on aerosol particles. Similar parcels that reach saturation at similar heights may form a level cloud base."
+      ],
+      [
+        "From tiny particles to precipitation",
+        "In warm clouds, larger drops can collide and coalesce with smaller droplets. Ice particles can also grow in clouds. The air below cloud base helps determine whether they reach the ground as rain or snow."
+      ],
+      [
+        "Where the precipitation goes",
+        "Falling particles can evaporate or sublimate in dry air. Virga is a precipitation streak that does not reach the ground. If radar shows echoes but the rain gauge is dry, compare location, time and sampling height first."
+      ]
+    ],
+    "guided": [
+      "Separate cloud formation from surface rain",
+      "Use the cloud formation and precipitation stages. Predict what a radar and a surface rain gauge could show if the air below is very dry.",
+      "Cloud formation makes small particles visible. Radar can detect falling particles aloft even if evaporation leaves the gauge dry."
+    ],
+    "sources": [
+      [
+        "NOAA · How Clouds Form",
+        "https://www.noaa.gov/jetstream/clouds/how-clouds-form"
+      ],
+      [
+        "NOAA · Precipitation",
+        "https://www.weather.gov/crp/weather_education"
+      ],
+      [
+        "NOAA · Clouds and Precipitation",
+        "https://marine.weather.gov/glossary.php?word=virga"
+      ]
+    ],
+    "quiz": [
+      [
+        "What is visible in a white cloud?",
+        [
+          "Droplets or ice crystals",
+          "Water vapor gas",
+          "Lines of pressure",
+          "Only nitrogen and oxygen"
+        ],
+        0,
+        "Droplets and ice scatter light."
+      ],
+      [
+        "What sequence can follow a parcel's rise?",
+        [
+          "Compression → cooling → saturation",
+          "Expansion → warming → saturation",
+          "Expansion → cooling → possible saturation",
+          "Condensation → higher pressure → ascent"
+        ],
+        2,
+        "The parcel expands and cools as surrounding pressure decreases."
+      ],
+      [
+        "Why might a cloud produce no surface precipitation?",
+        [
+          "All cloud droplets are hail",
+          "Particles may stay small or evaporate below",
+          "Low pressure prevents falling",
+          "Condensation makes all water disappear"
+        ],
+        1,
+        "Cloud formation happens before growth and travel to the ground."
+      ],
+      [
+        "How do drops often grow in a warm cloud?",
+        [
+          "Warming automatically grows every drop",
+          "All vapor vanishes and leaves only dust",
+          "Drops raise pressure aloft",
+          "Droplets collide and coalesce"
+        ],
+        3,
+        "Drops falling at different speeds can meet and merge."
+      ],
+      [
+        "Snow melts in a deep warm layer and stays above freezing afterward. What can reach the ground?",
+        [
+          "Rain",
+          "Unmelted snow",
+          "Hail for certain",
+          "Only dew"
+        ],
+        0,
+        "Melted particles stay liquid in warm air."
+      ],
+      [
+        "Streaks below a cloud vanish in dry air before reaching the ground. What is that?",
+        [
+          "The edge of the atmosphere",
+          "Virga",
+          "Cloud droplets forming only on the ground",
+          "A high surface rain total"
+        ],
+        1,
+        "Virga is precipitation that does not reach the ground."
+      ],
+      [
+        "Radar shows an echo but a surface gauge reads zero. What should you check first?",
+        [
+          "Declare heavy rain from the echo",
+          "Replace the gauge reading with reflectivity",
+          "Sampling location, time and height",
+          "Rule out collision and coalescence"
+        ],
+        2,
+        "First check whether the instruments sampled the same part of the storm."
+      ],
+      [
+        "Similar parcels saturate at similar altitudes. What might you see?",
+        [
+          "A cloud base at roughly the same height",
+          "The same rain amount everywhere",
+          "All atmospheric vapor vanishes",
+          "No pressure above that level"
+        ],
+        0,
+        "Droplets start forming near the same height."
+      ]
     ]
   },
-  'met-101-fronts': {
-    goals: ['기단의 온도와 습도 특성을 출발 지역과 연결한다.', '전선 기호와 이동 방향으로 전선 앞·뒤를 판별한다.', '시간과 공간에서 여러 관측을 비교해 전선 통과의 가설을 점검한다.'],
-    chapters: [
-      ['1. 기단의 특징은 어디서 만들어질까?',
-        '공기가 비슷한 지표 위를 오랫동안 지나거나 머물면 온도와 수분의 특징이 그 지역과 닮아갑니다. 차가운 육지 위의 공기는 차고 비교적 건조할 수 있고, 따뜻한 바다 위의 공기는 따뜻하고 습할 수 있어요. 이처럼 넓은 범위에서 온도와 수분 성질이 비슷한 공기를 기단이라고 합니다.',
-        '기단은 처음의 특징을 그대로 간직하지 않아요. 차가운 육지 공기가 따뜻한 바다 위를 지나면 아래에서 열과 수분을 받을 수 있어요. “이 공기가 어디에서 왔나?”와 “지금까지 무엇 위를 지나왔나?”를 함께 물으면 지도 속 차이를 더 잘 해석할 수 있습니다.'],
-      ['2. 전선 기호는 어느 공기가 전진하는지 알려 줘요',
-        '한랭전선의 삼각형은 찬 공기가 전진하는 쪽을 가리킵니다. 온난전선의 반원은 따뜻한 공기가 전진하는 쪽을 가리켜요. 전선 앞은 이동하려는 쪽이고 뒤는 이미 지나간 쪽입니다. 한랭전선이 꼭 동쪽으로 움직이는 것은 아니므로, 삼각형 끝을 먼저 봐야 해요.',
-        '해안 도시의 기온이 33°C에서 26°C로 바뀌는 상황을 생각해 보세요. 26°C도 따뜻할 수 있지만 상대적으로 더 찬 공기가 들어온다면 한랭전선이 될 수 있습니다. 반대로 “찬 기단이 보인다”는 사실만으로는 이름을 못 정해요. 어느 쪽 공기가 전진하는지 알아야 해요.'],
-      ['3. 들리는 공기, 다른 구름의 모양',
-        '찬 공기가 아래로 들어가면 따뜻한 공기를 들어 올릴 수 있습니다. 한랭전선에서는 상승 구역이 좁고 비교적 가파르게 나타날 때가 있고, 습한 조건에서는 소나기나 뇌우의 띠가 생길 수 있어요. 온난전선 쪽에서는 따뜻한 공기가 기존 찬 공기를 완만하게 타고 올라가며 넓은 층운성 구름대와 강수를 보일 수 있습니다.',
-        '구름이나 비는 물기가 갖춰졌을 때 가능한 결과예요. 한랭전선이 건조한 공기와 만나면 비가 거의 없을 수 있고, 온난전선에도 상황에 따라 소나기가 섞일 수 있어요. 전선 이름 하나를 정해 놓고 강수 종류까지 자동으로 채우지 마세요.'],
-      ['4. 두 관측소와 두 시각으로 판단하기',
-        '가상의 두 관측소가 동서로 놓여 있다고 합시다. 14시에 서쪽 A는 기온 12°C, 이슬점 4°C이며 북서풍이고, 동쪽 B는 19°C, 이슬점 15°C이며 남서풍입니다. 이후 17시 B에서도 기온과 이슬점이 내려가고 북서풍으로 바뀌었다면, 성질이 다른 공기의 경계가 서쪽에서 동쪽으로 지나갔다는 가설과 들어맞습니다.',
-        '기온 하강만 보면 해가 진 뒤 냉각되거나 소나기 뒤 찬 공기가 퍼진 상황도 가능합니다. 따라서 풍향, 습도, 인접 지점과 일기도를 함께 비교하세요. 정체전선은 경계가 거의 이동하지 않는 상태이며 지도에는 삼각형과 반원을 선의 반대편에 번갈아 나타냅니다.']
+  "met-101-fronts": {
+    "goals": [
+      "Read front symbols",
+      "explain lift",
+      "use observations to identify passage."
     ],
-    guided: ['예보 지도에 동쪽 화살표를 붙여요', '한랭전선이 도시 바로 서쪽에 있으며 삼각형은 동쪽을 향합니다. 지금 도시는 전선의 앞인가요, 뒤인가요? 전선이 지나고 더 찬 공기가 들어왔다는 것을 보고할 수 있도록 관측을 두 가지 골라 보세요.', '지금 도시는 앞쪽이에요. 통과 전후 기온과 함께 이슬점이나 풍향 변화도 확인하고, 같은 변화가 근처 관측소에서 시간차를 두고 일어나는지 볼 수 있어요.'],
-    sources: [['NOAA 기단','https://www.noaa.gov/jetstream/synoptic/air-masses'],['NOAA 전선과 지상 일기도','https://www.noaa.gov/jetstream/wxmaps']],
-    quiz: [
-      ['건조한 육지에서 온 공기가 따뜻한 바다를 오래 지납니다. 가능한 변화는?', ['수분을 받아 더 습해질 수 있음','기단의 성질은 절대 변하지 않음','바다가 공기를 항상 식히고 건조하게 함','기단의 이동 방향만 바뀔 수 있음'], 0, '지나가는 지표와 에너지·수분을 교환하면 기단의 성질이 달라질 수 있습니다.'],
-      ['파란 삼각형이 서쪽을 향합니다. 이 한랭전선은 어느 쪽으로 전진하나요?', ['동쪽','기압값이 큰 쪽이라고만 알 수 있음','서쪽','삼각형 방향과 반대'], 2, '삼각형은 찬 공기가 전진하는 방향을 표시합니다.'],
-      ['동쪽으로 이동 중인 한랭전선 바로 동쪽 도시의 위치는?', ['전선 뒤쪽','앞쪽','찬 공기의 가운데라고 확정','기호만으로 앞뒤를 절대 알 수 없음'], 1, '이동하려는 쪽인 동쪽은 전선 앞입니다.'],
-      ['33°C의 공기에 26°C인 공기가 전진해 들어옵니다. 온도 관계상 가능한 전선 이름은?', ['기온이 0°C 이상이므로 온난전선','둘 다 따뜻하므로 전선 불가','이름은 습도만으로 결정','상대적으로 찬 공기가 전진하므로 한랭전선'], 3, '전선 이름에서 따뜻함과 차가움은 서로 상대적인 표현입니다.'],
-      ['온난전선 앞에서 넓은 구름대가 생기는 데 도움을 주는 과정은?', ['따뜻한 공기가 찬 공기 위로 완만하게 상승','찬 공기가 갑자기 우주로 빠져나감','지표의 기압이 같아지면 항상 건조해짐','따뜻한 공기가 지표로 하강해 압축만 됨'], 0, '완만한 상승이 넓게 나타나고 공기가 포화되면 넓은 구름대가 생길 수 있습니다.'],
-      ['한랭전선이 지났으나 비가 거의 없었습니다. 가장 적절한 해석은?', ['비가 없으니 전선 후보에서 무조건 제외','비가 적으면 전선 진행 방향은 반드시 반대','건조하면 상승해도 포화되기 어려웠을 수 있음','비가 없다는 건 이슬점이 늘 기온보다 높다는 뜻'], 2, '상승이 있어도 수분 조건이 맞지 않으면 비가 적거나 없을 수 있어요.'],
-      ['한 곳의 기온이 낮아졌습니다. 전선 통과 가설을 더 잘 점검하려면?', ['기온 한 값만으로 즉시 확정','근처 지점의 기온·풍향·이슬점 변화와 시각 비교','같은 날의 모든 구름을 한 사진으로 대체','등압선의 글자 색을 비교'], 1, '서로 다른 기단 특성 및 시간차를 확인하면 단순한 밤 냉각과 구분하기 좋아요.'],
-      ['삼각형과 반원이 선의 서로 반대편에 번갈아 있습니다. 나타내는 전선은?', ['한랭전선','온난전선','폐색전선','정체전선'], 3, '양쪽 표시가 번갈아 있는 것이 정체전선의 전형적인 기호입니다.']
+    "chapters": [
+      [
+        "Where air masses get their properties",
+        "An air mass develops characteristic temperature and moisture over its source region. Air moving over a warm ocean can gain moisture, so its properties can change during travel."
+      ],
+      [
+        "Read the boundary and its direction",
+        "Cold-front triangles point in the direction the colder air advances. Warm-front semicircles show the advance of warmer air. A stationary front alternates triangles and semicircles on opposite sides."
+      ],
+      [
+        "Lift can create different cloud patterns",
+        "Cold air can undercut warmer air at a cold front. Warm air can ascend gradually over colder air ahead of a warm front. Either can produce clouds when the rising air is moist enough to reach saturation."
+      ],
+      [
+        "Use more than one station",
+        "A temperature drop alone can also occur at night. Check wind direction, dew point and when nearby stations recorded similar changes. A moving boundary should leave an ordered sequence of clues."
+      ]
+    ],
+    "guided": [
+      "Track an eastbound cold front",
+      "A front is just west of town and the triangles point east. Is the town ahead or behind? What measurements could confirm passage?",
+      "The town is ahead. Compare temperature, dew point and wind direction before and after passage, including at nearby stations."
+    ],
+    "sources": [
+      [
+        "NOAA · Air Masses",
+        "https://www.noaa.gov/jetstream/synoptic/air-masses"
+      ],
+      [
+        "NOAA · Weather Maps",
+        "https://www.noaa.gov/jetstream/wxmaps"
+      ]
+    ],
+    "quiz": [
+      [
+        "Dry continental air moves over warm ocean water. What can change?",
+        [
+          "It can gain moisture",
+          "Its properties can never change",
+          "The ocean always cools and dries it",
+          "Only its direction can change"
+        ],
+        0,
+        "Air exchanges moisture and energy with the surface below."
+      ],
+      [
+        "Blue triangles point west. Which way is the cold front moving?",
+        [
+          "East",
+          "Only toward higher pressure",
+          "West",
+          "Opposite the triangles"
+        ],
+        2,
+        "The triangles point in the advancing direction."
+      ],
+      [
+        "A town lies just east of an eastbound cold front. Where is the town?",
+        [
+          "Behind",
+          "Ahead",
+          "Definitely in the cold air",
+          "Its position is unknowable"
+        ],
+        1,
+        "The boundary is moving toward the town."
+      ],
+      [
+        "Air at 26°C advances into 33°C air. Which front fits?",
+        [
+          "Warm front because both are above freezing",
+          "Neither, because both are warm",
+          "Only humidity matters",
+          "Cold front because the advancing air is cooler"
+        ],
+        3,
+        "Cold and warm are relative to the air on the other side."
+      ],
+      [
+        "What can form a wide cloud shield ahead of a warm front?",
+        [
+          "Warm air gradually rises over colder air",
+          "Cold air escapes into space",
+          "Equal pressure always dries the air",
+          "Warm air only sinks and compresses"
+        ],
+        0,
+        "Broad lift can bring a wide area to saturation."
+      ],
+      [
+        "Why might a cold front bring little rain?",
+        [
+          "No rain rules out a front",
+          "Little rain reverses its direction",
+          "Air can be too dry to reach saturation",
+          "Dew point must exceed temperature"
+        ],
+        2,
+        "Lift does not guarantee saturation."
+      ],
+      [
+        "One station cools. What strengthens the front-passage case?",
+        [
+          "That one temperature is enough",
+          "Compare timing, temperature, wind and dew point at nearby stations",
+          "Use a single cloud photograph for the whole day",
+          "Compare isobar text colours"
+        ],
+        1,
+        "A moving set of changes helps distinguish a front from nighttime cooling."
+      ],
+      [
+        "Triangles and semicircles alternate on opposite sides. Which front?",
+        [
+          "Cold",
+          "Warm",
+          "Occluded",
+          "Stationary"
+        ],
+        3,
+        "That is the standard stationary-front symbol."
+      ]
     ]
   },
-  'met-101-map': {
-    goals: ['지도 제목·시각·범례부터 확인하는 일기도 읽기 순서를 적용한다.', '등압선·전선·관측소 자료를 서로 연결해 설명한다.', '관측과 추론, 예보에서 알 수 없는 정보를 구분한다.'],
-    chapters: [
-      ['1. 한 장의 지도가 언제, 무엇을 보여 주나요?',
-        '지도 제목과 유효 시각을 먼저 확인하세요. 해면기압 지상 일기도를 상층 지도와 섞어 읽으면 H나 L의 의미와 바람 단서를 잘못 연결할 수 있습니다. 지도에 적힌 UTC는 기준 시간이에요. 현지 시간으로 보고 싶다면 관측 날짜와 해당 지역의 시차를 함께 확인해야 해요.',
-        '지도의 선에는 범례가 필요해요. 해면기압 등압선은 같은 기압인 점을 잇고, 전선 기호는 기단 경계와 그 움직임을 나타냅니다. 숫자 둘이 관측소 옆에 있다고 모두 기압 숫자인 것은 아니고, 기온과 이슬점처럼 다른 변수가 가까이 있을 수 있습니다.'],
-      ['2. 지도에 먼저 표시할 것 세 가지',
-        '첫째 H와 L을 찾아 주변의 기압 배치를 봅니다. 둘째 관심 지점의 등압선 간격을 확인해 강한 바람이 날 가능성을 비교합니다. 셋째 전선 기호를 읽어 전선 종류, 이동 방향, 관심 지점이 앞인지 뒤인지를 봐요. 관측 자료와 연결하기 전에는 날씨를 확정하지 않습니다.',
-        '지도에서 북동쪽의 L, 남서쪽의 H, B 주변의 촘촘한 등압선을 찾아 보세요. B의 기압 값이 가장 낮아서 바람이 강하다고 쓰기보다는, B 근처에서 기압이 짧은 거리 안에 많이 변한다고 설명하는 편이 정확해요.'],
-      ['3. 관측소에서 숫자 두 개를 읽기',
-        '기온과 이슬점을 빼서 포화에 가까운 곳을 비교해 볼 수 있어요. 이 예의 A는 11−1=10°C, B는 18−16=2°C입니다. 관측 시각에 B가 포화에 더 가까워요. 하지만 지상 부근이 포화에 가깝다는 사실 하나만으로 지상에 비가 내린다고 판단할 수는 없습니다.',
-        '대표 관측소 기호에서 바람 막대가 향하는 쪽은 바람이 불어오는 방향입니다. 서쪽을 향한 막대는 서풍, 즉 서쪽에서 불어오는 바람을 뜻해요. 전선의 삼각형은 전선이 움직이는 쪽을 가리키므로 둘을 같은 방향 표기처럼 읽으면 헷갈립니다. 실제 자료의 범례를 함께 확인하세요.'],
-      ['4. 현재의 분석과 앞으로의 예보를 분리하기',
-        '“14시 B의 기온은 18°C이고 이슬점은 16°C였다”는 관측이에요. “B는 그때 포화에 더 가까웠다”는 값의 차에서 얻은 해석입니다. “이후 B에 비가 올 수 있다”는 미래에 대한 설명이므로 관측만으로 확정할 수 없어요.',
-        '전선 삼각형이 동쪽을 가리켜도 그것만으로 B에 몇 시에 도착할지 모릅니다. 일정 시간 차이가 있는 지도를 나란히 놓고 같은 전선을 추적하거나 공식 예보를 봐야 해요. 보고서에는 관측 시각, 지점, 근거, 아직 불확실한 것을 한 줄씩 남겨 보세요.']
+  "met-101-map": {
+    "goals": [
+      "Check valid time",
+      "interpret isobars and station plots",
+      "distinguish observations and forecasts."
     ],
-    guided: ['자료 세 겹으로 짧은 브리핑 만들기','먼저 기압만 보고 바람이 더 강할 가능성이 있는 관측소를 고르세요. 전선 표시를 켜서 그 관측소가 전선 앞인지 확인하고, 관측값을 켜서 포화에 더 가까운 곳인지 계산하세요. 마지막 한 줄에는 아직 모르는 내용을 적어 보세요.','B는 이 그림에서 등압선이 촘촘하고, 동쪽으로 이동하는 한랭전선 앞이며, 기온−이슬점이 2°C입니다. 전선의 정확한 도착 시각과 강수 여부는 추가 자료가 필요합니다.'],
-    sources: [['NOAA 지상 일기도','https://www.noaa.gov/jetstream/wxmaps'],['NWS 관측 기호','https://www.wpc.ncep.noaa.gov/dailywxmap/wxsymbols.html']],
-    quiz: [
-      ['일기도 두 장에서 전선 이동을 비교하려면 무엇을 먼저 확인해야 하나요?', ['색상의 밝기만 비교','L 글자 크기','각 지도의 유효 시각과 자료 종류','두 지도의 제목은 불필요'], 2, '두 분석이 같은 종류의 자료인지 확인하고 유효 시각을 맞춰야 이동을 계산할 수 있어요.'],
-      ['B 주위 4 hPa 간격의 등압선이 A보다 촘촘합니다. 어떤 초기 추론이 타당할까요?', ['B 주위의 강한 바람 가능성이 더 큼','B에 이미 반드시 비가 옴','A의 기압이 항상 0','B의 정확한 바람 속도를 안다'], 0, '같은 등압선 값 차에서 거리만 짧으면 기압 경도가 큽니다.'],
-      ['지도에서 파란 삼각형이 동쪽을 향하고 B는 전선 동쪽입니다. B는 어디에 있나요?', ['온난전선 뒤쪽','한랭전선 앞쪽','정체전선 남쪽이라고 확정','한랭전선 뒤쪽'], 1, '파란 삼각형은 한랭전선의 이동 방향이고, 그쪽에 있는 B는 앞쪽입니다.'],
-      ['A 기온/이슬점은 11/1°C, B는 18/16°C입니다. 가장 적절한 비교는?', ['A가 차 2°C인 곳이다','두 곳의 포화까지 온도 차가 같다','B의 강수량이 2 mm다','B가 차 2°C로 포화에 더 가까움'], 3, 'A는 10°C 차, B는 2°C 차입니다. 온도 차는 강수량이 아니에요.'],
-      ['관측소에 바람 막대가 서쪽으로 뻗고, 근처 전선 삼각형은 동쪽을 향합니다. 해석은?', ['둘 다 동쪽에서 옴','바람은 서쪽에서, 전선은 동쪽으로','바람은 동쪽에서, 전선은 서쪽으로','막대와 삼각형은 같은 뜻'], 1, '바람 막대는 불어오는 쪽을, 삼각형은 전선이 가는 쪽을 읽습니다.'],
-      ['다음 중 주어진 지도에 기록된 관측은?', ['B에서 15시부터 비가 시작됨','전선이 내일 사라짐','B 기온 18°C·이슬점 16°C','B의 최대 돌풍이 70 km/h가 됨'], 2, '기온·이슬점은 지금 지도에 표시된 관측값이고 나머지는 미래에 대한 진술입니다.'],
-      ['전선이 B에 도착할 시각을 추정하는 데 가장 도움이 되는 추가 자료는?', ['시각이 다른 같은 종류의 지도 두 장과 공식 예보','B 관측소 이름의 길이','현재 지도에서 색상만 변경','한 시각의 기압값을 한 번 더 읽기'], 0, '시간이 다른 지도에서 같은 전선 이동을 확인하면 속도를 추정할 단서가 생깁니다.'],
-      ['지금 지도만 근거로 쓴 보고서 중 가장 적절한 것은?', ['B는 14시에 반드시 폭우가 온다','B는 한랭전선 뒤이며 상대습도 100%','A는 B보다 포화에 가깝다','B는 한랭전선 앞이고 기온과 이슬점 차가 2°C다. 강수 여부는 추가 확인이 필요하다'], 3, '관측 근거로 말할 수 있는 것과 추가 자료가 필요한 것을 나눈 설명입니다.']
+    "chapters": [
+      [
+        "Start with the map's valid time",
+        "A surface analysis is a snapshot. Before comparing maps, make sure they show the same kind of data and check the valid times. A single snapshot gives a position, while successive maps help show movement."
+      ],
+      [
+        "Work from large scale to local",
+        "Find the relative highs and lows, compare isobar spacing using identical contour intervals, and read the front symbols. Closely spaced isobars suggest a steeper pressure gradient."
+      ],
+      [
+        "Read station observations",
+        "Temperature and dew point together reveal how close the air is to saturation. A station wind barb points toward the direction the wind comes from. Front symbols point toward the direction the front is moving."
+      ],
+      [
+        "What can you report?",
+        "An analysis can show a station ahead of a front with a small temperature–dew point spread. It does not by itself say when rain will start. Use successive analyses, radar and forecasts to narrow the timing."
+      ]
+    ],
+    "guided": [
+      "Write a two-sentence briefing",
+      "Choose the station with the stronger pressure-gradient signal, locate it relative to the front, and calculate its temperature–dew point spread.",
+      "B has closer isobars, is ahead of the eastbound cold front and has a 2°C spread. Arrival time and rainfall still need more evidence."
+    ],
+    "sources": [
+      [
+        "NOAA · Weather Maps",
+        "https://www.noaa.gov/jetstream/wxmaps"
+      ],
+      [
+        "NOAA · Station Plot Symbols",
+        "https://www.wpc.ncep.noaa.gov/dailywxmap/wxsymbols.html"
+      ]
+    ],
+    "quiz": [
+      [
+        "What should you check before comparing two maps for frontal motion?",
+        [
+          "Only the brightness",
+          "The size of the L",
+          "Valid times and data types",
+          "Ignore titles"
+        ],
+        2,
+        "Compare the same type of analysis at different valid times."
+      ],
+      [
+        "Four-hPa isobars are closer around B than A. What does that suggest?",
+        [
+          "Stronger winds are more likely near B",
+          "Rain has already started at B",
+          "A always has zero pressure",
+          "B's exact wind speed is known"
+        ],
+        0,
+        "The same pressure change over a shorter distance means a steeper gradient."
+      ],
+      [
+        "Cold-front triangles point east and B lies east of the front. Where is B?",
+        [
+          "Behind a warm front",
+          "Ahead of a cold front",
+          "Definitely south of a stationary front",
+          "Behind a cold front"
+        ],
+        1,
+        "The front is moving toward B."
+      ],
+      [
+        "A is 11/1°C and B is 18/16°C (temperature/dew point). Which is closer to saturation?",
+        [
+          "A has the 2°C spread",
+          "They have the same spread",
+          "B has 2 mm of rain",
+          "B has a 2°C spread and is closer"
+        ],
+        3,
+        "A's spread is 10°C; B's is 2°C."
+      ],
+      [
+        "A station barb points west and nearby front triangles point east. What do they mean?",
+        [
+          "Both come from the east",
+          "Wind comes from the west; the front moves east",
+          "Wind comes from the east; the front moves west",
+          "They mean the same thing"
+        ],
+        1,
+        "A barb shows origin; front triangles show movement."
+      ],
+      [
+        "Which statement is an observation on the map?",
+        [
+          "Rain starts at B at 15:00",
+          "The front disappears tomorrow",
+          "B is 18°C with a dew point of 16°C",
+          "B will gust to 70 km/h"
+        ],
+        2,
+        "Temperature and dew point are recorded on the map."
+      ],
+      [
+        "What helps estimate when the front reaches B?",
+        [
+          "Comparable maps at different valid times and a forecast",
+          "The length of B's name",
+          "Changing the map colour",
+          "Reading the same pressure again"
+        ],
+        0,
+        "Movement between times gives an estimate of speed."
+      ],
+      [
+        "Which briefing sticks to the evidence?",
+        [
+          "Heavy rain at B is guaranteed by 14:00",
+          "B is behind the front with 100% humidity",
+          "A is closer to saturation than B",
+          "B is ahead of the front with a 2°C spread; rainfall needs more evidence"
+        ],
+        3,
+        "Separate observed conditions from what remains uncertain."
+      ]
     ]
   }
 };
@@ -182,120 +788,516 @@ function studyQuiz(id) {
 }
 
 Object.assign(metStudy, {
-  'met-101-heating': {
-    goals: ['에너지 전달 방식과 에너지 수지를 구별한다.', '간단한 수치로 지표가 따뜻해지는지 판단한다.', '정오, 최고 기온, 밤의 기온 역전을 연결해 설명한다.'],
-    chapters: [
-      ['1. 햇빛은 어떻게 공기까지 데울까?',
-        '태양은 전자기파의 형태로 에너지를 보냅니다. 들어온 빛 일부는 구름과 지표에서 반사되어 돌아가고, 일부는 대기와 지표에 흡수돼요. 지표가 데워지면 적외선을 내보내고, 바로 닿아 있는 공기와도 열을 교환합니다. 공기가 움직이며 에너지를 옮기는 대류와, 지표와 닿아 직접 에너지가 전달되는 전도를 구별하세요.',
-        '한낮에 햇빛 아래 놓인 아스팔트와 나무 그늘의 표면을 비교하면 들어오는 햇빛이 다르다는 것을 알 수 있어요. 공기의 전체 온도를 설명하려면 햇빛뿐 아니라 표면 종류, 바람에 섞이는 공기, 증발에 쓰이는 에너지도 함께 생각해야 합니다.'],
-      ['2. 잔액과 입금 내역은 다른 값',
-        '기온이 어떻게 바뀔지 알아볼 때는 얼마가 들어오는지만이 아니라 얼마가 빠져나가는지도 봅니다. 같은 시간에 8이 들어오고 5가 나가면 순유입은 +3입니다. 6이 들어오고 5가 나가면 햇빛이 약해졌어도 순유입은 여전히 +1이에요. 같은 기간이라면 0은 들어오고 나가는 양이 같다는 뜻이고, 음수는 순손실입니다.',
-        '그림은 지표의 단순한 에너지 수지이고 기상 예보는 아니에요. 물이 젖어 있는 표면에서는 같은 에너지 유입에도 증발에 더 많은 에너지가 쓰일 수 있어요. 그래서 마른 땅과 젖은 땅의 표면 온도가 같은 속도로 오르지 않아도 모순이 아닙니다.'],
-      ['3. 가장 강한 햇빛과 최고 기온 사이',
-        '햇빛이 정오 무렵 가장 강하고 이후 약해지는 날에도, 지표가 흡수하는 양이 손실보다 큰 동안에는 지표가 계속 데워질 수 있어요. 그쪽 공기 역시 시간이 지나면서 열을 받으므로, 한낮과 최고 기온의 시각이 달라질 수 있습니다. 바람이 찬 공기를 가져오거나 오후에 구름이 짙어지면 최고 기온 시각도 달라질 수 있어요.',
-        '가상 수치에서 12시에 +3, 15시에 +1, 18시에 −2였다면 12시와 15시에는 가열, 18시에는 냉각 쪽입니다. 최고 온도 후보를 판단할 때는 최대 유입 시각보다 수지가 양수에서 음수로 바뀐 구간을 찾아요. 다만 공기 온도는 지표와 다른 속도로 반응합니다.'],
-      ['4. 맑은 밤과 흐린 밤',
-        '맑은 밤에는 지표가 내보내는 적외선 일부가 우주 쪽으로 빠져나가요. 구름은 아래쪽으로도 적외선을 내보내므로, 다른 조건이 비슷하면 맑은 밤에 지표가 더 빠르게 식을 수 있습니다. 바람이 강하면 위 공기가 섞여 지표 가까운 온도의 하강이 달라질 수 있어요.',
-        '예를 들어 지면 바로 위에 2°C, 200 m 위에는 6°C가 관측된다면 위로 갈수록 더 따뜻한 기온 역전입니다. 한 차례 관측으로 밤새 그 상태가 유지됐다고 확대해 해석하지 않고, 시각별 관측을 비교합니다.']
+  "met-101-heating": {
+    "goals": [
+      "Read an energy budget",
+      "distinguish sunlight from temperature",
+      "identify an inversion."
     ],
-    guided: ['손실도 변하는 하루', '정오에는 유입 9, 유출 6, 늦은 오후에는 유입 5, 유출 4, 저녁에는 유입 1, 유출 4라고 가정해 보세요. 각각의 에너지 수지를 계산하고 식기 시작한 시각의 범위를 좁히세요.', '정오 +3, 늦은 오후 +1, 저녁 −3입니다. 늦은 오후와 저녁 사이에 가열에서 냉각으로 바뀌었다는 후보를 얻을 수 있지만 정확한 시각은 두 관측으로 알 수 없어요.'],
-    sources: [['NOAA 대기 에너지 수지','https://www.noaa.gov/jetstream/atmosphere/energy']],
-    quiz: [
-      ['태양과 지표 사이에서 일어나는 대표적인 에너지 전달은?', ['전도','복사','지표의 대류','수증기 응결만'],1,'햇빛은 전자기파이며 물질이 닿지 않아도 에너지를 옮기는 복사입니다.'],
-      ['같은 시간 동안 5가 들어오고 7이 나갑니다. 수지는?', ['+2','0','−2','+12'],2,'유입에서 유출을 빼면 5−7=−2입니다.'],
-      ['정오 +3에서 오후 +1이 됐습니다. 현재 상태는?', ['계속 가열되지만 순유입이 작아짐','이미 냉각 중','온도는 항상 일정','유출이 0이 됨'],0,'수지는 작아져도 양수이므로 에너지는 계속 들어옵니다.'],
-      ['흡수한 에너지가 같은 젖은 표면과 마른 표면에서 온도가 다르게 변할 수 있는 이유는?', ['젖은 땅에서는 에너지 수지가 없어짐','마른 땅에서는 태양 복사가 멈춤','두 표면의 기온은 반드시 동일','젖은 표면의 에너지 일부가 증발에 쓰일 수 있음'],3,'에너지 배분이 다르면 같은 유입에도 표면 온도 반응이 다를 수 있어요.'],
-      ['밤에 지면 바로 위 2°C, 200 m 위 6°C입니다. 관측된 것은?', ['일반적인 상승 냉각','기온 역전','수분 비율 100%','성층권의 시작'],1,'이 구간에서는 높이가 높아질수록 온도가 오릅니다.'],
-      ['하루의 최고 기온이 정오보다 늦을 수 있는 직접적인 이유는?', ['정오 이후에도 에너지 순유입이 이어질 수 있음','정오 이후에는 유출이 항상 0','기온과 햇빛은 모든 날에 같은 값','밤에만 지표가 햇빛을 흡수'],0,'햇빛이 약해져도 손실을 웃도는 동안에는 더 많은 에너지가 들어옵니다.'],
-      ['비슷한 날씨에 맑은 밤과 구름 낀 밤을 비교합니다. 어떤 판단이 타당한가요?', ['맑은 밤에는 복사 자체가 없음','구름은 밤에 복사 에너지를 받거나 내보낼 수 없음','맑은 밤에 지표 순복사 냉각이 더 클 수 있음','흐린 밤은 무조건 기온 증가'],2,'구름이 지표 쪽으로 내보내는 적외선의 영향으로 순손실이 달라질 수 있습니다.'],
-      ['15시 수지 +1, 18시 −2를 관측했습니다. 가장 좋은 결론은?', ['17시 정확히 최고 기온','18시 지표 온도가 0°C','15시 이전에 반드시 냉각 시작','두 시각 사이에 수지의 부호가 바뀐 구간이 있으며 기온은 따로 관측'],3,'순수지 부호는 가열·냉각 단서이지만, 최고 기온의 정확한 시점은 알려 주지 않아요.']
+    "chapters": [
+      [
+        "Radiation and the surface",
+        "Sunlight carries energy by radiation. Surfaces absorb part of it and emit infrared radiation. A net gain can warm the surface, while a net loss can cool it."
+      ],
+      [
+        "Timing the daily peak",
+        "Incoming sunlight can peak before temperature. If a surface still gains more than it loses after noon, it can keep warming, even as the rate of warming slows."
+      ],
+      [
+        "Wet versus dry surfaces",
+        "The same energy input can yield different temperature changes. Some energy at a wet surface goes into evaporation instead of raising temperature."
+      ],
+      [
+        "Nighttime cooling",
+        "Clouds emit infrared radiation back toward the surface. On a clear night, the surface may lose energy more quickly. Air at 2°C near the ground and 6°C at 200 m shows a temperature inversion."
+      ]
+    ],
+    "guided": [
+      "Compare three energy budgets",
+      "Calculate net energy for input/output pairs 9/6, 5/4 and 1/4.",
+      "The budgets are +3, +1 and −3. The switch occurs between the last two observations."
+    ],
+    "sources": [
+      [
+        "NOAA · Atmospheric Energy",
+        "https://www.noaa.gov/jetstream/atmosphere/energy"
+      ]
+    ],
+    "quiz": [
+      [
+        "How does energy travel from the Sun to Earth?",
+        [
+          "Conduction",
+          "Radiation",
+          "Surface convection",
+          "Condensation only"
+        ],
+        1,
+        "Radiation transfers energy without direct contact."
+      ],
+      [
+        "Input is 5 and output is 7. What is the net gain?",
+        [
+          "+2",
+          "0",
+          "−2",
+          "+12"
+        ],
+        2,
+        "Net gain is input minus output."
+      ],
+      [
+        "The budget goes from +3 at noon to +1 in the afternoon. What is happening?",
+        [
+          "Heating continues more slowly",
+          "Cooling has started",
+          "Temperature must be fixed",
+          "Output is zero"
+        ],
+        0,
+        "The budget stays positive."
+      ],
+      [
+        "Why can wet and dry surfaces respond differently to equal absorbed energy?",
+        [
+          "Wet ground has no budget",
+          "Sunlight stops over dry ground",
+          "Both must have the same temperature",
+          "Evaporation can use some energy at the wet surface"
+        ],
+        3,
+        "Not all absorbed energy goes into warming a surface."
+      ],
+      [
+        "The surface is 2°C and air at 200 m is 6°C. What is this?",
+        [
+          "Typical cooling with height",
+          "A temperature inversion",
+          "100% relative humidity",
+          "The start of the stratosphere"
+        ],
+        1,
+        "Temperature increases through this layer."
+      ],
+      [
+        "Why can the temperature peak after noon?",
+        [
+          "Net energy input can remain positive after noon",
+          "Energy output always stops after noon",
+          "Temperature and sunlight are identical",
+          "The surface absorbs sunlight only at night"
+        ],
+        0,
+        "Weaker sunlight can still exceed energy losses."
+      ],
+      [
+        "Which comparison of clear and cloudy nights is plausible?",
+        [
+          "There is no radiation on clear nights",
+          "Clouds cannot emit infrared at night",
+          "Clear skies can allow stronger net radiative cooling",
+          "Cloudy nights always warm"
+        ],
+        2,
+        "Clouds emit infrared back toward the ground."
+      ],
+      [
+        "The budget is +1 at 15:00 and −2 at 18:00. What can you conclude?",
+        [
+          "The maximum was exactly at 17:00",
+          "The surface reached 0°C at 18:00",
+          "Cooling definitely began before 15:00",
+          "The budget changed sign between observations; temperature needs its own measurements"
+        ],
+        3,
+        "Two budget values do not establish the exact temperature maximum."
+      ]
     ]
   },
-  'met-101-stability': {
-    goals: ['온도와 밀도의 관계로 부력 방향을 설명한다.', '공기 덩어리와 주변 공기를 같은 높이에서 비교한다.', '안정층의 역할과 외부 상승의 차이를 구별한다.'],
-    chapters: [
-      ['1. 전체 하늘 말고 작은 공기 덩어리를 봐요',
-        '기상학에서 공기 덩어리(parcel)는 대기의 일부를 가상으로 떼어 움직임을 따라가려는 모형입니다. 실제 공기와 주변은 섞이지만, 처음에는 섞임을 약하게 놓아 어떤 힘이 중요한지 확인할 수 있어요. 열기구처럼 그림을 떠올릴 수 있지만 공기 덩어리에는 실제 벽이 없습니다.',
-        '같은 기압에서 성질이 비슷한 공기를 비교하면 따뜻한 쪽은 밀도가 작고 차가운 쪽은 밀도가 큽니다. 덩어리가 주변보다 가벼우면 위로 뜨는 경향이 있고, 주변보다 무거우면 아래로 돌아가려는 경향이 있습니다. 이 비교를 서로 다른 기압이나 고도에서 아무렇게나 적용하지 마세요.'],
-      ['2. 덩어리도 식고 주변도 달라진다',
-        '덩어리가 오르면 낮은 기압에서 팽창하므로 식을 수 있어요. 하지만 오르던 덩어리가 식었다는 말만으로 하강을 결정할 수는 없습니다. 예를 들어 출발 때 20°C였다가 새 높이에서 15°C가 되었어도, 주변이 12°C면 여전히 3°C 더 따뜻해 올라가려는 방향의 부력이 생길 수 있어요.',
-        '반대로 출발 값이 같은 덩어리가 15°C에 도달했는데 주변이 18°C이면 그 높이에서 3°C 더 차갑습니다. 그래서 연습 문제에서는 반드시 같은 고도에서 두 개의 온도를 나란히 씁니다. 덩어리의 출발 온도와 도착 온도만 보는 대신 주변 온도 칸도 함께 채워 보세요.'],
-      ['3. 안정은 흔들어 봤을 때의 반응',
-        '덩어리를 조금 들어 올렸을 때 원래 위치로 돌아가려면 그 조건에서는 안정한 반응입니다. 외부 힘이 손을 뗀 뒤에도 더 올라가는 경향이 있다면 불안정한 반응이고, 높이를 옮긴 곳에 머물려는 경우는 중립에 가까워요. “안정하다”는 말은 공기가 어떤 힘으로도 올라갈 수 없다는 뜻이 아닙니다.',
-        '산비탈이나 전선의 강제 상승이 안정한 공기를 위로 움직일 수 있어요. 그 강제력이 약해지면 주변과의 밀도 차가 앞으로의 움직임에 영향을 줍니다. 그래서 “무엇이 처음 움직였나?”와 “움직이기 시작한 뒤 계속 올라갔나?”를 분리해 봅니다.'],
-      ['4. 포화 이력이 있으면 모형이 달라져요',
-        '물방울이 생길 때는 잠열이 방출됩니다. 다른 조건이 비슷하면 포화된 상태에서 계속 올라가는 덩어리는 포화되지 않았던 덩어리보다 기온이 천천히 낮아질 수 있어요. 냉각이 멈춘다는 말은 아니고, 냉각의 속도가 달라질 수 있다는 뜻입니다.',
-        '이 레슨의 모형은 같은 기압·높이에서 온도 차만 비교합니다. 실제 습한 대기에서는 수증기, 공기에 실린 물방울이나 얼음, 주변과의 섞임도 부력에 영향을 줘요. 현장에서는 관측 풍선이 잰 높이별 기온과 수분 자료를 함께 읽습니다.']
+  "met-101-stability": {
+    "goals": [
+      "Compare parcel and environmental temperature",
+      "predict buoyancy",
+      "explain latent heating."
     ],
-    guided: ['한 덩어리를 두 환경에서 시험해요','기온이 22°C였던 덩어리가 같은 높이에서 15°C로 냉각되었다고 놓습니다. 환경 A의 기온은 18°C, B는 12°C예요. 각 환경에서 온도 차(덩어리−주변)와 부력 방향을 구하세요.','A는 −3°C로 아래로 돌아가는 경향, B는 +3°C로 위로 뜨는 경향입니다. 두 경우 모두 출발점보다 식었지만 부력 방향은 다릅니다.'],
-    sources: [['NOAA 공기 덩어리 이론','https://www.noaa.gov/jetstream/upperair/parcel-theory']],
-    quiz: [
-      ['같은 기압에서 다른 조건이 비슷할 때 18°C와 12°C 중 밀도가 작은 쪽은?', ['12°C','18°C','둘의 밀도가 항상 같음','고도가 몇 km인지 모르면 압력을 비교할 수 없음'],1,'같은 압력에서 따뜻한 공기가 일반적으로 더 희박합니다.'],
-      ['덩어리가 20°C에서 15°C로 식었고 같은 높이의 주변은 12°C입니다. 부력 방향 후보는?', ['상향','하향','중립','출발 온도 20°C이므로 결정 불가'],0,'도착한 높이에서 덩어리가 주변보다 따뜻합니다.'],
-      ['덩어리가 15°C, 주변이 18°C라면 예시의 온도 차와 부력은?', ['+3°C·상향','0°C·중립','−3°C·하향','−3°C·상향'],2,'15−18=−3°C로 덩어리가 차갑고 밀도가 큰 쪽입니다.'],
-      ['외력이 끝난 뒤 들어 올린 덩어리가 원래 높이로 돌아가려 합니다. 어떤 반응인가요?', ['불안정','중립','포화가 확정','안정'],3,'작게 밀어낸 뒤 복원되려는 반응을 안정이라고 해요.'],
-      ['안정한 공기가 산비탈에서 위로 움직였습니다. 이 관측은 가능한가요?', ['가능. 산이 공기를 강제로 들어 올릴 수 있음','불가능. 안정하면 어떤 힘도 가해질 수 없음','안정층은 지표에만 존재','가능하려면 기압이 고도와 함께 증가해야 함'],0,'안정은 밀어 올린 뒤의 반응 대분류이고 외부 힘은 실제로 공기를 움직일 수 있습니다.'],
-      ['온도만 보는 모델에서 같은 높이의 덩어리와 주변이 모두 15°C입니다. 예상은?', ['강한 상승','온도 차에 의한 부력은 0','모든 경우 아래로 낙하','잠열 방출을 확정'],1,'이 단순 모형에서는 동일한 온도면 상대 밀도 차가 없습니다.'],
-      ['포화된 공기가 계속 올라가면 잠열 방출로 어떻게 달라질 수 있나요?', ['언제나 기온이 고도와 함께 상승','기압이 고도와 함께 증가','포화되지 않은 덩어리에 비해 냉각이 느릴 수 있음','수증기의 물리 상태는 바뀌지 않음'],2,'응결에서 나온 에너지가 팽창으로 인한 냉각을 일부 상쇄할 수 있어요.'],
-      ['실제 대기에서 부력을 추정할 때 온도 외에 고려할 것은?', ['관측 지점의 이름 글자 수','지도 배경색','온도가 표시된 글꼴 크기','수증기나 물·얼음의 양'],3,'공기의 수분과 함께 실린 입자도 밀도와 부력에 영향을 줍니다.']
+    "chapters": [
+      [
+        "Compare at the same height",
+        "A warm parcel is generally less dense than cooler surroundings at equal pressure. Buoyancy depends on the comparison at the parcel’s present height rather than its starting temperature."
+      ],
+      [
+        "A rising parcel can cool and still rise",
+        "Rising air expands as pressure drops. A parcel that cools from 20°C to 15°C can still be buoyant if the environment at that height is 12°C."
+      ],
+      [
+        "Stability describes the response to displacement",
+        "In a stable environment, a lifted parcel tends to return. In an unstable environment it can keep rising. A mountain can force air upward even when the air is stable."
+      ],
+      [
+        "Saturation changes the cooling rate",
+        "Condensation releases latent heat, which partly offsets expansion cooling. Moisture, suspended water and ice, and mixing can also affect real-world buoyancy."
+      ]
+    ],
+    "guided": [
+      "Compare one parcel in two environments",
+      "A 15°C parcel is in a layer at 18°C in A and 12°C in B. Find parcel minus environment.",
+      "A: −3°C and downward tendency. B: +3°C and upward tendency."
+    ],
+    "sources": [
+      [
+        "NOAA · Parcel Theory",
+        "https://www.noaa.gov/jetstream/upperair/parcel-theory"
+      ]
+    ],
+    "quiz": [
+      [
+        "Which is less dense at equal pressure, all else equal?",
+        [
+          "12°C air",
+          "18°C air",
+          "They always have equal density",
+          "Altitude is required"
+        ],
+        1,
+        "Warmer air is generally less dense at equal pressure."
+      ],
+      [
+        "A parcel cools from 20°C to 15°C. Its surroundings at the new height are 12°C. Which way is buoyancy?",
+        [
+          "Upward",
+          "Downward",
+          "Neutral",
+          "The initial temperature makes it unknowable"
+        ],
+        0,
+        "The parcel is warmer than its current surroundings."
+      ],
+      [
+        "A parcel is 15°C and the environment is 18°C. What is the difference and tendency?",
+        [
+          "+3°C, upward",
+          "0°C, neutral",
+          "−3°C, downward",
+          "−3°C, upward"
+        ],
+        2,
+        "Parcel minus environment is −3°C."
+      ],
+      [
+        "A lifted parcel tends to return to its original height. What is the response?",
+        [
+          "Unstable",
+          "Neutral",
+          "Definitely saturated",
+          "Stable"
+        ],
+        3,
+        "A restoring tendency is a sign of stability."
+      ],
+      [
+        "Can stable air rise over a mountain?",
+        [
+          "Yes, terrain can force it upward",
+          "No external force can move stable air",
+          "Only near the ground",
+          "Only if pressure increases with altitude"
+        ],
+        0,
+        "Stability describes the response after displacement."
+      ],
+      [
+        "Parcel and environment are both 15°C in a temperature-only model. What follows?",
+        [
+          "Strong ascent",
+          "No temperature-driven buoyancy",
+          "Certain descent",
+          "Latent heating is guaranteed"
+        ],
+        1,
+        "Their temperature difference is zero."
+      ],
+      [
+        "How does latent heating affect a saturated parcel that continues rising?",
+        [
+          "Temperature always rises",
+          "Pressure rises with altitude",
+          "Cooling may be slower than for an unsaturated parcel",
+          "Water never changes phase"
+        ],
+        2,
+        "Condensation partly offsets cooling from expansion."
+      ],
+      [
+        "What else can affect buoyancy besides temperature?",
+        [
+          "Station name length",
+          "Map background",
+          "Font size",
+          "Water vapor and suspended liquid or ice"
+        ],
+        3,
+        "Moisture and particle loading affect density."
+      ]
     ]
   },
-  'met-101-lift': {
-    goals: ['지표 가열, 산비탈, 전선이 공기를 들어 올리는 방식의 차이를 설명한다.', '강제 상승 이후의 부력과 포화를 따로 판단한다.', '바람이 바뀌었을 때 산의 바람받이 쪽을 다시 찾아낸다.'],
-    chapters: [
-      ['1. 출발 원인과 상승 후 반응을 두 칸에 적어요',
-        '기상학에서 상승을 묻는 질문에는 두 가지가 섞여 있습니다. 먼저 공기가 왜 움직이기 시작했는지, 다음으로 위쪽까지 계속 오르기 좋은지를 구분해요. 예를 들어 산이 공기를 들어 올리기 시작해도, 주변에 더 따뜻한 층이 있으면 부력은 오히려 공기를 아래쪽으로 돌려보내려 할 수 있어요.',
-        '마찬가지로 지표의 뜨거운 공기가 부력으로 오르더라도 수증기가 부족하면 포화되지 않을 수 있습니다. “상승이 관측됨”, “높은 곳까지 계속 상승함”, “포화되어 구름이 됨”은 한 문장 안에 자동으로 붙는 결과가 아니에요. 각 단계의 조건을 먼저 확인하세요.'],
-      ['2. 맑은 낮의 지표 가열과 공기 덩어리',
-        '지표가 빛을 흡수해 데워지면 바로 위 공기 일부도 데워져요. 주변 공기보다 따뜻해지면 밀도 차가 생겨 부력으로 올라갈 수 있습니다. 같은 오후라도 그늘진 지역보다 햇빛을 받는 마른 땅에서 지표 가열이 강할 수는 있지만, 바람과 섞임이나 지표의 물기가 영향을 줍니다.',
-        '그림의 붉은 화살표가 위로 그려졌다고 고도가 정확히 몇 미터까지 갈지 알 수는 없어요. 풍선 관측에서 상층의 기온과 이슬점을 읽으면 뜨는 힘이 유지되는지, 냉각이 충분한지를 따져볼 수 있습니다.'],
-      ['3. 산에서는 지도를 바람의 출발점에서 읽어요',
-        '서풍은 서쪽에서 동쪽으로 붑니다. 공기가 서쪽에서 산에 들어오면 서쪽 비탈이 바람받이, 동쪽이 바람그늘이 돼요. 상승하는 쪽에서는 팽창과 냉각으로 구름이 생길 수 있고, 내려오는 쪽에서는 압축과 가열로 상대습도가 낮아질 수 있습니다.',
-        '동풍으로 바뀌면 같은 산에서도 바람받이 쪽은 동쪽이 됩니다. “산 동쪽은 늘 건조하다”처럼 방향을 산의 고정된 성질로 외우면 틀릴 수 있어요. 지도에 공기의 출발 위치와 풍향을 표시한 뒤 산의 어느 비탈을 먼저 마주치는지 확인하세요.'],
-      ['4. 전선 장면에서 두 공기 덩어리의 위치',
-        '한랭전선이 이동할 때 밀도가 더 큰 찬 공기가 따뜻한 공기 아래로 파고들 수 있습니다. 들어 올려지는 쪽은 그 앞의 따뜻한 공기예요. 구름이나 강수 가능성을 평가하려면 들어 올려지는 공기의 수증기와 안정도를 따로 살핍니다.',
-        '상승 장면에서 공기가 식는 이유는 그 공기가 높이 올라 팽창하기 때문입니다. 산 표면이 차갑다거나 한랭전선이 찬 공기를 섞어 준다는 말만으로 설명하지 마세요. 산에서도 전선에서도 같은 팽창 냉각 과정을 먼저 추적하면 새 사례에 적용하기 쉬워요.']
+  "met-101-lift": {
+    "goals": [
+      "Identify forced lift",
+      "find windward slopes",
+      "separate the trigger from continuing buoyancy."
     ],
-    guided: ['바람의 방향을 바꿔서 다시 그려요','지도에서 산의 왼쪽을 서쪽으로 두세요. 처음에는 바람이 서쪽에서 오고, 다음에는 동쪽에서 옵니다. 각각 어느 비탈의 공기가 먼저 오르는지 적고, 두 경우 모두 공기가 건조하면 어떤 결과가 달라지는지 설명해 보세요.','서풍이면 서쪽, 동풍이면 동쪽이 바람받이예요. 건조한 경우 기류가 올라도 포화까지 충분히 식지 않아 구름 형성이 약하거나 없을 수 있어요.'],
-    sources: [['NOAA 공기를 올리는 여러 계기','https://www.noaa.gov/jetstream/thunderstorms/ingredients-for-thunderstorm'], ['NOAA 구름이 형성되는 과정','https://www.noaa.gov/jetstream/clouds/how-clouds-form']],
-    quiz: [
-      ['강제 상승의 예를 고르세요.', ['어두운 밤에 평지 높이가 낮아짐','바람이 불어 산비탈을 타고 상승','온도 비교 없이 상승을 확정','낮은 공기가 주변보다 따뜻해 스스로 뜸'],1,'산이 이동 경로를 들어 올리는 것은 외부 요인에 의한 상승입니다.'],
-      ['서풍이 서쪽에서 산을 만났습니다. 바람받이 쪽은?', ['서쪽 비탈','동쪽 비탈','항상 북쪽 비탈','산의 모든 비탈'],0,'공기가 먼저 마주하는 서쪽 비탈을 타고 오릅니다.'],
-      ['같은 산에서 동풍으로 바뀌었습니다. 어떤 해석을 바꿔야 하는가요?', ['공기는 위로 움직일 수 없음','고도가 오르면 기압이 증가','바람받이 쪽이 동쪽으로 바뀜','모든 지형이 건조한 모형으로 바뀜'],2,'동풍은 동쪽에서 오므로 동쪽 비탈이 바람받이가 됩니다.'],
-      ['바람이 산을 넘어 내려옵니다. 다른 조건이 같다면 덩어리에 무슨 일이 생기기 쉬운가요?', ['팽창 냉각','응결로 물방울 증가가 확정','변화 없음','압축 가열과 상대습도 하강'],3,'내려오면 주변 기압이 커져 압축되며 따뜻해질 수 있어요.'],
-      ['한랭전선 앞에서 주로 들어 올려지는 공기는?', ['전선 뒤의 더 찬 공기','전진하는 찬 공기 앞의 더 따뜻한 공기','구별할 수 없는 산 정상 공기','상승 전에 이미 포화된 공기만'],1,'찬 공기가 따뜻한 쪽 아래로 들어가 그 앞의 공기를 들어 올릴 수 있어요.'],
-      ['햇빛이 데운 지표 위 공기가 그 주변보다 따뜻해져 움직입니다. 상승을 시작시키는 직접 설명은?', ['부력','지표 기압 0','전선의 삼각형','구름에서 우박이 떨어짐'],0,'같은 높이에서 더 따뜻한 공기 덩어리는 밀도가 작아 떠오를 수 있어요.'],
-      ['습한 공기가 올라가지만 포화되기 전에 멈췄습니다. 어떤 결과가 가능한가요?', ['반드시 적란운','반드시 안개','눈에 보이는 구름이 없을 수 있음','기압은 하강 대신 증가'],2,'상승이 있다는 것만으로 응결에 필요한 냉각을 보장하지 않습니다.'],
-      ['전선이 밀어 올린 덩어리가 더 올라갈지 평가할 자료는?', ['구름 사진 글자 크기','전선의 색상만','산 이름과 해발만','같은 고도에서 덩어리와 주변의 기온·수분 비교'],3,'상승을 시작시킨 요인과 이후 부력은 따로 판단하고, 후자는 같은 높이의 비교가 중요합니다.']
+    "chapters": [
+      [
+        "Four ways to start ascent",
+        "Surface heating can make a parcel buoyant. Terrain and fronts can force it upward. Surface winds that converge can also lead to ascent."
+      ],
+      [
+        "Follow the wind over terrain",
+        "A west wind first encounters the west slope. That slope is windward. A wind reversal can swap the windward and leeward sides."
+      ],
+      [
+        "Follow pressure through the path",
+        "Rising air expands and cools; falling air compresses and warms. Moist air that cools enough can make clouds on the windward side, while descent can lower relative humidity on the lee side."
+      ],
+      [
+        "Find the lifted air at a front",
+        "At a cold front, denser cold air can slide beneath the warmer air ahead. The warmer air is lifted. Its moisture and stability help determine whether it produces clouds or continues rising."
+      ]
+    ],
+    "guided": [
+      "Reverse the wind",
+      "Compare the windward slope in a west wind and an east wind. What changes if the air is dry?",
+      "The west slope is windward in a west wind and the east slope in an east wind. Dry air may rise without reaching saturation."
+    ],
+    "sources": [
+      [
+        "NOAA · Ingredients for Thunderstorms",
+        "https://www.noaa.gov/jetstream/thunderstorms/ingredients-for-thunderstorm"
+      ],
+      [
+        "NOAA · How Clouds Form",
+        "https://www.noaa.gov/jetstream/clouds/how-clouds-form"
+      ]
+    ],
+    "quiz": [
+      [
+        "Which example shows forced ascent?",
+        [
+          "Flat land becomes lower at night",
+          "Wind is pushed up a mountainside",
+          "Ascent is certain without a comparison",
+          "A warmer parcel rises by itself"
+        ],
+        1,
+        "The mountain forces the air upward."
+      ],
+      [
+        "A west wind meets a mountain. Which slope is windward?",
+        [
+          "West",
+          "East",
+          "Always north",
+          "Every slope"
+        ],
+        0,
+        "The west slope faces the incoming air."
+      ],
+      [
+        "Wind switches to easterly. What changes?",
+        [
+          "Air can no longer rise",
+          "Pressure increases with height",
+          "The east side becomes windward",
+          "All terrain becomes dry"
+        ],
+        2,
+        "An east wind comes from the east."
+      ],
+      [
+        "Air descends the lee slope. What tends to happen?",
+        [
+          "Expansion and cooling",
+          "Condensation is certain",
+          "No change",
+          "Compression and warming, with lower relative humidity"
+        ],
+        3,
+        "Pressure increases as the air descends."
+      ],
+      [
+        "What air is mainly lifted at a cold front?",
+        [
+          "Colder air behind it",
+          "Warmer air ahead of the advancing cold air",
+          "Mountain-top air only",
+          "Only air already saturated"
+        ],
+        1,
+        "Cold air can wedge under the warmer air ahead."
+      ],
+      [
+        "Sun-warmed air becomes warmer than nearby air. What can start its rise?",
+        [
+          "Buoyancy",
+          "Zero surface pressure",
+          "Front triangles",
+          "Falling hail"
+        ],
+        0,
+        "Warmer air at the same height can be less dense."
+      ],
+      [
+        "Moist air rises but stops short of saturation. What can happen?",
+        [
+          "A thunderstorm must form",
+          "Fog is inevitable",
+          "No visible cloud forms",
+          "Pressure must rise during ascent"
+        ],
+        2,
+        "Ascent alone does not guarantee condensation."
+      ],
+      [
+        "What helps tell whether a forcibly lifted parcel will keep rising?",
+        [
+          "Text size in a cloud photo",
+          "Front colour alone",
+          "The mountain name and elevation only",
+          "Parcel and environmental temperature and moisture at the same height"
+        ],
+        3,
+        "The lift trigger and continued buoyancy are separate questions."
+      ]
     ]
   },
-  'met-101-thunderstorms': {
-    goals: ['수분, 불안정, 최초 상승이라는 재료를 각각 설명한다.', '상승기류와 하강기류로 단일 뇌우 세포의 단계를 구분한다.', '비의 유무만으로 발달 상태를 단정하지 않는다.'],
-    chapters: [
-      ['1. 뇌우가 자라려면 무엇이 갖춰져야 할까?',
-        '뇌우에는 보통 수분, 불안정, 공기를 처음 올려 주는 계기가 필요합니다. 수분은 구름과 강수가 만들어지는 데 필요한 재료입니다. 불안정은 처음 들어 올린 공기가 계속 오르기 쉬운 상태를 말해요. 세 번째인 상승 계기는 햇빛에 데워진 지표, 지형, 접근하는 전선 등이 제공할 수 있습니다.',
-        '세 가지는 서로 다른 역할입니다. 수증기가 많다는 관측은 한 가지 재료를 말해 줄 뿐이에요. 강한 안정층이 불안정한 층 아래에 있으면 공기가 충분히 올라가지 못할 수 있습니다. 이때 어떤 조건이 가로막고 있는지 찾아보는 것이 “덥고 습하면 무조건 뇌우”라고 외우는 것보다 정확해요.'],
-      ['2. 성장기의 구름을 읽어요',
-        '따뜻하고 습한 공기가 오르면 식고 포화된 곳에서 구름 입자가 생깁니다. 성장 중인 세포에서는 상승기류가 주로 공기를 위로 옮겨 구름이 빠르게 높게 발달할 수 있어요. 밑에서는 날씨가 맑아 보여도 높은 곳에서 구름이 자라는 과정을 관측할 수 있습니다.',
-        '위로 자라는 모양은 단서이지만 한 장의 사진만으로 뇌우의 단계를 확정하기는 어려워요. 일정 간격의 영상에서 구름 꼭대기가 어떻게 변하는지, 구름 아래 강수와 바람 관측이 나타나는지를 함께 보면 발달 과정을 더 잘 설명할 수 있습니다.'],
-      ['3. 성숙기에 두 방향의 기류가 나란히',
-        '구름 안에 강수가 자라 아래로 떨어지면 주변 공기에 아래 방향의 영향을 줄 수 있습니다. 일부 비가 건조한 공기에서 증발하면 열을 빼앗겨 공기가 식고 상대적으로 무거워지므로 하강기류가 더 강해질 수 있어요. 성숙기에는 상승기류와 하강기류가 같은 세포 안에 공존하는 모습이 나타납니다.',
-        '하강기류는 지면 가까이에서 옆으로 퍼져 찬 공기의 경계를 만들 수 있어요. 그 경계를 만나 다른 따뜻하고 습한 공기가 들어 올려지면, 주변 조건에 따라 새로운 구름이 자랄 수도 있습니다. 한 세포의 변화와 넓은 폭풍 전체의 진행은 따로 봐야 합니다.'],
-      ['4. 쇠퇴기에 비가 남는 까닭',
-        '예시의 단일 세포는 지표에서 들어오던 따뜻하고 습한 공기 공급이 하강기류에 가로막히면 상승기류가 약해지고 쇠퇴합니다. 이미 구름에 만들어진 강수가 남아 있어서 쇠퇴기에도 비가 한동안 내릴 수 있어요. 그래서 비가 있다는 사실만으로 구름이 계속 자라고 있다고 판단하지 않습니다.',
-        '가상 관측에서 14:00에 구름 꼭대기가 높아지고, 14:25에 비와 함께 두 방향의 기류가 나타나며, 14:45에 비는 조금 남지만 상승기류가 약해진다면 성장 → 성숙 → 쇠퇴와 맞는 흐름입니다. 실제 시간 간격과 구조는 폭풍마다 다르므로 이 시각들을 공식 시간표처럼 적용하지 않아요.']
+  "met-101-thunderstorms": {
+    "goals": [
+      "Identify ingredients and stages",
+      "interpret downdrafts",
+      "distinguish current rain from growth."
     ],
-    guided: ['두 기류와 비를 별도로 기록해요','성숙기와 쇠퇴기를 차례로 선택한 뒤 두 장면에서 비가 남아 있는지, 상승 화살표가 있는지, 지표의 따뜻하고 습한 공기가 계속 들어갈 수 있는지 비교하세요. 비만 보면 구분할 수 없는 점이 무엇인지 적어 보세요.','성숙기에는 상승과 하강이 함께 있고 쇠퇴기에는 하강이 우세해져 상승 공급이 줄어요. 강수는 두 단계 모두에 남을 수 있습니다.'],
-    sources: [['NOAA 뇌우의 재료','https://www.noaa.gov/jetstream/thunderstorms/ingredients-for-thunderstorm'], ['NOAA 뇌우의 생애','https://www.noaa.gov/jetstream/thunderstorms/life-cycle-of-thunderstorm']],
-    quiz: [
-      ['뇌우가 발달하는 대표 물리 조건의 조합은?', ['건조·안정·무풍만','수분·불안정·최초 상승 계기','낮은 기온·높은 기압·건조','수분만'],1,'수분은 재료, 불안정은 계속 오를 조건, 상승 계기는 출발 장치입니다.'],
-      ['특정 시간 구름이 높이 자라며 위로 오르는 공기가 우세합니다. 단일 세포 단계 후보는?', ['성장기','쇠퇴기','정체전선','성숙기라고만 확정'],0,'상승기류 우세와 수직 성장의 조합은 성장기의 단서입니다.'],
-      ['구름 아래의 건조한 공기에서 비 일부가 증발하면 어떤 효과가 가능한가요?', ['공기가 따뜻해져서 항상 상승','습기가 완전히 사라져 기압 0','공기가 식어 하강기류가 강해질 수 있음','하강기류가 무조건 정지'],2,'증발 냉각으로 공기가 더 조밀해질 수 있습니다.'],
-      ['상승기류와 하강기류가 함께 뚜렷하고 강수가 지상에 닿습니다. 단일 세포 단계 후보는?', ['성장 전','성장기만','쇠퇴기만','성숙기'],3,'성숙기는 상승과 하강이 공존하는 대표 단계입니다.'],
-      ['쇠퇴기인데 약한 비가 계속 오는 이유는?', ['남아 있던 강수 입자가 계속 떨어질 수 있음','상승기류가 반드시 가장 빠름','12분 뒤 항상 성숙기로 돌아감','비는 성장기에만 생긴다는 사실 때문'],0,'공기 공급이 약해져도 이미 만들어진 강수가 즉시 모두 사라지지 않습니다.'],
-      ['찬 하강기류가 지상에서 퍼집니다. 단일 세포 안과 주변에서 가능한 변화는?', ['항상 모든 상승이 동시에 강해짐','한 세포의 공급을 가로막고 바깥 경계에서 새 상승이 일어날 수 있음','지표 기온이 어디서나 상승','바깥쪽은 어떤 경우에도 구름이 생기지 않음'],1,'찬 공기는 기존 상승 공급을 방해하는 동시에 경계에서 다른 공기를 들어 올릴 수도 있어요.'],
-      ['세포 아래에 비가 보입니다. 발달 중인지 쇠퇴 중인지 더 잘 판단할 관측은?', ['비가 보인다는 사실 한 가지','하늘 사진의 파일 크기','시간이 다른 영상과 상승 공급 또는 하강 관측','동일 사진의 색상 대비만 바꿈'],2,'시간 변화와 기류 단서가 한 번의 강수 관측보다 단계를 구분하는 데 도움 됩니다.'],
-      ['넓은 폭풍에서 한 세포가 약해졌습니다. 전체 폭풍은 어떻게 될 수 있나요?', ['한 세포가 약하면 전체가 반드시 즉시 끝남','모든 세포가 동시에 같은 단계','새 세포가 생길 가능성은 없음','조건이 유지되면 새 세포가 발달하며 전체가 이어질 수 있음'],3,'단일 세포의 생애와 여러 세포가 구성하는 폭풍의 지속은 다릅니다.']
+    "chapters": [
+      [
+        "Ingredients of a developing storm",
+        "Thunderstorms commonly need moisture, instability and a trigger. An updraft carries warm, moist air upward. A growing cloud can show that vertical motion is continuing."
+      ],
+      [
+        "Maturity and downdrafts",
+        "Precipitation falls as an updraft continues nearby. Evaporation can cool the air below cloud base and increase its density, reinforcing a downdraft."
+      ],
+      [
+        "Outflow and new cells",
+        "Descending air spreads near the ground. It can cut off a cell’s warm, moist inflow and can also lift air at its leading edge. New cells can form while older cells weaken."
+      ],
+      [
+        "Dissipation can still be rainy",
+        "When inflow weakens, an individual cell can stop growing while existing drops continue to fall. Compare images and airflow over time to distinguish growth from decay."
+      ]
+    ],
+    "guided": [
+      "Compare mature and dissipating cells",
+      "Look for rain, updrafts and continued warm, moist inflow in both diagrams.",
+      "Both can have rain. Maturity has stronger coexisting updraft and downdraft; dissipation has weaker inflow."
+    ],
+    "sources": [
+      [
+        "NOAA · Ingredients for Thunderstorms",
+        "https://www.noaa.gov/jetstream/thunderstorms/ingredients-for-thunderstorm"
+      ],
+      [
+        "NOAA · Life Cycle of a Thunderstorm",
+        "https://www.noaa.gov/jetstream/thunderstorms/life-cycle-of-thunderstorm"
+      ]
+    ],
+    "quiz": [
+      [
+        "Which ingredients commonly support thunderstorms?",
+        [
+          "Dryness, stability and calm only",
+          "Moisture, instability and a lift trigger",
+          "Cold air, high pressure and dryness",
+          "Moisture alone"
+        ],
+        1,
+        "Moisture, continued ascent and a way to start it are distinct ingredients."
+      ],
+      [
+        "A tall cloud grows while the updraft dominates. Which stage fits a single cell?",
+        [
+          "Developing",
+          "Dissipating",
+          "Stationary front",
+          "Mature only"
+        ],
+        0,
+        "Vertical growth and a dominant updraft suggest development."
+      ],
+      [
+        "Rain evaporates in dry air below the cloud. What can happen?",
+        [
+          "Air always warms and rises",
+          "Pressure becomes zero",
+          "Cooling can strengthen a downdraft",
+          "The downdraft must stop"
+        ],
+        2,
+        "Evaporative cooling can increase density."
+      ],
+      [
+        "Prominent updrafts and downdrafts coexist and rain reaches the ground. What stage fits?",
+        [
+          "Before growth",
+          "Developing only",
+          "Dissipating only",
+          "Mature"
+        ],
+        3,
+        "Mature cells typically show both kinds of motion."
+      ],
+      [
+        "Why can light rain persist during dissipation?",
+        [
+          "Existing precipitation can still fall",
+          "The updraft must be at its fastest",
+          "Maturity always resumes after 12 minutes",
+          "Rain occurs only during development"
+        ],
+        0,
+        "Existing drops do not vanish when the inflow weakens."
+      ],
+      [
+        "What can happen when a cool downdraft spreads at the surface?",
+        [
+          "All updrafts always strengthen",
+          "It can cut off inflow and trigger lift at its outer edge",
+          "The surface warms everywhere",
+          "Clouds can never form outside it"
+        ],
+        1,
+        "Outflow can suppress an existing cell and help start another."
+      ],
+      [
+        "Which evidence best distinguishes a growing cell from a weakening one?",
+        [
+          "Rain alone",
+          "Photo file size",
+          "Images over time and evidence of inflow or downdrafts",
+          "Different contrast in the same photo"
+        ],
+        2,
+        "Change through time and airflow are useful clues."
+      ],
+      [
+        "One cell weakens within a larger storm. What can happen next?",
+        [
+          "The whole storm must end immediately",
+          "Every cell is at the same stage",
+          "New cells cannot form",
+          "New cells may develop if conditions remain favourable"
+        ],
+        3,
+        "The lifetime of one cell is not the lifetime of the whole system."
+      ]
     ]
   }
 });
