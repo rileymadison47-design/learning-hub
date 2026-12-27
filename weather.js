@@ -58,7 +58,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const unit = units[unitIndex];
   const course = unit.lessons;
   const unitId = unit.id;
-  const english = Boolean(element('unit-board')) && unitIndex < 2;
+  const english = Boolean(element('unit-board')) && unitIndex < 4;
   if (element('unit-board')) document.documentElement.lang = english ? 'en' : 'ko';
   const copy = (ko, en) => english ? en : ko;
   const unitBoard = element('unit-board');
@@ -71,7 +71,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const courseCode = neuroPage ? 'NEU 101' : astronomyPage ? 'AST 101' : atmosphericPhysicsPage ? 'MET 201' : apBiologyPage ? 'BIO 150' : anatomyPage ? 'BIO 120' : volleyballPage ? 'VBA 101' : 'MET 101';
   function unitLabel(entry, index) {
     const name = entry.title.replace(/^(?:\d+단원|Unit \d+) · /, '');
-    const title = english ? ({ 'surface-weather': 'The Atmosphere and Surface Weather Maps', convection: 'Surface Heating and Convection' }[entry.id] || name) : name;
+    const title = english ? ({ 'surface-weather': 'The Atmosphere and Surface Weather Maps', convection: 'Surface Heating and Convection', forecast: 'Weather Observations and Forecasts', synthesis: 'Large-Scale Winds and Weather Maps' }[entry.id] || name) : name;
     return (english ? 'Unit ' + (index + 1) : (index + 1) + '단원') + ' · ' + title;
   }
   const position = course.findIndex(item => item.id === lesson.id);
@@ -1302,8 +1302,8 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     },
     circulation([cell]) {
       const x = [42, 156, 270, 384];
-      const names = ['해들리', '페렐', '극'];
-      text('북반구 평균 순환', 24, 35);
+      const names = ['Hadley', 'Ferrel', 'Polar'];
+      text('Mean Northern Hemisphere circulation', 24, 35);
       line([[42, 214], [385, 214]], '#42677e');
       for (let index = 0; index < 3; index++) {
         const left = x[index] + 10;
@@ -1321,9 +1321,9 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     },
     jet([shape]) {
       const center = shape === 1 ? 201 : shape === 2 ? 71 : 134;
-      text('북 ↑', 25, 34);
-      text('서', 31, 247);
-      text('동', 374, 247);
+      text('North ↑', 25, 34);
+      text('W', 31, 247);
+      text('E', 374, 247);
       ctx.strokeStyle = '#aad1e8';
       ctx.lineWidth = 2;
       for (const y of [75, 133, 191]) line([[36, y], [391, y]], '#aac9dc', 1);
@@ -1335,14 +1335,14 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       ctx.lineWidth = 9;
       ctx.stroke();
       arrow([351, 134], [391, 134], '#286287');
-      text(shape === 1 ? '기압골 쪽 굴곡' : shape === 2 ? '기압능 쪽 굴곡' : '서쪽에서 동쪽으로', 118, 255);
+      text(shape === 1 ? 'Trough' : shape === 2 ? 'Ridge' : 'West to east', 118, 255);
     },
     cyclone([stage]) {
-      text('북 ↑', 27, 37);
+      text('North ↑', 27, 37);
       text('L', 209, 91, '#9e352c', 34);
       if (stage === 0) {
         line([[30, 179], [105, 165], [178, 105], [239, 101], [310, 147], [400, 161]], '#65788b', 5);
-        text('기단 경계의 굴곡', 139, 218);
+        text('Frontal wave', 139, 218);
         return;
       }
       const junction = stage === 2 ? [272, 126] : [225, 103];
@@ -1364,13 +1364,13 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
         ctx.beginPath();
         ctx.arc(256, 113, 8, Math.PI, 2 * Math.PI);
         ctx.fill();
-        text('폐색전선', 278, 79, '#704187');
+        text('Occluded front', 278, 79, '#704187');
       }
-      text('따뜻한 공기', 251, 222, '#963b2c');
+      text('Warm air', 251, 222, '#963b2c');
     },
     case([stage]) {
-      text('서', 25, 36);
-      text('동 →', 357, 36);
+      text('W', 25, 36);
+      text('E →', 357, 36);
       const station = 325;
       dot(station, 135, 13, '#fff');
       text('A', station - 6, 141);
@@ -1379,7 +1379,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
         for (const [x, y] of [[158, 99], [144, 147], [133, 185]]) {
           filled([[x, y - 8], [x + 19, y + 3], [x - 4, y + 10]], '#185e9e');
         }
-        text('한랭전선', 49, 246, '#185e9e');
+        text('Cold front', 49, 246, '#185e9e');
         return;
       }
       if (stage === 1) {
@@ -1394,12 +1394,12 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
         text('A  0.0 mm', 277, 224);
         return;
       }
-      text('A · 15–18시', 28, 124, '#185675', 24);
+      text('A · 15:00–18:00', 28, 124, '#185675', 24);
       text('60%', 28, 203, '#185675', 46);
-      text('기준 이상 강수 확률', 136, 201);
+      text('Chance of measurable rain', 136, 201);
     },
     radar([stage]) {
-      text('북 ↑    동 →', 25, 36);
+      text('North ↑    East →', 25, 36);
       text(stage === 0 ? '14:00' : '14:20', 325, 36);
       const center = stage === 0 ? 147 : 288;
       for (const [radius, color] of [[74, '#a9d39e'], [53, '#74ae69'], [29, '#eda75d']]) {
@@ -1414,9 +1414,9 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       }
       if (stage === 2) {
         line([[316, 176], [316, 200]], '#355d76', 2);
-        text('B 지상 우량계  0.0 mm', 200, 224);
+        text('Gauge B: 0.0 mm', 200, 224);
       }
-      text('연두 · 낮음   주황 · 높음', 25, 257, '#31536b', 15);
+      text('Green: lower · Orange: higher', 25, 257, '#31536b', 15);
     },
     satellite([stage]) {
       ctx.fillStyle = stage ? '#283c59' : '#487c92';
@@ -1426,12 +1426,12 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       for (const [x, y, radius] of [[99, 127, 42], [150, 95, 41], [182, 126, 38], [66, 144, 29]]) {
         dot(x, y, radius, stage ? '#a2d9fb' : '#fff');
       }
-      text(stage === 0 ? '낮 · 가시' : stage === 1 ? '낮 · 적외선' : '밤 · 적외선', 24, 34, '#fff');
-      text(stage ? '구름 −45°C' : '구름', 77, 203, '#fff');
-      text(stage ? '산 표면 −5°C' : '눈 덮인 산', 276, 254, '#fff');
+      text(stage === 0 ? 'Day · Visible' : stage === 1 ? 'Day · Infrared' : 'Night · Infrared', 24, 34, '#fff');
+      text(stage ? 'Cloud −45°C' : 'Cloud', 77, 203, '#fff');
+      text(stage ? 'Surface −5°C' : 'Snowy mountain', 276, 254, '#fff');
     },
     models([values]) {
-      text('내일 낮 기온 (°C)', 24, 37);
+      text('Tomorrow daytime temperature (°C)', 24, 37);
       const x = value => 43 + (value - 8) * 24;
       line([[43, 154], [380, 154]], '#52778d');
       for (const tick of [8, 10, 12, 14, 16, 18, 20, 22]) {
@@ -1442,8 +1442,8 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       const last = Math.max(...values);
       if (values.length > 1) line([[x(first), 102], [x(last), 102]], '#57858c', 3);
       for (const value of values) dot(x(value), 102, 8, '#1a626d');
-      text('대표값 15°C', 28, 232);
-      if (values.length > 1) text('최저–최고 차 ' + (last - first) + '°C', 197, 232);
+      text('Mean 15°C', 28, 232);
+      if (values.length > 1) text('Range ' + (last - first) + '°C', 197, 232);
     },
     probability([placeTime, probability, threshold]) {
       text(placeTime, 28, 50);
@@ -1452,7 +1452,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       ctx.fillRect(29, 143, 364, 35);
       ctx.fillStyle = '#287783';
       ctx.fillRect(29, 143, 364 * probability / 100, 35);
-      text(threshold + ' · 0.01인치 이상', 28, 234);
+      text(threshold + ' · 0.01 in or more', 28, 234);
     },
     heating([incoming, outgoing]) {
       text('Energy over equal time intervals', 25, 44);
