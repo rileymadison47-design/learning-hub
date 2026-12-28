@@ -58,7 +58,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const unit = units[unitIndex];
   const course = unit.lessons;
   const unitId = unit.id;
-  const english = Boolean(element('unit-board')) && unitIndex < 14;
+  const english = Boolean(element('unit-board')) && unitIndex < 18;
   if (element('unit-board')) document.documentElement.lang = english ? 'en' : 'ko';
   const copy = (ko, en) => english ? en : ko;
   const unitBoard = element('unit-board');
@@ -71,7 +71,7 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const courseCode = neuroPage ? 'NEU 101' : astronomyPage ? 'AST 101' : atmosphericPhysicsPage ? 'MET 201' : apBiologyPage ? 'BIO 150' : anatomyPage ? 'BIO 120' : volleyballPage ? 'VBA 101' : 'MET 101';
   function unitLabel(entry, index) {
     const name = entry.title.replace(/^(?:\d+단원|Unit \d+) · /, '');
-    const title = english ? ({ 'surface-weather': 'The Atmosphere and Surface Weather Maps', convection: 'Surface Heating and Convection', forecast: 'Weather Observations and Forecasts', synthesis: 'Large-Scale Winds and Weather Maps', hazards: 'Everyday Weather Hazards', climate: 'From Weather to Climate', 'forecast-practice': 'Forecast Reading: Applied Practice', 'forecast-review': 'Verifying a Forecast', 'regional-weather': 'Coastal and Mountain Weather', 'tropical-weather': 'Tropical Cyclones and Regional Hazards', 'field-observations': 'Reading Weather Observations', 'air-quality': 'Weather and Air Quality', 'cloud-particles': 'How Cloud Particles Become Precipitation', 'urban-weather': 'Urban Heat by Day and Night' }[entry.id] || name) : name;
+    const title = english ? ({ 'surface-weather': 'The Atmosphere and Surface Weather Maps', convection: 'Surface Heating and Convection', forecast: 'Weather Observations and Forecasts', synthesis: 'Large-Scale Winds and Weather Maps', hazards: 'Everyday Weather Hazards', climate: 'From Weather to Climate', 'forecast-practice': 'Forecast Reading: Applied Practice', 'forecast-review': 'Verifying a Forecast', 'regional-weather': 'Coastal and Mountain Weather', 'tropical-weather': 'Tropical Cyclones and Regional Hazards', 'field-observations': 'Reading Weather Observations', 'air-quality': 'Weather and Air Quality', 'cloud-particles': 'How Cloud Particles Become Precipitation', 'urban-weather': 'Urban Heat by Day and Night', watershed: 'From Snow and Rain to Streams', 'severe-storms': 'Lightning, Outflow and Storm Rotation', 'marine-weather': 'Marine Weather and Waves', 'meteorology-final': 'Final Forecast Workshop' }[entry.id] || name) : name;
     return (english ? 'Unit ' + (index + 1) : (index + 1) + '단원') + ' · ' + title;
   }
   const position = course.findIndex(item => item.id === lesson.id);
@@ -571,14 +571,14 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   function snowWater(rows) {
     const snowDepth = Number.parseInt(rows[0][1], 10) * 10;
     const waterDepth = Number.parseInt(rows[2][1], 10);
-    compareBars([['눈 깊이', snowDepth], ['물당량', waterDepth]], 0, 350, '깊이 (mm)');
-    text('물 대비 눈 밀도 ' + rows[1][1], 23, 34, '#183954', 17);
+    compareBars([['Snow depth', snowDepth], ['SWE', waterDepth]], 0, 350, 'Depth (mm)');
+    text('Relative snow density ' + rows[1][1], 23, 34, '#183954', 17);
   }
 
   function runoffBalance(rows) {
     const colors = ['#357c93', '#638e61', '#a46034'];
     let left = 25;
-    text('같은 강수량 20 mm', 25, 43, '#183954', 18);
+    text('Same rainfall input: 20 mm', 25, 43, '#183954', 18);
     rows.forEach(([label, value], index) => {
       const width = Number.parseInt(value, 10) * 19;
       ctx.fillStyle = colors[index];
@@ -592,9 +592,9 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   }
 
   function streamChart(rows) {
-    const times = ['12시', '15시', '18시'];
+    const times = ['12:00', '15:00', '18:00'];
     const focus = times.indexOf(rows[0][1]);
-    const groups = [['강수 (mm/h)', [16, 3, 0], 20, '#296c8c'], ['유량 (m³/s)', [25, 65, 40], 75, '#884e31']];
+    const groups = [['Rainfall (mm/h)', [16, 3, 0], 20, '#296c8c'], ['Discharge (m³/s)', [25, 65, 40], 75, '#884e31']];
     for (const [panel, [label, values, maximum, color]] of groups.entries()) {
       const left = 31 + panel * 200;
       const bottom = 204;
@@ -618,21 +618,21 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   }
 
   function thunderDelay(rows) {
-    if (rows[0][0] !== '지연') return forecastRows(rows);
+    if (rows[0][0] !== 'Delay') return forecastRows(rows);
     const delay = Number.parseInt(rows[0][1], 10);
     const x = seconds => 45 + seconds * 36;
-    text('번쩍임과 첫 소리의 도착 시각', 25, 41);
+    text('Arrival of flash and thunder', 25, 41);
     line([[x(0), 155], [x(9), 155]], '#829aa9', 2);
     for (const seconds of [0, 3, 6, 9]) {
       line([[x(seconds), 148], [x(seconds), 162]], '#829aa9', 2);
-      text(seconds + '초', x(seconds) - 8, 185, '#183954', 13);
+      text(seconds + ' s', x(seconds) - 8, 185, '#183954', 13);
     }
     line([[x(0), 155], [x(delay), 155]], '#679dbc', 5);
     dot(x(0), 155, 8, '#b58029');
     dot(x(delay), 155, 8, '#216685');
-    text('빛', x(0), 122, '#855622', 17);
-    text('천둥', x(delay) - 17, 122, '#183954', 17);
-    text('대략 ' + rows[2][1], 25, 241, '#183954', 18);
+    text('Flash', x(0), 122, '#855622', 17);
+    text('Thunder', Math.min(x(delay) - 17, 350), 122, '#183954', 17);
+    text('Approx. ' + rows[2][1], 25, 241, '#183954', 18);
   }
 
   function downdraftFlow(rows) {
@@ -643,25 +643,25 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
     }
     line([[28, 210], [402, 210]], '#5b7567', 4);
     arrow([217, 98], [217, 193], '#216685');
-    if (stage !== '하강') {
+    if (stage !== 'Downdraft') {
       arrow([210, 196], [89, 197], '#8a4727');
-      arrow([225, 196], [stage === '발산' ? 335 : 374, 197], '#8a4727');
+      arrow([225, 196], [stage === 'Spreading out' ? 335 : 374, 197], '#8a4727');
     }
-    if (stage === '유출 경계') {
+    if (stage === 'Gust front') {
       line([[369, 164], [369, 216]], '#8a4727', 2);
-      text('바람 변화', 299, 154, '#783e25', 14);
+      text('Wind shift', 299, 154, '#783e25', 14);
     }
     text(stage, 27, 37);
     text(rows[2][0] + ' · ' + rows[2][1], 27, 255, '#183954', 15);
   }
 
   function radialFlow(rows) {
-    if (rows[1][0] !== '왼쪽') return forecastRows(rows);
+    if (rows[1][0] !== 'Left') return forecastRows(rows);
     const values = rows.slice(1).map(([, value]) => Number.parseInt(value.replace('−', '-'), 10));
-    text('레이더를 기준으로 읽는 속도', 25, 33);
+    text('Velocity relative to the radar', 25, 33);
     const centre = [218, 213];
     dot(...centre, 11, '#526b7c');
-    text('레이더', 191, 252, '#183954', 15);
+    text('Radar', 191, 252, '#183954', 15);
     values.forEach((value, index) => {
       const point = [index ? 282 : 154, 94];
       const close = [index ? 255 : 181, 146];
@@ -681,40 +681,40 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       });
       line(points, color, 3);
     };
-    const periods = rows[0][0] === '현지 바람파' ? [5, 12] : [Number.parseInt(rows[1][1], 10)];
-    text('부이에서 본 수면 높이의 변화', 24, 37);
+    const periods = rows[0][0] === 'Local wind waves' ? [5, 12] : [Number.parseInt(rows[1][1], 10)];
+    text('Water surface at the buoy', 24, 37);
     line([[41, 145], [377, 145]], '#8da6b6', 1.5);
     drawWave(periods, 145, '#24718e');
     for (const time of [0, 6, 12, 18, 24]) {
       const x = 41 + time * 14;
       line([[x, 203], [x, 211]], '#8da6b6', 2);
-      text(time + '초', x - 8, 231, '#183954', 12);
+      text(time + ' s', x - 8, 231, '#183954', 12);
     }
-    text(periods.length === 2 ? '5초와 12초 성분이 겹친 경우' : periods[0] + '초 주기 성분',
+    text(periods.length === 2 ? 'Combined 5 s and 12 s components' : periods[0] + ' s wave component',
       24, 263, '#183954', 15);
   }
 
   function buoyHeights(rows) {
     const samples = [0.6, 1.2, 0.8, 1.8, 0.7, 2.0, 1.1, 1.5, 2.4, 1.3, 3.0, 1.2];
-    const { x, y } = climateAxes([0, 1, 2, 3], '개별 파고 (m)', samples.map((_, i) => i + 1));
-    const selected = rows[0][0] !== '표본 크기';
+    const { x, y } = climateAxes([0, 1, 2, 3], 'Individual wave height (m)', samples.map((_, i) => i + 1));
+    const selected = rows[0][0] !== 'Sample size';
     samples.forEach((height, i) => {
       ctx.fillStyle = selected && height >= 1.8 ? '#216685' : '#aec5d3';
       ctx.fillRect(x(i) - 8, y(height), 16, y(0) - y(height));
     });
-    if (rows[0][0] === '유의파고') {
+    if (rows[0][0] === 'Significant wave height') {
       line([[60, y(2.3)], [401, y(2.3)]], '#a25734', 2.5);
       text('2.3 m', 340, y(2.3) - 7, '#873f22', 14);
     }
-    text(selected ? '가장 높은 4개를 파란색으로 표시' : '가상 표본 12개', 26, 260, '#183954', 14);
+    text(selected ? 'Highest four waves highlighted' : 'Illustrative sample: 12 waves', 26, 260, '#183954', 14);
   }
 
   function marineHistory(rows) {
     const choice = ['28 km/h', '12 km/h', '8 km/h'].indexOf(rows[0][1]);
     const variables = [
-      ['풍속 (km/h)', [28, 12, 8], 30, '#216685'],
-      ['유의파고 (m)', [1.8, 2.4, 1.7], 3, '#536b91'],
-      ['주기 (초)', [5, 12, 12], 15, '#8e512f']
+      ['Wind speed (km/h)', [28, 12, 8], 30, '#216685'],
+      ['Sig. height (m)', [1.8, 2.4, 1.7], 3, '#536b91'],
+      ['Period (s)', [5, 12, 12], 15, '#8e512f']
     ];
     for (const [index, [label, values, max, color]] of variables.entries()) {
       const left = 18 + index * 137;
@@ -727,14 +727,14 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
         ctx.fillStyle = i === choice ? color : '#b8cad5';
         ctx.fillRect(x, y(value), 25, 200 - y(value));
         text(String(value), x + 1, y(value) - 7, '#183954', 12);
-        text([8, 14, 20][i] + '시', x - 2, 224, '#183954', 11);
+        text([8, 14, 20][i] + ':00', x - 2, 224, '#183954', 11);
       });
     }
   }
 
   function solpoStart(rows) {
-    if (rows[0][0] !== '자료') return forecastRows(rows);
-    text('09시 솔포 일기도 · 가상 사례', 24, 40);
+    if (rows[0][0] !== 'Source') return forecastRows(rows);
+    text('09:00 Solpo surface analysis', 24, 40);
     ctx.fillStyle = '#e8efe3';
     ctx.fillRect(238, 60, 164, 159);
     ctx.fillStyle = '#deeff6';
@@ -749,42 +749,42 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
       ctx.fill();
     }
     dot(295, 147, 7, '#8a4727');
-    text('솔포', 310, 153, '#783e25', 17);
-    text('한랭전선', 44, 93, '#216685', 15);
-    text('서쪽', 36, 246, '#183954', 14);
-    text('동쪽', 364, 246, '#183954', 14);
+    text('Solpo', 310, 153, '#783e25', 17);
+    text('Cold front', 44, 93, '#216685', 15);
+    text('West', 36, 246, '#183954', 14);
+    text('East', 364, 246, '#183954', 14);
   }
 
   function solpoRevision(rows) {
-    if (rows[0][0] === '이전 위치') return movingRain(rows.map(([label, value], index) =>
-      [index < 2 ? label + ' 거리' : label, value]));
-    text('14:15 · 주 비 띠의 북쪽 선회', 24, 36);
+    if (rows[0][0] === 'Previous position') return movingRain(rows.map(([label, value], index) =>
+      [index < 2 ? label + ' distance' : label, value]));
+    text('14:15 · Rainband turns north', 24, 36);
     ctx.fillStyle = '#d5eae4';
     ctx.beginPath();
     ctx.ellipse(238, 108, 123, 34, -0.41, 0, Math.PI * 2);
     ctx.fill();
     arrow([204, 111], [321, 67], '#287565');
-    text('레이더 강수 띠', 99, 118, '#245b4b', 15);
+    text('Radar rainband', 99, 118, '#245b4b', 15);
     dot(318, 190, 7, '#8a4727');
-    text('솔포 · 아직 0 mm', 213, 222, '#783e25', 16);
-    text('도식의 거리와 크기는 실제 축척과 달라요.', 24, 260, '#183954', 13);
+    text('Solpo · Still 0 mm', 213, 222, '#783e25', 16);
+    text('Illustrative map · Not to scale', 24, 260, '#183954', 13);
   }
 
   function solpoVerify(rows) {
-    if (rows[0][0] !== '행사') return forecastRows(rows);
+    if (rows[0][0] !== 'Event') return forecastRows(rows);
     const left = 52;
     const width = 339;
     const x = minutes => left + minutes * width / 180;
-    text('행사와 예보가 적용되는 시간', 24, 40);
+    text('Event and forecast windows', 24, 40);
     line([[x(0), 90], [x(120), 90]], '#287565', 14);
-    text('행사', 26, 73, '#205e52', 15);
+    text('Event', 26, 73, '#205e52', 15);
     line([[x(0), 151], [x(180), 151]], '#377396', 14);
-    text('예보', 26, 133, '#216685', 15);
+    text('Forecast', 26, 133, '#216685', 15);
     line([[x(125), 73], [x(125), 162]], '#8a4727', 2);
     dot(x(125), 151, 7, '#8a4727');
-    text('17:05 첫 강수', x(125) - 63, 188, '#783e25', 15);
+    text('17:05 first rain', x(125) - 63, 188, '#783e25', 15);
     for (const minutes of [0, 60, 120, 180]) {
-      text(15 + minutes / 60 + '시', x(minutes) - 13, 238, '#183954', 13);
+      text(15 + minutes / 60 + ':00', x(minutes) - 13, 238, '#183954', 13);
     }
   }
 

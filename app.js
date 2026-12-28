@@ -40,7 +40,7 @@ lesson.questions.forEach(({ prompt, points, answer, rubric }, index) => {
   model.textContent = `${index + 1}. ${answer} ${languageCopy('채점 기준', 'Scoring guide')} — ${rubric}`;
   byId('rubrics').append(model);
   const scoreLabel = document.createElement('label');
-  scoreLabel.textContent = `${index + 1}번`;
+  scoreLabel.textContent = languageCopy(`${index + 1}번`, `Question ${index + 1}`);
   const select = document.createElement('select');
   select.setAttribute('aria-label', `${languageCopy(index + 1 + '번 점수', 'Score for question ' + (index + 1))}`);
   select.add(new Option(languageCopy('선택', 'Select'), ''));
