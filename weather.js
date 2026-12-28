@@ -58,14 +58,14 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const unit = units[unitIndex];
   const course = unit.lessons;
   const unitId = unit.id;
-  const english = Boolean(element('unit-board')) && unitIndex < 18;
-  if (element('unit-board')) document.documentElement.lang = english ? 'en' : 'ko';
+  const english = !apBiologyPage && Boolean(element('unit-board')) && unitIndex < 18;
+  if (element('unit-board') && !apBiologyPage) document.documentElement.lang = english ? 'en' : 'ko';
   const copy = (ko, en) => english ? en : ko;
   const unitBoard = element('unit-board');
   if (unitBoard) {
     const boardLink = unitBoard.querySelector('a');
-    boardLink.href = 'weather-unit-' + (unitIndex + 1) + '-notes.html';
-    boardLink.textContent = english ? 'Unit ' + (unitIndex + 1) + ' Board Notes' : (unitIndex + 1) + '단원 판서 노트';
+    boardLink.href = (apBiologyPage ? 'ap-biology-unit-' : 'weather-unit-') + (unitIndex + 1) + '-notes.html';
+    boardLink.textContent = (english || apBiologyPage) ? 'Unit ' + (unitIndex + 1) + ' Board Notes' : (unitIndex + 1) + '단원 판서 노트';
     unitBoard.hidden = false;
   }
   const courseCode = neuroPage ? 'NEU 101' : astronomyPage ? 'AST 101' : atmosphericPhysicsPage ? 'MET 201' : apBiologyPage ? 'BIO 150' : anatomyPage ? 'BIO 120' : volleyballPage ? 'VBA 101' : 'MET 101';
