@@ -58,14 +58,15 @@ const lesson = pageLessons.find(item => item.theme === new URLSearchParams(locat
   const unit = units[unitIndex];
   const course = unit.lessons;
   const unitId = unit.id;
-  const english = !apBiologyPage && !anatomyPage && Boolean(element('unit-board')) && unitIndex < 18;
-  if (element('unit-board') && !apBiologyPage && !anatomyPage) document.documentElement.lang = english ? 'en' : 'ko';
-  const copy = (ko, en) => english ? en : ko;
   const unitBoard = element('unit-board');
+  const boardCourse = unitBoard?.dataset.course || (apBiologyPage ? 'ap-biology' : anatomyPage ? 'anatomy' : 'weather');
+  const english = Boolean(unitBoard) && boardCourse === 'weather' && unitIndex < 18;
+  if (unitBoard && boardCourse === 'weather') document.documentElement.lang = english ? 'en' : 'ko';
+  const copy = (ko, en) => english ? en : ko;
   if (unitBoard) {
     const boardLink = unitBoard.querySelector('a');
-    boardLink.href = (apBiologyPage ? 'ap-biology-unit-' : anatomyPage ? 'anatomy-unit-' : 'weather-unit-') + (unitIndex + 1) + '-notes.html';
-    boardLink.textContent = (english || apBiologyPage || anatomyPage) ? 'Unit ' + (unitIndex + 1) + ' Board Notes' : (unitIndex + 1) + '단원 판서 노트';
+    boardLink.href = (boardCourse + '-unit-') + (unitIndex + 1) + '-notes.html';
+    boardLink.textContent = (english || boardCourse !== 'weather') ? 'Unit ' + (unitIndex + 1) + ' Board Notes' : (unitIndex + 1) + '단원 판서 노트';
     unitBoard.hidden = false;
   }
   const courseCode = neuroPage ? 'NEU 101' : astronomyPage ? 'AST 101' : atmosphericPhysicsPage ? 'MET 201' : apBiologyPage ? 'BIO 150' : anatomyPage ? 'BIO 120' : volleyballPage ? 'VBA 101' : 'MET 101';
